@@ -168,9 +168,29 @@ html[data-style=bold] .tiles.budgeted>div:not(:first-child){padding-top:8px;padd
 .backtop{flex-direction:column;align-items:flex-start;gap:14px}.backtop button{width:44px;height:44px;padding:0;font-size:20px;line-height:1;flex:none}
 #close,.backtop button{background:var(--bg);border:1.5px solid var(--acc);color:var(--acc);font-size:24px;font-weight:800}
 .tiles>div{padding-left:8px;padding-right:6px}.tiles span.mut{white-space:nowrap;font-size:12px;letter-spacing:-.1px}.tiles .info{padding:0 0 0 2px;margin:0;min-width:0}
+#cover{position:fixed;inset:0;z-index:100;background:linear-gradient(#0a6cf0,#35b6ff 65%);overflow:hidden;transition:opacity .22s}#cover[hidden]{display:none}#cover.gone{opacity:0;pointer-events:none}
+.cv-hills{position:absolute;left:0;bottom:0;width:100%;height:64%}.cv-name{position:absolute;left:0;right:0;top:27%;text-align:center;font-size:32px;color:#0b4a3a}
+.cv-cloud{position:absolute;width:84px;height:26px;border-radius:20px;background:#fff}.cv-cloud::after{content:'';position:absolute;width:40px;height:40px;border-radius:50%;background:#fff;left:32px;bottom:4px}
+.cv-sun{position:absolute;left:12%;top:8%;width:92px;height:92px;border-radius:50%;background:#ffd21f;box-shadow:0 0 0 14px rgba(255,210,31,.28)}
+.cv-plane::before{content:'';position:absolute;right:52px;top:26px;width:170px;height:5px;border-radius:5px;background:linear-gradient(90deg,transparent,#fff)}
+.cv-plane{position:absolute;top:28%;left:-60px;animation:cvfly .85s linear forwards}@keyframes cvfly{to{left:calc(100% + 10px);transform:translateY(-36px)}}
+@media (prefers-reduced-motion:reduce){.cv-plane{animation:none;left:calc(50% - 28px)}}
 </style>
 </head>
 <body>
+<div id="cover" aria-hidden="true" hidden>
+ <svg class="cv-hills" viewBox="0 170 300 450" preserveAspectRatio="none"><path d="M0 430 L62 330 L98 372 L168 250 L232 360 L262 322 L300 372 V620 H0Z" fill="#1f8a5f"/><path d="M168 250 L190 288 L176 282 L166 296 L156 280 L146 288Z" fill="#fff"/><path d="M0 500 L84 392 L140 452 L208 372 L300 486 V620 H0Z" fill="#0f6a4c"/><path d="M0 560 Q90 500 170 540 T300 530 V620 H0Z" fill="#06382b"/></svg>
+ <i class="cv-cloud" style="left:48%;top:9%"></i><i class="cv-cloud" style="right:5%;top:19%"></i>
+ <i class="cv-sun"></i><i class="cv-cloud" style="left:56%;top:40%;transform:scale(1.25)"></i><i class="cv-cloud" style="left:-4%;top:45%;transform:scale(.8)"></i>
+ <div class="cv-plane"><svg viewBox="0 0 64 64" width="56" height="56"><path transform="rotate(90 32 32)" fill="#fff" d="M32 3c3 0 4.5 3.5 4.5 8v13L60 38v6L36.5 36.500 35.500 50 43 56v4.500L32 57.500 21 60.500V56l7.500-6-1-13.500L4 44v-6L27.500 24V11c0-4.500 1.500-8 4.500-8z"/></svg></div>
+</div>
+<script>
+// cover page: about a second, tap to skip; on a phone only on the first fresh start of the day
+(()=>{const c=document.getElementById('cover'),d=new Date(),day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+ if(!window.claude){try{if(localStorage.getItem('travel-expense-cover')===day)return;localStorage.setItem('travel-expense-cover',day)}catch(e){}}
+ c.hidden=false;const done=()=>{c.classList.add('gone');setTimeout(()=>c.remove(),250)};c.onclick=done;setTimeout(done,800)})();
+</script>
+
 <main>
 <h1>Travel Expense</h1>
 <div id="homeView">
@@ -341,7 +361,7 @@ const migrate=d=>{d.trips.forEach(t=>{t.items.forEach(x=>{if(x.details==='undefi
  d.catsMoved=true;
  d.catStyle??={};(Array.isArray(d.cats)?d.cats:[]).forEach((c,i)=>{if(!Object.hasOwn(d.catStyle,c))d.catStyle[c]=['🏷️',EXTRA[i%EXTRA.length]]});return d};
 try{data=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!valid(data)&&!(Array.isArray(data?.trips)&&!data.trips.length)){const t=newTrip();data={trips:[t],cur:t.id}}
+if(!valid(data)&&!(Array.isArray(data?.trips)&&!data.trips.length))data={trips:[],cur:''};
 migrate(data);
 const NONE={...newTrip(),id:''}; // stands in while there are no trips; never saved
 const trip=()=>data.trips.find(t=>t.id===data.cur)||data.trips[0]||NONE;
