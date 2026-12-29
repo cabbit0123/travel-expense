@@ -22,6 +22,10 @@ section,details{background:var(--card);border:1px solid var(--line);border-radiu
 summary{cursor:pointer;font-weight:600}
 label{display:block;font-size:13px;color:var(--mut);margin-top:10px}
 input,select,textarea{width:100%;min-width:0;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px}
+/* iPhone date boxes keep their own width unless told otherwise */
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;min-height:44px}
+input::-webkit-date-and-time-value{text-align:left;min-height:1.3em;margin:0}
+select:disabled{opacity:.5}
 input[type=checkbox]{width:auto;margin-right:8px}
 .row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
 button{font:inherit;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:9px;padding:9px 12px;cursor:pointer}
@@ -183,6 +187,7 @@ html[data-style=bold] .tiles.budgeted>div:not(:first-child){padding-top:8px;padd
    <div><label for="tHome">Budget currency</label><select id="tHome"></select></div>
    <div><label for="tBudget">Daily budget</label><input id="tBudget" inputmode="decimal"></div>
   </div>
+  <div class="mut" id="homeLock" hidden>Budget currency is locked once a trip has entries.</div>
   <div class="row"><div><label for="tStart">Start date</label><input id="tStart" type="date"></div><div><label for="tEnd">End date</label><input id="tEnd" type="date"></div></div>
   <div class="mut" id="dateHint"></div>
   <label for="tPay">Default "Paid by"</label><select id="tPay"></select>
@@ -376,7 +381,7 @@ $('tPlace').add(new Option('Add a country…',''));
 let draft=[];
 function placeUI(){$('placeChips').replaceChildren(...draft.map(c=>{const b=el('button',flag(c)+' '+country(c)+' ✕');b.type='button';b.setAttribute('aria-label','Remove '+country(c));b.onclick=()=>{draft=draft.filter(x=>x!==c);placeUI()};return b}))}
 $('tPlace').onchange=()=>{const c=$('tPlace').value;if(c&&!draft.includes(c))draft.push(c);$('tPlace').value='';placeUI()};
-function fillTrip(){draft=placesOf(trip());$('tPlace').value='';placeUI();const t=trip();$('tName').value=t.name;$('tPay').value=PAYS.includes(t.defPay)?t.defPay:'Credit card';$('tHome').value=t.home;$('tHome').disabled=t.items.length>0;$('tBudget').value=t.budget||'';$('tStart').value=t.start;$('tEnd').value=t.end||'';
+function fillTrip(){draft=placesOf(trip());$('tPlace').value='';placeUI();const t=trip();$('tName').value=t.name;$('tPay').value=PAYS.includes(t.defPay)?t.defPay:'Credit card';$('tHome').value=t.home;$('tHome').disabled=t.items.length>0;$('homeLock').hidden=!t.items.length;$('tBudget').value=t.budget||'';$('tStart').value=t.start;$('tEnd').value=t.end||'';
  const how=m=>m?'set by you':'automatic';$('dateHint').textContent='Start: '+how(t.manualStart)+'. End: '+how(t.manualEnd)+'. Clear a date and save to make it automatic again.';$('tripErr').textContent=''}
 function figures(t){
  const now=today(),last=t.end&&t.end<now?t.end:now;
