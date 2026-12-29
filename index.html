@@ -172,17 +172,19 @@ html[data-style=bold] .tiles.budgeted>div:not(:first-child){padding-top:8px;padd
 .cv-hills{position:absolute;left:0;bottom:0;width:100%;height:64%}.cv-name{position:absolute;left:0;right:0;top:27%;text-align:center;font-size:32px;color:#0b4a3a}
 .cv-cloud{position:absolute;width:84px;height:26px;border-radius:20px;background:#fff}.cv-cloud::after{content:'';position:absolute;width:40px;height:40px;border-radius:50%;background:#fff;left:32px;bottom:4px}
 .cv-sun{position:absolute;left:12%;top:8%;width:92px;height:92px;border-radius:50%;background:#ffd21f;box-shadow:0 0 0 14px rgba(255,210,31,.28)}
-.cv-plane::before{content:'';position:absolute;right:52px;top:26px;width:170px;height:5px;border-radius:5px;background:linear-gradient(90deg,transparent,#fff)}
-.cv-plane{position:absolute;top:28%;left:-60px;animation:cvfly .85s linear forwards}@keyframes cvfly{to{left:calc(100% + 10px);transform:translateY(-36px)}}
-@media (prefers-reduced-motion:reduce){.cv-plane{animation:none;left:calc(50% - 28px)}}
+.cv-plane::before{content:'';position:absolute;right:90px;top:45px;width:220px;height:7px;border-radius:7px;background:linear-gradient(90deg,transparent,#fff)}
+.cv-plane{position:absolute;top:27%;left:-100px;animation:cvfly .85s linear forwards}@keyframes cvfly{to{left:calc(100% + 10px);transform:translateY(-36px)}}
+@media (prefers-reduced-motion:reduce){.cv-plane{animation:none;left:calc(50% - 48px)}}
+#catGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:4px}#catGrid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:82px;padding:8px 0;font-size:10px;letter-spacing:-.3px;line-height:1.25;background:var(--card);border-radius:16px;overflow-wrap:anywhere}#catGrid span{font-size:28px;line-height:1.2}
+#newCatBox{margin-top:12px}#emojiGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px;max-height:200px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:6px;overscroll-behavior:contain}#emojiGrid button{border:0;background:none;font-size:24px;line-height:1;padding:7px 0;min-height:0}
 </style>
 </head>
 <body>
 <div id="cover" aria-hidden="true" hidden>
- <svg class="cv-hills" viewBox="0 170 300 450" preserveAspectRatio="none"><path d="M0 430 L62 330 L98 372 L168 250 L232 360 L262 322 L300 372 V620 H0Z" fill="#1f8a5f"/><path d="M168 250 L190 288 L176 282 L166 296 L156 280 L146 288Z" fill="#fff"/><path d="M0 500 L84 392 L140 452 L208 372 L300 486 V620 H0Z" fill="#0f6a4c"/><path d="M0 560 Q90 500 170 540 T300 530 V620 H0Z" fill="#06382b"/></svg>
+ <svg class="cv-hills" viewBox="0 170 300 450" preserveAspectRatio="none"><path d="M0 430 L62 330 L98 372 L168 250 L232 360 L262 322 L300 372 V620 H0Z" fill="#1f8a5f"/><path d="M168 250 L190 288 L176 282 L166 296 L156 280 L146 288Z" fill="#fff"/><path d="M0 500 L84 392 L140 452 L208 372 L300 486 V620 H0Z" fill="#0f6a4c"/><path d="M0 560 Q90 500 170 540 T300 530 V620 H0Z" fill="#06382b"/><path d="M139 452 C146 478 122 496 138 520 C158 548 96 566 66 620 H196 C178 590 222 564 188 538 C158 516 166 486 141 452Z" fill="#35b6ff"/><path d="M141 466 C150 492 140 506 156 524 C180 548 146 576 134 612" stroke="#fff" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"/></svg>
  <i class="cv-cloud" style="left:48%;top:9%"></i><i class="cv-cloud" style="right:5%;top:19%"></i>
  <i class="cv-sun"></i><i class="cv-cloud" style="left:56%;top:40%;transform:scale(1.25)"></i><i class="cv-cloud" style="left:-4%;top:45%;transform:scale(.8)"></i>
- <div class="cv-plane"><svg viewBox="0 0 64 64" width="56" height="56"><path transform="rotate(90 32 32)" fill="#fff" d="M32 3c3 0 4.5 3.5 4.5 8v13L60 38v6L36.5 36.500 35.500 50 43 56v4.500L32 57.500 21 60.500V56l7.500-6-1-13.500L4 44v-6L27.500 24V11c0-4.500 1.500-8 4.500-8z"/></svg></div>
+ <div class="cv-plane"><svg viewBox="0 0 64 64" width="96" height="96"><path transform="rotate(90 32 32)" fill="#fff" d="M32 3c3 0 4.5 3.5 4.5 8v13L60 38v6L36.5 36.500 35.500 50 43 56v4.500L32 57.500 21 60.500V56l7.500-6-1-13.500L4 44v-6L27.500 24V11c0-4.500 1.500-8 4.500-8z"/></svg></div>
 </div>
 <script>
 // cover page: about a second, tap to skip; on a phone only on the first fresh start of the day
@@ -246,6 +248,12 @@ html[data-style=bold] .tiles.budgeted>div:not(:first-child){padding-top:8px;padd
  <div class="chips" id="histModes" role="group" aria-label="Group history by"></div>
  <div id="histList"></div>
 </div></div>
+<div class="page" id="catPage" role="dialog" aria-modal="true" aria-labelledby="catTitle" style="z-index:4" hidden><div class="inner">
+ <div class="top backtop"><button type="button" id="catClose" aria-label="Cancel">✕</button><h2 id="catTitle">Choose a category</h2></div>
+ <div id="catGrid"></div>
+ <div class="row" style="margin-top:14px"><button type="button" id="catSkip">Skip</button><button type="button" id="catNew">✏️ Edit list</button></div>
+ <div id="catEdit"></div>
+</div></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="formTitle" hidden><div class="inner">
  <div class="top"><h2 id="formTitle" class="quiet">Add spending</h2><button type="button" id="close" aria-label="Cancel">✕</button></div>
  <form id="add">
@@ -268,7 +276,8 @@ html[data-style=bold] .tiles.budgeted>div:not(:first-child){padding-top:8px;padd
   </div>
   <label><input type="checkbox" id="spread">Spread across days</label>
   <div id="spreadBox" hidden><label for="dateTo">To date</label><input id="dateTo" type="date"><div class="mut" id="spreadHint" style="margin-top:4px"></div></div>
-  <div id="newCatBox" hidden><label for="newCat" id="catLabel">New category: emoji and name</label><div class="row"><input id="newEmoji" aria-label="Emoji" placeholder="🏷️" maxlength="16" autocomplete="off" style="flex:0 0 58px;text-align:center"><input id="newCat" maxlength="30" placeholder="Name"><button type="button" id="addCat" style="flex:0 0 auto">Add</button></div>
+  <div id="newCatBox" hidden><label for="newCat" id="catLabel" class="quiet">New category: emoji and name</label><div class="row"><input id="newEmoji" aria-label="Choose an emoji" placeholder="🙂" maxlength="16" autocomplete="off" inputmode="none" style="flex:0 0 58px;text-align:center"><input id="newCat" maxlength="30" placeholder="Category Name"><button type="button" id="addCat" style="flex:0 0 auto">Add</button></div>
+   <div id="emojiGrid" role="group" aria-label="Emoji" hidden></div>
    <div class="row" style="margin-top:8px"><button type="button" id="dropCat" class="bad">Remove</button><button type="button" id="cancelCat">Cancel</button></div>
    <button type="button" id="openOrder" style="width:100%;margin-top:8px">↕ Change the order</button>
    <div id="ownBox" hidden><label>Your categories (tap to edit or remove)</label><div class="chips" id="ownCats"></div></div></div>
@@ -283,7 +292,7 @@ html[data-style=bold] .tiles.budgeted>div:not(:first-child){padding-top:8px;padd
  <div class="row" id="barBtns"></div>
  <div class="row" id="barMain"><button type="button" id="editMode">✏️ Edit</button><button type="button" id="fab" aria-label="Add spending">+ Add</button></div>
 </div></div>
-<div class="page" id="orderPage" role="dialog" aria-modal="true" aria-labelledby="orderTitle" style="z-index:3" hidden><div class="inner">
+<div class="page" id="orderPage" role="dialog" aria-modal="true" aria-labelledby="orderTitle" style="z-index:5" hidden><div class="inner">
  <div class="top"><h2 id="orderTitle">Category order</h2><button type="button" id="orderDone">Done</button></div>
  <div id="orderList"></div>
 </div></div>
@@ -366,10 +375,12 @@ migrate(data);
 const NONE={...newTrip(),id:''}; // stands in while there are no trips; never saved
 const trip=()=>data.trips.find(t=>t.id===data.cur)||data.trips[0]||NONE;
 function store(){data.trips.forEach(syncDates);try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){$('err').textContent='This browser is not saving data. Export before you close the page.'}}
-const money=(n,c=trip().home)=>c+' '+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+// whole amounts have no decimals; anything with cents shows two
+const fmt=v=>{const c=Math.round(v*100)/100;return c.toLocaleString('en-GB',{minimumFractionDigits:Number.isInteger(c)?0:2,maximumFractionDigits:2})};
+const money=(n,c=trip().home)=>c+' '+fmt(n);
 const amtOf=x=>x.refund?-x.amt:x.amt;
 const home=x=>amtOf(x)*x.rate;
-const priceText=x=>(x.refund?'−':'')+x.cur+' '+x.amt.toLocaleString('en-GB');
+const priceText=x=>(x.refund?'−':'')+x.cur+' '+fmt(x.amt);
 // every day an entry covers; a spread entry counts an equal share on each
 const DAY=864e5;
 const span=x=>x.end&&x.end>x.date?Math.round((Date.parse(x.end)-Date.parse(x.date))/DAY)+1:1;
@@ -393,7 +404,7 @@ function orderUI(focus){const list=catList().slice(1);
  if(focus){const bs=$('orderList').children[focus[0]].querySelectorAll('button'),b=bs[focus[1]<0?0:1];(b.disabled?bs[focus[1]<0?1:0]:b).focus()}}
 $('openOrder').onclick=()=>{orderUI();$('orderPage').hidden=false;$('orderPage').scrollTop=0};
 $('orderDone').onclick=()=>{$('orderPage').hidden=true;backToList()};
-function catUI(pick){const own=Array.isArray(data.cats)?data.cats:[];$('cat').replaceChildren();const list=catList();if(pick&&!list.includes(pick))list.push(pick);list.forEach(c=>$('cat').add(new Option(look(c)[0]+'\u2002'+c,c)));$('cat').add(new Option('+ Edit list…',NEW));if(pick)$('cat').value=pick;$('newCatBox').hidden=$('cat').value!==NEW;if($('cat').value!==NEW)lastCat=$('cat').value;ownUI();catFace()}
+function catUI(pick){queueMicrotask(drawGrid);const own=Array.isArray(data.cats)?data.cats:[];$('cat').replaceChildren();const list=catList();if(pick&&!list.includes(pick))list.push(pick);list.forEach(c=>$('cat').add(new Option(look(c)[0]+'\u2002'+c,c)));if($('newCatBox').parentNode.id==='catEdit')$('cat').add(new Option('+ Edit list…',NEW));if(pick)$('cat').value=pick;$('newCatBox').hidden=$('cat').value!==NEW;if($('cat').value!==NEW)lastCat=$('cat').value;ownUI();catFace()}
 let lastCat='Uncategorised';
 // an untouched category box just says "Category" and saves as Uncategorised
 function catFace(){const blank=$('cat').value==='Uncategorised';$('catFace').hidden=!blank;$('cat').classList.toggle('blank',blank)}
@@ -403,7 +414,7 @@ const ownList=()=>Array.isArray(data.cats)?data.cats:[];
 function ownUI(){const own=ownList(),on=own.includes(catPick);$('ownBox').hidden=!own.length;$('dropCat').hidden=!on;$('cancelCat').textContent=on?'Cancel':'Close';
  $('catLabel').textContent=on?'Edit category: emoji and name':'New category: emoji and name';$('addCat').textContent=on?'Save':'Add';$('dropCat').textContent=dropArmed?'Tap to confirm':'Remove';
  $('ownCats').replaceChildren(...own.map(c=>{const b=el('button',look(c)[0]+'\u2002'+c);b.type='button';b.setAttribute('aria-pressed',c===catPick);b.onclick=()=>pickCat(c);return b}))}
-function pickCat(c){catPick=c;dropArmed=false;$('newCat').value=c||'';$('newEmoji').value=c?look(c)[0]:'';$('err').textContent='';ownUI()}
+function pickCat(c){$('emojiGrid').hidden=true;catPick=c;dropArmed=false;$('newCat').value=c||'';$('newEmoji').value=c?look(c)[0]:'';$('err').textContent='';ownUI()}
 function backToList(){catUI();$('cat').value=NEW;$('newCatBox').hidden=false;catFace()}
 $('cancelCat').onclick=()=>ownList().includes(catPick)?pickCat(null):closeCats();
 // entries already saved keep the removed name and emoji
@@ -421,8 +432,12 @@ function addCat(){const n=$('newCat').value.trim();if(!n){$('err').textContent='
  const name=found||n,emoji=firstEmoji($('newEmoji').value);
  if(!CATS.includes(name)){data.catStyle??={};const had=Object.hasOwn(data.catStyle,name)?data.catStyle[name]:null;
   data.catStyle[name]=[emoji||had?.[0]||'🏷️',had?.[1]||EXTRA[Object.keys(data.catStyle).length%EXTRA.length]]}
- if(!found)data.cats=[...own,n];store();$('newCat').value=$('newEmoji').value=$('err').textContent='';catUI(found||n)}
+ if(!found)data.cats=[...own,n];store();$('newCat').value=$('newEmoji').value=$('err').textContent='';$('emojiGrid').hidden=true;catUI(found||n)}
 catUI();
+// tap the emoji box to pick one
+'🏷️ 🍽️ 🍜 🍔 🍕 🍣 🍱 ☕ 🧋 🍺 🍷 🍰 🍎 🥦 🛒 🛍️ 👕 👗 👟 👜 💄 💇 💅 🧴 🧺 🧹 🔧 🛋️ 🏠 🔑 💡 🚿 🔥 📶 📱 💻 🖨️ 🎮 🎬 🎵 📚 🎓 ✏️ 🎨 📷 ⚽ 🏋️ 🧘 🏊 🚴 ✈️ 🧳 🚗 ⛽ 🅿️ 🚕 🚌 🚆 💊 🩺 🦷 👓 🌸 🌱 🐶 🐱 👶 🧸 👵 🎁 🎉 💐 ❤️ 🙏 🛕 🤝 💰 💳 🏦 🧾 📦 🔁 🛡️ ⭐'.split(' ').forEach(e=>{const b=el('button',e);b.type='button';b.onclick=()=>{$('newEmoji').value=e;$('emojiGrid').hidden=true;$('err').textContent=''};$('emojiGrid').append(b)});
+$('newEmoji').onfocus=$('newEmoji').onclick=()=>{$('emojiGrid').hidden=false};
+$('newCat').onfocus=()=>{$('emojiGrid').hidden=true};
 $('cat').onchange=()=>{catFace();if($('cat').value!==NEW)lastCat=$('cat').value;if($('cat').value!==NEW||catPick)pickCat(null);$('newCatBox').hidden=$('cat').value!==NEW};
 $('addCat').onclick=addCat;
 $('newCat').onkeydown=$('newEmoji').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addCat()}};
@@ -587,7 +602,7 @@ function renderMonths(){
   pane('Payment');
   sumBy(g.rows,r=>r.x.pay||'Not recorded').forEach(([k,v])=>line(k,share(v)));
   const fx=g.rows.filter(r=>r.x.cur!==g.c);
-  if(fx.length){box.append(el('h3','Foreign currencies'));sumBy(fx.map(r=>({x:r.x,v:amtOf(r.x)*r.dates.length/span(r.x)})),r=>r.x.cur).forEach(([k,v])=>line(k,v.toLocaleString('en-GB',{maximumFractionDigits:2})))}
+  if(fx.length){box.append(el('h3','Foreign currencies'));sumBy(fx.map(r=>({x:r.x,v:amtOf(r.x)*r.dates.length/span(r.x)})),r=>r.x.cur).forEach(([k,v])=>line(k,fmt(v)))}
   pane('Trip');
   sumBy(g.rows,r=>r.t.id).forEach(([k,v])=>line(data.trips.find(t=>t.id===k).name,share(v)));
   pane('Highlights');
@@ -614,7 +629,7 @@ function renderCompare(cols,picked,ids,noun,daysLabel){
   b.onclick=()=>{picked.has(g.k)?picked.delete(g.k):picked.add(g.k);renderCompare(cols,picked,ids,noun,daysLabel)};return b}));
  out.replaceChildren();
  if(chosen.length<2)return;
- const table=el('table'),num=v=>v.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const table=el('table'),num=v=>fmt(v);
  const row=(label,cells,cls)=>{const tr=el('tr',null,cls);tr.append(el('th',label),...cells.map(v=>el('td',v)));table.append(tr)};
  row(cur,chosen.map(g=>g.label),'colhead');
  row('Total',chosen.map(g=>num(g.total)));
@@ -655,7 +670,7 @@ function render(){
  if(t.budget)$('dayBudget').replaceChildren(el('div',(over?'Over ':'Left ')+plain(Math.abs(left)),over?'over':null));
  $('tTotal').textContent=money(total);
  const fx=Object.create(null);t.items.forEach(x=>{if(x.cur!==t.home)fx[x.cur]=(fx[x.cur]||0)+amtOf(x)});
- const parts=Object.entries(fx).map(([c,v])=>c+' '+v.toLocaleString('en-GB',{maximumFractionDigits:2}));
+ const parts=Object.entries(fx).map(([c,v])=>c+' '+fmt(v));
  $('foreign').textContent=parts.length?'Includes '+parts.join(' · '):'';$('tAvg').textContent=days?money(avg):'–';$('tDays').textContent=days;
  tipOpen(null);
  const by=Object.create(null);t.items.forEach(x=>by[x.cat]=(by[x.cat]||0)+home(x));
@@ -817,9 +832,19 @@ function openPage(id){$(id).hidden=false;$(id).scrollTop=0;document.body.style.o
 function closePages(){$('setPage').hidden=$('histPage').hidden=true;stopSelect();closeSheet();render()}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>leavePage());
 $('histSection').onclick=()=>{if(!trip().items.length)return;stopSelect();render();openPage('histPage')};
-$('fab').onclick=()=>{resetForm();openSheet()};
+// a new entry starts with the category, then the rest
+function drawGrid(){if($('catPage').hidden)return;$('catGrid').replaceChildren(...catList().filter(c=>c!=='Uncategorised').map(c=>{const b=el('button');b.type='button';b.append(el('span',look(c)[0]),c);b.onclick=()=>toForm(c);return b}))}
+// the edit panel is shared with the entry page: it moves here and back
+const catBoxHome=$('newCatBox').nextElementSibling;
+function closePick(){if($('newCatBox').parentNode===$('catEdit')){closeCats();catBoxHome.before($('newCatBox'));catUI()}$('catPage').hidden=true;document.body.style.overflow=pageOpen()?'hidden':''}
+function toForm(c){closePick();if(c){$('cat').value=c;lastCat=c;catFace()}openSheet()}
+$('fab').onclick=()=>{resetForm();openPage('catPage');drawGrid()};
+$('catClose').onclick=closePick;$('catSkip').onclick=()=>toForm();
+$('catNew').onclick=()=>{if($('newCatBox').parentNode===$('catEdit')&&!$('newCatBox').hidden){closeCats();return}
+ $('catEdit').append($('newCatBox'));catUI();$('cat').value=NEW;$('cat').onchange();$('newCatBox').scrollIntoView({block:'nearest'})};
+
 $('close').onclick=()=>{resetForm();closeSheet()};
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(tipFor)tipOpen(null);else if(!$('lookPage').hidden)$('lookDone').onclick();else if(!$('orderPage').hidden)$('orderDone').onclick();else if(!$('sheet').hidden)$('close').onclick();else if(pageOpen())leavePage()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(tipFor)tipOpen(null);else if(!$('catPage').hidden)closePick();else if(!$('lookPage').hidden)$('lookDone').onclick();else if(!$('orderPage').hidden)$('orderDone').onclick();else if(!$('sheet').hidden)$('close').onclick();else if(pageOpen())leavePage()});
 function show(){$('orderPage').hidden=true;stopSelect();closePages();tripArmed=null;$('delTrip').textContent='Delete this trip';catUI();resetForm();fillTrip();render()}
 $('pick').onchange=()=>{data.cur=$('pick').value;store();show()};
 $('trip').onsubmit=e=>{e.preventDefault();const t=trip();const s=$('tStart').value,n=$('tEnd').value,mS=s?t.manualStart||s!==t.start:false,mE=n?t.manualEnd||n!==(t.end||''):false;
