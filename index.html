@@ -42,7 +42,7 @@ button.main{background:var(--acc);border-color:var(--acc);color:var(--on);font-w
 .bar{height:10px;border-radius:5px;background:var(--acc);margin:3px 0 9px}
 .item{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:9px 0}
 .tiles{display:flex;gap:8px;margin:10px 0 4px;border-top:1px solid var(--line);padding-top:10px}.tiles>div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-start}.tiles b{overflow-wrap:anywhere}
-#cats details,#placeStats details{background:none;border:0;border-radius:0;padding:0;margin:0 0 6px}#cats .bar,#placeStats .bar{margin-bottom:4px}.line{display:flex;justify-content:space-between;gap:10px;padding:5px 0 5px 22px;border-top:1px solid var(--line);font-size:14px}.line>span:first-child{min-width:0;overflow-wrap:anywhere}.line>span:last-child{white-space:nowrap}
+#cats details,#placeStats details{background:none;border:0;border-radius:0;padding:0;margin:0 0 6px}#cats .bar,#placeStats .bar{margin-bottom:4px}.line{display:flex;justify-content:space-between;gap:10px;padding:5px 0 5px 22px;border-top:1px solid var(--line);font-size:14px}.line>span:first-child{min-width:0;overflow-wrap:anywhere}.line>span:last-child{white-space:nowrap}.line>.entry{display:flex;gap:12px;flex:1}.entry>.when{flex:0 0 3.5em;white-space:nowrap}
 .pays{display:flex;gap:6px}.pays button{flex:1;min-width:0;padding:6px 2px;font-size:12px}.pays span{display:block;font-size:22px}.pays button[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:var(--on);font-weight:600}
 .cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:8px;width:100%;align-items:start}.cols>*{min-width:0;overflow-wrap:anywhere}.cols>*+*{text-align:right}
 .cols.four{grid-template-columns:minmax(0,1.15fr) 58px minmax(0,1.05fr) minmax(0,1.05fr);gap:5px}.four>:nth-child(2){text-align:left}.four .fl{font-weight:400;white-space:nowrap}.four .fl.first{margin-left:6px}.card.four{font-size:13px}@media(max-width:370px){.card.four{font-size:11.5px;padding-left:0;padding-right:0}.card.four b{font-size:13px}.cols.four{grid-template-columns:minmax(0,1.15fr) 54px minmax(0,1.05fr) minmax(0,1.05fr);gap:4px}}
@@ -227,7 +227,7 @@ html[data-style=bold] .tiles.budgeted>div:not(:first-child){padding-top:8px;padd
 </section>
 </div>
 
-<section id="histSection" style="cursor:pointer"><h2>History</h2><div id="list"></div><button type="button" id="openHist" style="width:100%;margin-top:8px"></button></section>
+<section id="histSection" style="cursor:pointer"><h2>History</h2><div class="chips curpick" role="group" aria-label="Currency shown"></div><div id="list"></div><button type="button" id="openHist" style="width:100%;margin-top:8px"></button></section>
 
 <div class="page" id="setPage" role="dialog" aria-modal="true" aria-labelledby="setTitle" hidden><div class="inner">
  <div class="top backtop"><button type="button" data-close aria-label="Back">←</button><h2 id="setTitle">Trip settings</h2></div>
@@ -251,6 +251,7 @@ html[data-style=bold] .tiles.budgeted>div:not(:first-child){padding-top:8px;padd
 <div class="page" id="histPage" role="dialog" aria-modal="true" aria-labelledby="histTitle" hidden><div class="inner">
  <div class="top backtop"><button type="button" data-close aria-label="Back">←</button><h2 id="histTitle" class="quiet">Full history</h2></div>
  <div class="chips" id="histModes" role="group" aria-label="Group history by"></div>
+ <div class="chips curpick" role="group" aria-label="Currency shown"></div>
  <div id="histList"></div>
 </div></div>
 <div class="page" id="catPage" role="dialog" aria-modal="true" aria-labelledby="catTitle" style="z-index:4" hidden><div class="inner">
@@ -306,7 +307,7 @@ html[data-style=bold] .tiles.budgeted>div:not(:first-child){padding-top:8px;padd
 <div id="toast" role="status"></div>
 
 <section id="placeSection" hidden><h2>Place</h2><div id="placeStats"></div></section>
-<section><h2>Category</h2><div id="cats"></div></section>
+<section><h2>Category</h2><div class="chips curpick" role="group" aria-label="Currency shown"></div><div id="cats"></div></section>
 <section><h2>Payment method</h2><div id="pays"></div></section>
 
 
@@ -399,6 +400,22 @@ const perDay=x=>home(x)/span(x);
 // lists show a spread entry as one row for each of its days; it is still saved as one
 const eachDay=x=>{const n=span(x);return n>1?datesOf(x).map((date,i)=>({...x,date,end:'',amt:x.amt/n,part:i+1,of:n,whole:x})):[x]};
 const shareIn=(x,from,to)=>perDay(x)*datesOf(x).filter(d=>d>=from&&d<=to).length;
+// the lists show every amount in one currency, the trip's own or one it was paid in
+const CURKEY='travel-expenses-amounts';
+let shownCur='';try{shownCur=localStorage.getItem(CURKEY)||''}catch(e){}
+const shownFor=t=>t.items.some(x=>x.cur===shownCur)?shownCur:t.home;
+// home units per 1 of a foreign currency: the trip's saved rate, else the latest entry's
+const rateFor=(t,c)=>t.rates[c]||[...t.items].reverse().find(x=>x.cur===c).rate;
+// paid in the shown currency: exactly as paid; anything else is converted
+const inShown=(t,x)=>{const c=shownFor(t);return c===t.home?home(x):x.cur===c?amtOf(x):home(x)/rateFor(t,c)};
+const oneAmt=(t,x)=>money(inShown(t,x),shownFor(t));
+const sumAmt=(t,l)=>money(l.reduce((s,x)=>s+inShown(t,x),0),shownFor(t));
+const shortDay=d=>new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+function curPicks(t){const other=[...new Set(t.items.map(x=>x.cur).filter(c=>c!==t.home))];
+ document.querySelectorAll('.curpick').forEach(p=>{p.hidden=!other.length;
+  p.replaceChildren(...[t.home,...other].map(c=>{const b=el('button',c);b.type='button';b.setAttribute('aria-pressed',shownFor(t)===c);
+   // the history preview opens the full history when tapped, so stop the tap here
+   b.onclick=e=>{e.stopPropagation();shownCur=c;try{localStorage.setItem(CURKEY,c)}catch(e){}render()};return b}))})}
 const when=x=>span(x)>1?x.date+' to '+x.end:x.date;
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 const opts=(s,list)=>list.forEach(v=>s.add(new Option(v,v)));
@@ -602,7 +619,7 @@ function search(){
   const b=el('button',null,'item hit'),a=el('span'),price=el('span'),ic=el('span',look(x.cat)[0],'ic');b.type='button';
   ic.style.background=look(x.cat)[1]+'33';ic.style.borderColor=look(x.cat)[1];
   a.append(el('b',x.note||x.cat),el('div',nice(x.date)+' · '+t.name+' · '+x.cat,'mut'));
-  price.append(el('div',priceText(x),x.refund?'back':null));if(x.cur!==t.home)price.append(el('div','≈ '+money(home(x),t.home),'mut'));
+  price.append(el('div',oneAmt(t,x),x.refund?'back':null));
   const low=(x.details||'').toLowerCase(),head=[x.note,x.cat,x.pay,x.cur,names?names.of(x.cur):'',t.name,x.place?country(x.place):'',...placesOf(t).map(country)].join(' ').toLowerCase(),w=words.find(w=>!head.includes(w)&&low.includes(w));
   if(w){const line=x.details.split('\n').find(l=>l.toLowerCase().includes(w))||x.details,from=Math.max(0,line.toLowerCase().indexOf(w)-30);
    a.append(el('div','📝 '+(from?'…':'')+line.slice(from,from+80)+(line.length>from+80?'…':''),'mut'))}
@@ -741,10 +758,11 @@ function render(){
  $('cats').replaceChildren(...Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([c,v])=>{
   const d=el('details'),h=el('summary'),b=el('div',null,'bar'),key=t.id+'|'+c,items=t.items.flatMap(eachDay).filter(x=>x.cat===c).sort((a,b)=>b.date.localeCompare(a.date));
   b.style.width=Math.max(v,0)/max*100+'%';b.style.background='var(--acc)';
-  h.append(look(c)[0]+'\u2002'+c+' · '+money(v)+' ('+items.length+')',b);d.append(h);
-  items.forEach(x=>{const r=el('div',null,'line');r.append(el('span',when(x)+' · '+(x.note||c)+(x.cur!==t.home?' · '+priceText(x):'')+(x.refund?' · refund':'')+(x.of?' · day '+x.part+' of '+x.of:'')),el('span',money(home(x))));d.append(r)});
+  h.append(look(c)[0]+'\u2002'+c+' · '+sumAmt(t,items)+' ('+items.length+')',b);d.append(h);
+  items.forEach(x=>{const r=el('div',null,'line');const l=el('span',null,'entry');l.append(el('span',shortDay(x.date),'when'),el('span',(x.note||c)+(x.refund?' · refund':'')+(x.of?' · Day '+x.part+'/'+x.of:'')));r.append(l,el('span',oneAmt(t,x)));d.append(r)});
   d.open=opened.has(key);d.ontoggle=()=>d.open?opened.add(key):opened.delete(key);return d}));
  const paid=Object.create(null);t.items.forEach(x=>{const k=x.pay||'Not recorded';paid[k]=(paid[k]||0)+home(x)});
+ curPicks(t);
  $('pays').replaceChildren(...[...PAYS,'Not recorded'].filter(k=>k in paid).map(k=>{const r=el('div',null,'line');r.style.paddingLeft=0;r.append(el('span',k),el('span',money(paid[k])));return r}));
  if(!t.items.length)$('pays').append(el('div','Nothing logged yet.','mut'));
  if(!t.items.length)$('cats').append(el('div','Nothing logged yet.','mut'));
@@ -776,15 +794,14 @@ window.addEventListener('resize',()=>tipOpen(null));
 const dayMonth=d=>new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 const dayName=d=>dayMonth(d)+' '+new Date(d+'T00:00:00').toLocaleDateString('en-GB',{weekday:'short'});
 // entries (already newest first) under one heading per date; the year shows only when there is more than one
-function byDay(t,items){const years=new Set(t.items.flatMap(datesOf).map(d=>d.slice(0,4))).size>1,out=[];let day,year,box;
- items.forEach(x=>{if(years&&x.date.slice(0,4)!==year){year=x.date.slice(0,4);out.push(el('div',year,'year'))}
-  if(x.date!==day){day=x.date;box=el('div',null,'day');box.append(el('h3',dayName(day)));out.push(box)}
+function byDay(t,items){const out=[];let day,box;
+ items.forEach(x=>{if(x.date!==day){day=x.date;box=el('div',null,'day');box.append(el('h3',dayName(day)));out.push(box)}
   box.append(itemRow(t,x))});
  return out}
 function itemRow(t,x){
   const r=el('div',null,'item'),a=el('div'),b=el('div');
-  a.append(el('div',(x.note||x.cat)+(x.details?'\u2002📝':'')),el('div',(x.place?flag(x.place)+' ':'')+(x.of?'Day '+x.part+' of '+x.of+' · ':'')+x.cat+(x.pay?' · '+x.pay:'')+(x.refund?' · Refund':'')+(x.extra?' · excluded':''),'mut'));
-  b.append(el('div',priceText(x),x.refund?'back':null));if(x.cur!==t.home)b.append(el('div','≈ '+money(home(x)),'mut'));const ic=el('div',look(x.cat)[0],'ic');ic.style.background=look(x.cat)[1]+'33';ic.style.borderColor=look(x.cat)[1];r.append(ic,a,b);
+  a.append(el('div',(x.note||x.cat)+(x.details?'\u2002📝':'')),el('div',(x.place?flag(x.place)+' ':'')+(x.of?'Day '+x.part+'/'+x.of+' · ':'')+x.cat+(x.pay?' · '+x.pay:'')+(x.refund?' · Refund':'')+(x.extra?' · excluded':''),'mut'));
+  b.append(el('div',oneAmt(t,x),x.refund?'back':null));const ic=el('div',look(x.cat)[0],'ic');ic.style.background=look(x.cat)[1]+'33';ic.style.borderColor=look(x.cat)[1];r.append(ic,a,b);
   if(selecting){const on=sel.has(x.id);r.className='item pick'+(on?' sel':'');r.tabIndex=0;r.setAttribute('role','button');r.setAttribute('aria-pressed',on);
    r.onclick=()=>{on?sel.delete(x.id):sel.add(x.id);armed=moving=false;render()};r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();r.onclick()}}}
   else{if(x.details&&!(x.part>1))a.append(el('div',x.details,'more'));r.classList.add('pick');r.tabIndex=0;r.setAttribute('role','button');
@@ -849,7 +866,7 @@ function renderHistory(t,all,empty){
  const list=[...groups];if(histMode!=='Month')list.sort((a,b)=>sum(b[1])-sum(a[1]));
  const title=k=>histMode==='Month'?monthName(k):histMode==='Category'?look(k)[0]+'\u2002'+k:histMode==='Place'?placeName(k):k;
  $('histList').replaceChildren(...list.map(([k,items],i)=>{const d=el('details'),key=t.id+'|'+histMode+'|'+k;
-  d.append(el('summary',title(k)+' · '+money(sum(items))+' ('+items.length+')'),...byDay(t,items));
+  d.append(el('summary',title(k)+' · '+sumAmt(t,items)+' ('+items.length+')'),...byDay(t,items));
   d.open=histOpen.has(key)?histOpen.get(key):i===0;d.ontoggle=()=>histOpen.set(key,d.open);return d}));
 }
 const num=s=>Number(String(s).replace(/,/g,'').trim());
