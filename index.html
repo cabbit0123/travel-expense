@@ -187,9 +187,8 @@ html[data-style=bold] .tiles.budgeted>div:not(:first-child){padding-top:8px;padd
  <div class="cv-plane"><svg viewBox="0 0 64 64" width="96" height="96"><path transform="rotate(90 32 32)" fill="#fff" d="M32 3c3 0 4.5 3.5 4.5 8v13L60 38v6L36.5 36.500 35.500 50 43 56v4.500L32 57.500 21 60.500V56l7.500-6-1-13.500L4 44v-6L27.500 24V11c0-4.500 1.500-8 4.500-8z"/></svg></div>
 </div>
 <script>
-// cover page: about a second, tap to skip; on a phone only on the first fresh start of the day
-(()=>{const c=document.getElementById('cover'),d=new Date(),day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
- if(!window.claude){try{if(localStorage.getItem('travel-expense-cover')===day)return;localStorage.setItem('travel-expense-cover',day)}catch(e){}}
+// cover page: about a second on every fresh start, tap to skip
+(()=>{const c=document.getElementById('cover');
  c.hidden=false;const done=()=>{c.classList.add('gone');setTimeout(()=>c.remove(),250)};c.onclick=done;setTimeout(done,800)})();
 </script>
 
