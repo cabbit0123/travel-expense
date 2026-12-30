@@ -205,7 +205,7 @@ html[data-style=bold] .tiles.budgeted>div:not(:first-child){padding-top:8px;padd
 .cv-plane{position:absolute;top:27%;left:-100px;animation:cvfly .85s linear forwards}@keyframes cvfly{to{left:calc(100% + 10px);transform:translateY(-36px)}}
 @media (prefers-reduced-motion:reduce){.cv-plane{animation:none;left:calc(50% - 48px)}}
 #catGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:4px}#catGrid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:82px;padding:8px 0;font-size:10px;letter-spacing:-.3px;line-height:1.25;background:var(--card);border-radius:16px;overflow-wrap:anywhere}#catGrid span{font-size:28px;line-height:1.2}
-#catSkip{background:var(--btn);border-color:var(--btn);color:var(--btnink);font-weight:600}#amt{border:3px solid var(--btn)}#newCatBox{margin-top:22px;border:1.5px solid var(--acc);border-radius:16px;padding:40px 12px 12px;position:relative}#closeCatBox{position:absolute;top:4px;right:4px;border:0;background:none;padding:6px 10px;font-size:20px;line-height:1;color:var(--acc)}.catlinks{display:flex;gap:18px;margin:4px 0}.catlinks button{border:0;background:none;padding:8px 2px;font-size:14px;color:var(--acc)}.catlinks #dropCat{color:var(--bad);margin-left:auto}.catlinks #dropCat[hidden]+#cancelCat{margin-left:auto}#orderUndo:disabled{opacity:.4;cursor:default}#orderPage h2{font-size:16px}#orderPage .order{padding:2px 0;font-size:13px}#orderPage button{font-size:13px;padding:6px 10px}#orderPage .order button{font-size:10px;padding:0;height:30px}#newCatBox #ownCats{gap:5px;margin:6px 0}#newCatBox #ownCats button{font-size:12px;padding:4px 8px;line-height:1.35}#ownBox>label{font-size:12px;margin-top:4px}#payBox .payrow{margin-top:5px}#payBox .payrow input,#payBox .payrow button{height:30px;min-height:0;font-size:13px;padding-top:0;padding-bottom:0}#payList .payrow button{font-size:10px}#payBox .mut{font-size:12px;margin-top:6px}
+#catSkip{background:var(--btn);border-color:var(--btn);color:var(--btnink);font-weight:600}#amt{border:3px solid var(--btn)}#newCatBox{margin-top:22px;border:1.5px solid var(--acc);border-radius:16px;padding:40px 12px 12px;position:relative}#closeCatBox{position:absolute;top:4px;right:4px;border:0;background:none;padding:6px 10px;font-size:20px;line-height:1;color:var(--acc)}.catlinks{display:flex;gap:18px;margin:4px 0}.catlinks button{border:0;background:none;padding:8px 2px;font-size:14px;color:var(--acc)}.catlinks #dropCat{color:var(--bad);margin-left:auto}.catlinks #dropCat[hidden]+#cancelCat{margin-left:auto}#orderUndo:disabled{opacity:.4;cursor:default}#orderPage h2{font-size:16px}#orderPage .order{padding:2px 0;font-size:13px}#orderPage button{font-size:13px;padding:6px 10px}#orderPage .order button{font-size:10px;padding:0;height:30px}#newCatBox :is(#ownCats,#hidCats){gap:5px;margin:6px 0}#hidCats button{opacity:.6;border-style:dashed}.catlinks #hideCat{margin-right:auto}#newCatBox :is(#ownCats,#hidCats) button{font-size:12px;padding:4px 8px;line-height:1.35}:is(#ownBox,#hidBox)>label{font-size:12px;margin-top:4px}#payBox .payrow{margin-top:5px}#payBox .payrow input,#payBox .payrow button{height:30px;min-height:0;font-size:13px;padding-top:0;padding-bottom:0}#payList .payrow button{font-size:10px}#payBox .mut{font-size:12px;margin-top:6px}
 /* the header inside a trip uses the home page's sizes */
 html[data-style] .title #titleText{font-size:28px}html[data-style] .hero .big{font-size:34px;line-height:1.3;letter-spacing:normal}
 /* Edit, Move, Delete, Done and Undo: smaller than Save, and one line even for Tap to confirm */
@@ -242,7 +242,7 @@ body.picktrips #homeView{padding-bottom:130px}#trips .tcard.sel{outline:3px soli
 #histSection #histList{padding-top:6px}.day h3:has(.daysum){display:flex;justify-content:space-between;gap:10px}html #histSection #histList .day h3:has(.daysum){padding-right:9px}.day h3:has(.daysum){align-items:center}.daysum{white-space:nowrap}
 /* Quiet: a soft band behind each date and its total, in place of the line between days */
 html[data-style=quiet] #histSection #histList .day h3{background:color-mix(in srgb,var(--acc) 8%,var(--bg));color:var(--ink);padding:5px 9px;border-radius:8px}html[data-style=quiet] #histSection #histList .day+.day{border-top:0}
-.allavg{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:10px}.allavg .mut{font-size:13px}.allavg b{font-size:18px}
+.statview .avgnote{font-size:12px;margin:-4px 0 10px}.statview>.tabs{gap:6px}.statview>.tabs button{min-width:0;padding-left:4px;padding-right:4px;font-size:15px}.statview>.tabs+.chips{margin:10px 0 -4px}.allavg{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:10px}.allavg .mut{font-size:13px}.allavg b{font-size:18px}
 /* statistics: names in the heading font, numbers in a fixed-width font */
 h2[data-cur]::after{content:'in ' attr(data-cur);float:right;font:400 12px ui-monospace,'SF Mono',Menlo,monospace;color:var(--mut);margin-top:4px}
 #cats summary,#placeStats summary{list-style:none;display:block}#cats summary::-webkit-details-marker,#placeStats summary::-webkit-details-marker{display:none}
@@ -407,8 +407,9 @@ html[data-look=sky][data-style=bold] .hero .tiles>div .mut{color:#06382b!importa
   <div id="spreadBox" hidden><label for="days">How many days?</label><div class="stepper"><button type="button" id="daysLess" aria-label="One day fewer">−</button><input id="days" type="number" readonly min="2" max="731"><button type="button" id="daysMore" aria-label="One day more">+</button></div><div class="mut" id="spreadHint" style="margin-top:4px"></div></div>
   <div id="newCatBox" hidden><button type="button" id="closeCatBox" aria-label="Close">✕</button><label for="newCat" id="catLabel" class="quiet">New category: emoji and name</label><div class="row"><input id="newEmoji" aria-label="Choose an emoji" placeholder="🙂" maxlength="16" autocomplete="off" inputmode="none" style="flex:0 0 58px;text-align:center"><input id="newCat" maxlength="30" placeholder="Category Name"><button type="button" id="addCat" style="flex:0 0 auto">Add</button></div>
    <div id="emojiGrid" role="group" aria-label="Emoji" hidden></div>
-   <div class="catlinks"><button type="button" id="openOrder">↕ Change the order</button><button type="button" id="dropCat" class="bad">Remove</button><button type="button" id="cancelCat">Cancel</button></div>
-   <div id="ownBox" hidden><label>Tap a category to edit or remove</label><div class="chips" id="ownCats"></div></div>
+   <div class="catlinks"><button type="button" id="openOrder">↕ Change the order</button><button type="button" id="hideCat" hidden>Hide</button><button type="button" id="dropCat" class="bad">Remove</button><button type="button" id="cancelCat">Cancel</button></div>
+   <div id="ownBox" hidden><label>Tap a category to edit, hide or remove</label><div class="chips" id="ownCats"></div></div>
+   <div id="hidBox" hidden><label>Hidden: tap one to bring it back</label><div class="chips" id="hidCats"></div></div>
    <label style="color:var(--ink);font-size:15px;margin-top:14px"><input type="checkbox" id="skipCat2">Skip the category screen when adding</label></div>
   <div class="pad" id="pad"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k=".">.</button><button type="button" data-k="0">0</button><button type="button" data-k="del" aria-label="Backspace">⌫</button></div>
   <label id="payLabel" class="quiet">Paid by</label><input type="hidden" id="pay"><div class="pays" id="payBtns" role="group" aria-labelledby="payLabel"></div>
@@ -443,8 +444,8 @@ html[data-look=sky][data-style=bold] .hero .tiles>div .mut{color:#06382b!importa
  </details>
  <details id="genBox"><summary>General</summary>
  <label class="setcheck"><input type="checkbox" id="splashOn">Show the splash screen</label>
- <label class="setcheck"><input type="checkbox" id="checksOn">⚠️ Use “Check this later”</label>
- <div class="mut">Mark expenses to go back to, or save one with no amount yet. Turning this off hides the marks but keeps them.</div>
+ <label class="setcheck"><input type="checkbox" id="checksOn">⚠️ Use “Check”</label>
+ <div class="mut">Mark expenses to check later, or save one without an amount. Turning this off hides your marks but keeps them.</div>
  <label for="newCur">Budget currency for new trips</label><select id="newCur"></select>
  </details>
  <details id="catsBox"><summary>Categories</summary>
@@ -579,6 +580,9 @@ curOpts($('tHome'));
 const NEW='+new';
 // built-in categories that have been renamed or removed are listed in data.gone
 const builtIn=()=>CATS.filter(c=>!(data.gone||[]).includes(c));
+// hidden categories are not offered for new entries; entries, statistics and filters still use them
+const isHidden=c=>Array.isArray(data.hidden)&&data.hidden.includes(c),pickable=()=>catList().filter(c=>!isHidden(c));
+const unhide=c=>{if(isHidden(c))data.hidden=data.hidden.filter(x=>x!==c)};
 const canEdit=c=>c!=='Uncategorised'&&catList().includes(c);
 // your order if you have set one; anything new goes to the end. "Uncategorised" always stays first.
 function catList(){const own=Array.isArray(data.cats)?data.cats:[],all=[...builtIn(),...own.filter(c=>!CATS.some(b=>b.toLowerCase()===c.toLowerCase()))],order=Array.isArray(data.order)?data.order:[];
@@ -591,17 +595,17 @@ const orderBy=sort=>{orderWas??={order:data.order};data.order=catList().slice(1)
 $('orderUsed').onclick=()=>{const n=Object.create(null);data.trips.forEach(t=>t.items.forEach(x=>n[x.cat]=(n[x.cat]||0)+1));orderBy((a,b)=>(n[b]||0)-(n[a]||0))};
 $('orderAZ').onclick=()=>orderBy((a,b)=>a.localeCompare(b,'en-GB',{sensitivity:'base'}));
 $('orderUndo').onclick=()=>{if(!orderWas)return;data.order=orderWas.order;orderWas=null;store();orderUI();orderBtn()};
-function orderUI(focus){const list=catList().slice(1);
+function orderUI(focus){const list=pickable().slice(1);
  $('orderList').replaceChildren(...list.map((c,i)=>{const r=el('div',null,'order');r.append(el('span',look(c)[0]+'\u2002'+c));
   [['▲',-1,'up'],['▼',1,'down']].forEach(([sign,step,word])=>{const b=el('button',sign);b.type='button';b.disabled=!list[i+step];b.setAttribute('aria-label','Move '+c+' '+word);
-   b.onclick=()=>{const next=[...list];[next[i],next[i+step]]=[next[i+step],next[i]];data.order=next;orderWas=null;orderBtn();store();orderUI([i+step,step])};r.append(b)});return r}));
+   b.onclick=()=>{const next=[...list];[next[i],next[i+step]]=[next[i+step],next[i]];data.order=[...next,...catList().filter(isHidden)];orderWas=null;orderBtn();store();orderUI([i+step,step])};r.append(b)});return r}));
  if(focus){const bs=$('orderList').children[focus[0]].querySelectorAll('button'),b=bs[focus[1]<0?0:1];(b.disabled?bs[focus[1]<0?1:0]:b).focus()}}
 // it is also opened from Settings on the home page, so it cannot sit inside the trip screen
 document.body.append($('orderPage'));
 $('openOrder').onclick=()=>{orderWas=null;orderBtn();orderUI();$('orderPage').hidden=false;$('orderPage').scrollTop=0};
 $('orderDone').onclick=()=>{$('orderPage').hidden=true;backToList()};
 const catsInList=()=>['catEdit','setCat'].includes($('newCatBox').parentNode.id);
-function catUI(pick){queueMicrotask(drawGrid);const own=Array.isArray(data.cats)?data.cats:[];$('cat').replaceChildren();const list=catList();if(pick&&!list.includes(pick))list.push(pick);list.forEach(c=>$('cat').add(new Option(look(c)[0]+'\u2002'+c,c)));if(catsInList())$('cat').add(new Option('Edit',NEW));if(pick)$('cat').value=pick;$('newCatBox').hidden=$('cat').value!==NEW;if($('cat').value!==NEW)lastCat=$('cat').value;ownUI();catFace()}
+function catUI(pick){queueMicrotask(drawGrid);const own=Array.isArray(data.cats)?data.cats:[];$('cat').replaceChildren();const list=pickable();if(pick&&!list.includes(pick))list.push(pick);list.forEach(c=>$('cat').add(new Option(look(c)[0]+'\u2002'+c,c)));if(catsInList())$('cat').add(new Option('Edit',NEW));if(pick)$('cat').value=pick;$('newCatBox').hidden=$('cat').value!==NEW;if($('cat').value!==NEW)lastCat=$('cat').value;ownUI();catFace()}
 let lastCat='Uncategorised';
 // a preference of this device: + Add can go straight to the entry form
 const SKIPKEY='travel-expenses-skip-category';
@@ -614,7 +618,9 @@ function catFace(){const blank=$('cat').value==='Uncategorised';$('catFace').hid
 function closeCats(){if($('cat').value===NEW)$('cat').value=lastCat;if($('cat').selectedIndex<0||$('cat').value===NEW)$('cat').selectedIndex=0;$('newCatBox').hidden=true;pickCat(null);catFace()}
 let catPick=null,dropArmed=false;
 const ownList=()=>Array.isArray(data.cats)?data.cats:[];
-function ownUI(){const list=catList().slice(1),on=canEdit(catPick);$('ownBox').hidden=!list.length;$('dropCat').hidden=!on;$('cancelCat').hidden=!on;
+function ownUI(){const list=pickable().slice(1),on=canEdit(catPick),hid=catList().filter(isHidden);$('hideCat').hidden=!on;$('openOrder').hidden=on;$('hidBox').hidden=!hid.length;
+ $('hidCats').replaceChildren(...hid.map(c=>{const b=el('button',look(c)[0]+'\u2002'+c);b.type='button';b.setAttribute('aria-label','Bring back '+c);b.onclick=()=>{unhide(c);store();pickCat(null);backToList();toast(c+' is back in the list')};return b}));
+$('ownBox').hidden=!list.length;$('dropCat').hidden=!on;$('cancelCat').hidden=!on;
  $('catLabel').textContent=on?'Edit category: emoji and name':'New category: emoji and name';$('addCat').textContent=on?'Save':'Add';$('dropCat').textContent=dropArmed?'Tap to confirm':'Remove';
  $('ownCats').replaceChildren(...list.map(c=>{const b=el('button',look(c)[0]+'\u2002'+c);b.type='button';b.setAttribute('aria-pressed',c===catPick);b.onclick=()=>{pickCat(c);$('newCat').scrollIntoView({block:'center'})};return b}))}
 function pickCat(c){$('emojiGrid').hidden=true;catPick=c;dropArmed=false;$('newCat').value=c||'';$('newEmoji').value=c?look(c)[0]:'';$('err').textContent='';ownUI()}
@@ -623,6 +629,7 @@ function backToList(){if(catsInList()){catUI();$('cat').value=NEW}else{const c=$
 $('formEdit').onclick=()=>{if(!$('newCatBox').hidden){closeCats();return}pickCat(null);$('newCatBox').hidden=false;$('newCatBox').scrollIntoView({block:'nearest'})};
 $('closeCatBox').onclick=()=>closeCats();
 $('cancelCat').onclick=()=>canEdit(catPick)?pickCat(null):closeCats();
+$('hideCat').onclick=()=>{const c=catPick;data.hidden=[...new Set([...(data.hidden||[]),c])];store();pickCat(null);backToList();toast(c+' is hidden')};
 // entries already saved keep the removed name and emoji
 $('dropCat').onclick=()=>{if(!dropArmed){dropArmed=true;ownUI();return}data.cats=ownList().filter(x=>x!==catPick);if(CATS.includes(catPick))data.gone=[...new Set([...(data.gone||[]),catPick])];store();pickCat(null);backToList()};
 // a new name or emoji carries through to every entry in that category
@@ -645,7 +652,7 @@ function addCat(){const n=$('newCat').value.trim();if(!n){$('err').textContent='
  if(canEdit(catPick)){saveCat(catPick,n,firstEmoji($('newEmoji').value));return}
  const own=Array.isArray(data.cats)?data.cats:[];const found=[...CATS,...own].find(c=>c.toLowerCase()===n.toLowerCase());
  const name=found||n,emoji=firstEmoji($('newEmoji').value);
- if(CATS.includes(name)){data.gone=(data.gone||[]).filter(c=>c!==name);if(emoji){data.catEdit??={};data.catEdit[name]=[emoji,look(name)[1]]}}
+ unhide(name);if(CATS.includes(name)){data.gone=(data.gone||[]).filter(c=>c!==name);if(emoji){data.catEdit??={};data.catEdit[name]=[emoji,look(name)[1]]}}
  else if(data.catEdit)delete data.catEdit[name];
  if(!CATS.includes(name)){data.catStyle??={};const had=Object.hasOwn(data.catStyle,name)?data.catStyle[name]:null;
   data.catStyle[name]=[emoji||had?.[0]||'🏷️',had?.[1]||EXTRA[Object.keys(data.catStyle).length%EXTRA.length]]}
@@ -794,7 +801,7 @@ function figures(t,year){
  const days=Math.max(0,Math.round((Date.parse(last)-Date.parse(first))/864e5)+1);
  const total=t.items.reduce((s,x)=>s+home(x),0);
  const avg=t.items.filter(x=>!x.extra).reduce((s,x)=>s+shareIn(x,first,last),0)/(days||1);
- return {last,days,total,avg}}
+ return {first,last,days,total,avg}}
 const nice=d=>new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 // every word typed must appear somewhere in the entry
 function search(){
@@ -869,7 +876,7 @@ function renderMonths(){
  const groups=new Map();data.trips.forEach(t=>t.items.forEach(x=>{const byMonth={};datesOf(x).forEach(d=>(byMonth[d.slice(0,7)]??=[]).push(d));
   Object.entries(byMonth).forEach(([m,dates])=>{const k=m+'|'+t.home;if(!groups.has(k))groups.set(k,[]);groups.get(k).push({x,t,dates,v:perDay(x)*dates.length})})}));
  const info=[...groups].map(([k,rows])=>{const [m,c]=k.split('|'),days=tripDays(m,data.trips.filter(t=>t.home===c)),total=rows.reduce((s,r)=>s+r.v,0);
-  const daily=rows.filter(r=>!r.x.extra).map(r=>{const last=r.t.end&&r.t.end<today()?r.t.end:today();return {v:perDay(r.x)*r.dates.filter(d=>d>=r.t.start&&d<=last).length}});
+  const daily=rows.filter(r=>!r.x.extra).map(r=>{const last=r.t.end&&r.t.end<today()?r.t.end:today();return {x:r.x,v:perDay(r.x)*r.dates.filter(d=>d>=r.t.start&&d<=last).length}});
   return {k,m,c,rows,days,total,avg:days?daily.reduce((s,r)=>s+r.v,0)/days:null,daily}}).sort((a,b)=>b.m.localeCompare(a.m)||a.c.localeCompare(b.c));
  const {year,cur,pane}=renderYearStats();$('monthBox').hidden=pane!=='Months';
  $('months').replaceChildren(...info.filter(g=>g.m.startsWith(year)&&g.c===cur).map(g=>{
@@ -901,6 +908,9 @@ function renderMonths(){
  renderCompare(info.map(g=>({...g,k:g.k,order:g.m,label:new Date(g.m+'-01T00:00:00').toLocaleDateString('en-GB',{month:'short',year:'2-digit'})})),picked,['cmpHint','cmpPick','cmpTable'],'months','Trip days');
 }
 const pickedTrips=new Set();
+// the switch between totals and averages, shared by every list in Stats
+function avgPick(){const pick=el('div',null,'chips');pick.setAttribute('role','group');pick.setAttribute('aria-label','Amounts shown');
+ [['Total',false],['Average per day',true]].forEach(([n,v])=>{const b=el('button',n);b.type='button';b.setAttribute('aria-pressed',statAvg===v);b.onclick=()=>{statAvg=v;if(homeTab==='months')renderMonths();else{renderAllStats();renderTripCompare()}};pick.append(b)});return pick}
 // cols: {k, label, c (currency), rows, total, avg, days}
 function renderCompare(cols,picked,ids,noun,daysLabel){
  const [hint,pick,out]=ids.map(i=>$(i));
@@ -918,17 +928,19 @@ function renderCompare(cols,picked,ids,noun,daysLabel){
  row('Total',chosen.map(g=>num(g.total)));
  row('Average',chosen.map(g=>g.avg===null?'–':num(g.avg)));
  row(daysLabel,chosen.map(g=>String(g.days)));
- const block=(title,key,label)=>{const sums=chosen.map(g=>Object.assign(Object.create(null),Object.fromEntries(sumBy(g.rows,key))));
-  const keys=sumBy(chosen.flatMap(g=>g.rows),key).map(([k])=>k);row(title,chosen.map(()=>''),'group');
+ // totals, or the same per day, so that a long trip and a short one compare fairly
+ const shownRows=g=>!statAvg?g.rows:g.days?g.daily.filter(r=>r.v).map(r=>({...r,v:r.v/g.days})):[],pickAvg=avgPick();
+ const block=(title,key,label)=>{const sums=chosen.map(g=>Object.assign(Object.create(null),Object.fromEntries(sumBy(shownRows(g),key))));
+  const keys=sumBy(chosen.flatMap(shownRows),key).map(([k])=>k);row(title,chosen.map(()=>''),'group');
   keys.forEach(k=>row(label(k),sums.map(o=>k in o?num(o[k]):'–')))};
  block('Category',r=>r.x.cat,k=>look(k)[0]+'\u2002'+k);
  block('Payment',r=>r.x.pay||'Not recorded',k=>k);
- out.append(table);
+ out.append(pickAvg,table);
 }
 // all trips together; trips budgeted in different currencies are never added up
 let allCur='',allPane='Country',allMore=false;
 const tripRows=()=>data.trips.slice().sort((a,b)=>b.start.localeCompare(a.start)).flatMap(t=>t.items.map(x=>({t,x,v:home(x)})));
-let yearPick='',yearPane='Months';
+let yearPick='',yearPane='Months',statAvg=false;
 function renderAllStats(){statsView($('allStats'),tripRows(),'Total across ',allPane,n=>allPane=n,renderAllStats)}
 // the same layout for one year, with its months as the first list; a spread entry counts only the days in that year
 function renderYearStats(){
@@ -941,24 +953,29 @@ function renderYearStats(){
 function statsView(box,all,label,want,keep,again,year){
  if(!all.length){box.replaceChildren(el('div','Nothing logged yet.','mut'));return {}}
  const curs=[...new Set(all.map(r=>r.t.home))],cur=curs.includes(allCur)?allCur:curs[0];
- const rows=all.filter(r=>r.t.home===cur);
+ let rows=all.filter(r=>r.t.home===cur);
  const sum=l=>l.reduce((s,r)=>s+r.v,0),many=n=>n+(n===1?' trip':' trips');
  const groups=(l,key)=>{const m=new Map();l.forEach(r=>{const k=key(r);m.has(k)||m.set(k,[]);m.get(k).push(r)});return [...m].sort((a,b)=>sum(b[1])-sum(a[1]))};
  // each row opens to a breakdown when one is given
- const section=(title,key,name,count,inner,label)=>{const s=el('section'),h=el('h2',title),list=groups(rows,key),whole=positive(list.map(g=>sum(g[1])));h.dataset.cur=curName(cur);s.append(h);
+ // as an average, a list is divided by all the trip days, so it adds up to the average above; a country by its own days with spending, and a trip inside a category by that trip's days
+ const section=(title,key,name,count,inner,label)=>{const s=el('section'),h=el('h2',title),byDays=title==='By country',per=l=>!avgOn?1:byDays?spentDays(l):tripDaysAll,val=(l,n)=>sum(l)/n;
+  const list=groups(rows,key).map(([k,l])=>[k,l,per(l)]).sort((a,b)=>val(b[1],b[2])-val(a[1],a[2])),whole=positive(list.map(g=>val(g[1],g[2])));h.dataset.cur=curName(cur)+(avgOn?' a day':'');s.append(h);
+  if(avgOn)s.append(el('div',byDays?'For each country, per day with spending there.':'Over all '+tripDaysAll+(tripDaysAll===1?' trip day.':' trip days.')+(inner?' Open one to compare trips, each over its own days.':''),'mut avgnote'));
   const cut=title==='By country'&&list.length>6,shown=cut&&!allMore?list.slice(0,5):list;
-  shown.forEach(([k,l])=>{const top=statRow(name(k),count?count(l,k):0,fmt(sum(l)),sum(l),whole);
+  shown.forEach(([k,l,n])=>{const top=statRow(name(k),count?count(l,k):0,fmt(val(l,n)),val(l,n),whole);if(avgOn&&byDays)top[1].remove(),top.pop();
    if(!inner){const r=el('div',null,'stat');r.append(...top);s.append(r);return}
    const d=el('details'),sm=el('summary'),id=label+cur+'|'+title+'|'+k;sm.append(...top);d.append(sm);
-   groups(l,inner).forEach(([j,m])=>{const r=el('div',null,'line');r.append(el('span',label(j,m)),el('span',fmt(sum(m))));d.append(r)});
+   groups(l,inner).map(([j,m])=>[j,m,avgOn&&!byDays?lastDays.get(m[0].t).days||1:n]).sort((a,b)=>val(b[1],b[2])-val(a[1],a[2])).forEach(([j,m,n])=>{const r=el('div',null,'line');r.append(el('span',label(j,m)),el('span',fmt(val(m,n))));d.append(r)});
    d.open=opened.has(id);d.ontoggle=()=>d.open?opened.add(id):opened.delete(id);s.append(d)});
   if(cut){const b=el('button',allMore?'Show top 5':'Show all countries','allmore');b.type='button';b.onclick=()=>{allMore=!allMore;again()};s.append(b)}
   return s};
  const catName=c=>look(c)[0]+'\u2002'+c,head=el('section'),out=[];
  head.append(el('div',label+many(new Set(rows.map(r=>r.t.id)).size),'mut'),el('div',money(sum(rows),cur),'alltotal'));
  // the daily average, for all trips or one year, follows the trip page: excluded items and dates outside the trip are left out
- {const ts=year?data.trips.filter(t=>t.home===cur&&t.items.length):[...new Set(rows.map(r=>r.t))],fs=ts.map(t=>figures(t,year)),days=fs.reduce((s,f)=>s+f.days,0),box=el('div',null,'allavg');
+ let tripDaysAll=0,avgOn=false;const lastDays=new Map(),spentDays=l=>new Set(l.flatMap(r=>datesOf(r.x).filter(d=>{const f=lastDays.get(r.t);return d>=f.first&&d<=f.last}))).size||1;
+ {const ts=year?data.trips.filter(t=>t.home===cur&&t.items.length):[...new Set(rows.map(r=>r.t))],fs=ts.map(t=>figures(t,year)),dates=new Set(fs.flatMap(f=>Array.from({length:f.days},(_,i)=>new Date(Date.parse(f.first)+i*864e5).toISOString().slice(0,10)))),days=dates.size,box=el('div',null,'allavg'); // a date shared by two trips is one day, as in the monthly average
   const add=(name,v)=>{const d=el('div');d.append(el('div',name,'mut'),el('b',money(v,cur)));box.append(d)};
+  tripDaysAll=days;ts.forEach((t,i)=>lastDays.set(t,fs[i]));
   if(days)add('Average per day',fs.reduce((s,f)=>s+f.avg*f.days,0)/days);
   if(box.childElementCount)head.append(box)}
  if(curs.length>1){const chips=el('div',null,'chips');chips.setAttribute('role','group');chips.setAttribute('aria-label','Budget currency');
@@ -974,13 +991,17 @@ function statsView(box,all,label,want,keep,again,year){
  panes.Payment=()=>section('By payment method',r=>r.x.pay||'Not recorded',k=>k);
  const pane=panes[want]?want:Object.keys(panes)[0],tabs=el('div',null,'tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Statistics by');
  Object.keys(panes).forEach(n=>{const b=el('button',n);b.type='button';b.setAttribute('aria-pressed',n===pane);b.onclick=()=>{keep(n);again()};tabs.append(b)});
- const list=panes[pane]();out.push(tabs,...(list?[list]:[]));
+ out.push(tabs);
+ if(tripDaysAll&&pane!=='Months'){out.push(avgPick());
+  // the same entries the average counts: not excluded, and inside the trip dates
+  if(statAvg){avgOn=true;rows=rows.map(r=>{const f=lastDays.get(r.t);return {...r,v:!f||r.x.extra?0:shareIn(r.x,f.first,f.last)}}).filter(r=>r.v)}}
+ const list=panes[pane]();if(list)out.push(list);
  box.replaceChildren(...out);
  return {cur,pane};
 }
 function renderTripCompare(){
  const cols=data.trips.filter(t=>t.items.length).sort((a,b)=>b.start.localeCompare(a.start)).map(t=>{const f=figures(t);
-  return {k:t.id,order:t.start,label:t.name,c:t.home,rows:t.items.map(x=>({x,t,v:home(x)})),total:f.total,avg:f.days?f.avg:null,days:f.days}});
+  return {k:t.id,order:t.start,label:t.name,c:t.home,rows:t.items.map(x=>({x,t,v:home(x)})),daily:t.items.filter(x=>!x.extra).map(x=>({x,t,v:shareIn(x,f.first,f.last)})),total:f.total,avg:f.days?f.avg:null,days:f.days}});
  renderCompare(cols,pickedTrips,['trHint','trPick','trTable'],'trips','Days');
 }
 function expUI(){const was=$('expTrip').value;
@@ -1155,7 +1176,7 @@ function barUI(){
   const step=v=>{changing=v;barUI()},apply=(key,v,name)=>{const old=xs.map(x=>[x,x[key]]),places=t.places;xs.forEach(x=>x[key]=v);if(key==='place'&&v&&!placesOf(t).includes(v))t.places=[...placesOf(t),v];undo={from:t.id,key,old,places:key==='place'?places||[]:null,label:'Changed '+count+' to '+name,text:'Changed back'};stopSelect();store();fillTrip();render();toast('Changed '+count+' to '+name)};
   $('barBtns').className=changing==='pick'?'dest':'catpick';
   if(changing==='pick')[['Category','cat'],['Payment method','pay'],['Country','place']].forEach(([name,key])=>{btn('',()=>step(key));const b=$('barBtns').lastChild,n=el('span');n.append(el('b',name));b.append(n,el('i','›'))});
-  if(changing==='cat')catList().forEach(c=>btn(look(c)[0]+'\u2002'+c,()=>apply('cat',c,c)));
+  if(changing==='cat')pickable().forEach(c=>btn(look(c)[0]+'\u2002'+c,()=>apply('cat',c,c)));
   if(changing==='pay')pays().forEach(k=>btn(k,()=>apply('pay',k,k)));
   if(changing==='place'){[...new Set([...placesOf(t),...t.items.map(x=>x.place).filter(Boolean)])].forEach(c=>btn(placeName(c),()=>apply('place',c,country(c))));
    btn('No country',()=>apply('place','','No country'));
@@ -1246,7 +1267,7 @@ function closePages(){$('setPage').hidden=$('histPage').hidden=true;stopSelect()
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>leavePage());
 
 // a new entry starts with the category, then the rest
-function drawGrid(){if($('catPage').hidden)return;$('catGrid').replaceChildren(...catList().filter(c=>c!=='Uncategorised').map(c=>{const b=el('button');b.type='button';b.append(el('span',look(c)[0]),c);b.onclick=()=>toForm(c);return b}))}
+function drawGrid(){if($('catPage').hidden)return;$('catGrid').replaceChildren(...pickable().filter(c=>c!=='Uncategorised').map(c=>{const b=el('button');b.type='button';b.append(el('span',look(c)[0]),c);b.onclick=()=>toForm(c);return b}))}
 // the edit panel is shared with the entry page: it moves here and back
 const catBoxHome=$('newCatBox').nextElementSibling;
 const homeCats=()=>{if($('newCatBox').parentNode!==$('setCat'))return;closeCats();catBoxHome.before($('newCatBox'));catUI()};
@@ -1354,7 +1375,7 @@ $('restorePick').onchange=restoreInfo;
 $('restoreNo').onclick=endRestore;
 $('restoreGo').onclick=()=>{const list=chosenTrips();
  // on a fresh install, the whole category list comes back as it was
- if(!data.trips.some(t=>t.items.length)&&!data.cats?.length&&!data.gone?.length){data.cats=backupData.cats;data.gone=backupData.gone;data.order=backupData.order}
+ if(!data.trips.some(t=>t.items.length)&&!data.cats?.length&&!data.gone?.length){data.cats=backupData.cats;data.gone=backupData.gone;data.order=backupData.order;data.hidden=backupData.hidden}
  const paidWith=new Set(list.flatMap(t=>t.items.map(x=>x.pay)));
  if(!data.trips.some(t=>t.items.length)&&!data.pays)data.pays=backupData.pays;
  else (Array.isArray(backupData.pays)?backupData.pays:[]).forEach(p=>{if(paidWith.has(p)&&!pays().includes(p))data.pays=[...pays(),p]});
