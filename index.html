@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if(/iP(hone|ad|od)/.test(navigator.userAgent))document.querySelector('meta[name=viewport]').content+=',maximum-scale=1'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -42,8 +43,28 @@ button.main{background:var(--acc);border-color:var(--acc);color:var(--on);font-w
 .bar{height:10px;border-radius:5px;background:var(--acc);margin:3px 0 9px}
 .item{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:9px 0}
 .tiles{display:flex;gap:8px;margin:10px 0 4px;border-top:1px solid var(--line);padding-top:10px}.tiles>div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-start}.tiles b{overflow-wrap:anywhere}
-#cats details,#placeStats details{background:none;border:0;border-radius:0;padding:0;margin:0 0 6px}#cats .bar,#placeStats .bar{margin-bottom:4px}.line{display:flex;justify-content:space-between;gap:10px;padding:5px 0 5px 22px;border-top:1px solid var(--line);font-size:14px}.line>span:first-child{min-width:0;overflow-wrap:anywhere}.line>span:last-child{white-space:nowrap}.line>.entry{display:flex;gap:12px;flex:1}.entry>.when{flex:0 0 3.5em;white-space:nowrap}
-.pays{display:flex;gap:6px}.pays button{flex:1;min-width:0;padding:6px 2px;font-size:12px}.pays span{display:block;font-size:22px}.pays button[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:var(--on);font-weight:600}
+#cats details,#placeStats details{background:none;border:0;border-radius:0;padding:0;margin:0 0 6px}#cats .bar,#placeStats .bar{margin-bottom:4px}.line{display:flex;justify-content:space-between;gap:10px;padding:5px 0 5px 22px;border-top:1px solid var(--line);font-size:14px}.line>span:first-child{min-width:0;overflow-wrap:anywhere}.line>span:last-child{white-space:nowrap}
+#histFilters{display:flex;gap:6px;margin:8px 0}#histFilters .fbox{position:relative;flex:1;min-width:0;display:flex;align-items:center;justify-content:center;height:30px;border:1px solid var(--line);border-radius:10px;font-size:13px}#histFilters .fbox>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}#histFilters .fbox:first-child{flex:1.3}#histFilters .fbox[hidden]{display:none}#histFilters .fbox.on{border-color:var(--acc);border-width:2px;font-weight:600}#histFilters select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
+#histSum{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;font-size:14px}#histSum[hidden]{display:none}#histSum button{font-size:13px;padding:4px 10px}
+.stepper{display:flex;gap:8px;align-items:center}.stepper input[type=number]{flex:0 0 76px;width:76px;height:44px;text-align:center;font-size:18px;-moz-appearance:textfield;appearance:textfield}.stepper input::-webkit-inner-spin-button{display:none}.stepper button{flex:0 0 52px;height:44px;padding:0;font-size:24px;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* full history is compact, to fit more entries on a screen */
+html #histSection #histList .item{padding:6px 9px;margin-top:4px;border-radius:12px;gap:9px;font-size:14px;line-height:1.3}
+html #histSection #histList .ic{flex-basis:30px;height:30px;font-size:16px;border-radius:9px;align-self:center}
+html #histSection #histList .item .mut{font-size:12px}
+/* the details line runs under the amount, so it stays on one line */
+html #histSection #histList .item{display:grid;grid-template-columns:30px minmax(0,1fr) auto;column-gap:9px;row-gap:0;align-content:center}
+html #histSection #histList .item>div:nth-child(1){grid-column:1;grid-row:1/span 2}
+html #histSection #histList .item>div:nth-child(2){display:contents}
+html #histSection #histList .item>div:nth-child(2)>div{grid-column:2/4;min-width:0;overflow-wrap:anywhere}
+html #histSection #histList .item>div:nth-child(2)>div:first-child{grid-column:2;grid-row:1}
+html #histSection #histList .item>div:nth-child(3){display:contents}
+html #histSection #histList .item>div:nth-child(3)>div{grid-column:3;grid-row:1;justify-self:end;white-space:nowrap}
+html #histSection #histList .item>div:nth-child(3)>div+div{grid-row:2}
+html #histSection #histList .item:has(>div:nth-child(3)>div+div)>div:nth-child(2)>.mut{grid-column:2}
+html #histSection #histList .day{margin-top:7px}html #histSection #histList .day h3{font-size:13px;padding:1px 2px}
+html #histPage .chips{gap:6px;margin:6px 0}html #histPage .chips button{font-size:13px;padding:5px 10px}
+html #histPage .backtop{flex-direction:row;align-items:center;gap:10px}.line>.entry{display:flex;gap:12px;flex:1}.entry>.when{flex:0 0 3.5em;white-space:nowrap}
+.pays{display:flex;flex-wrap:wrap;gap:6px}.pays button{flex:1 0 17%;overflow-wrap:anywhere;min-width:0;padding:6px 2px;font-size:12px}.pays span{display:block;font-size:22px}.pays button[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:var(--on);font-weight:600}
 .cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:8px;width:100%;align-items:start}.cols>*{min-width:0;overflow-wrap:anywhere}.cols>*+*{text-align:right}
 .cols.four{grid-template-columns:minmax(0,1.15fr) 58px minmax(0,1.05fr) minmax(0,1.05fr);gap:5px}.four>:nth-child(2){text-align:left}.four .fl{font-weight:400;white-space:nowrap}.four .fl.first{margin-left:6px}.card.four{font-size:13px}@media(max-width:370px){.card.four{font-size:11.5px;padding-left:0;padding-right:0}.card.four b{font-size:13px}.cols.four{grid-template-columns:minmax(0,1.15fr) 54px minmax(0,1.05fr) minmax(0,1.05fr);gap:4px}}
 .head{padding:0 8px 6px;font-size:12px;color:var(--mut)}
@@ -86,6 +107,7 @@ textarea{resize:vertical}/* country boxes: the arrow sits inside the box, and st
 #titleText{display:block;padding:2px 34px 4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:italic 700 34px/1.2 Georgia,'Times New Roman',serif;color:var(--acc)}
 /* the real list sits invisibly over the title, so it opens in the normal text size */
 .title select{position:absolute;inset:0;height:100%;opacity:0;font-size:16px;cursor:pointer}
+.catpick{display:grid;grid-template-columns:1fr 1fr;gap:6px}#bar .catpick button{text-align:left;padding:10px;overflow-wrap:anywhere}#bar .catpick select{grid-column:1/-1;width:100%}#bar .catpick .back-link{grid-column:1/-1;text-align:center;border:0;background:none;color:var(--mut);font-size:14px}
 .dest{display:flex;flex-direction:column}#bar .dest button{display:flex;align-items:center;gap:10px;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9px 4px}
 .dest span{flex:1;min-width:0;overflow-wrap:anywhere}.dest b{display:block;font:italic 700 19px Georgia,serif;color:var(--acc)}.dest small{font-size:12px;color:var(--mut)}.dest i{font:normal 26px Georgia,serif;color:var(--acc)}
 #bar .dest button.back-link{border:0;justify-content:center;color:var(--mut);font-size:14px}
@@ -183,6 +205,47 @@ html[data-style=bold] .tiles.budgeted>div:not(:first-child){padding-top:8px;padd
 @media (prefers-reduced-motion:reduce){.cv-plane{animation:none;left:calc(50% - 48px)}}
 #catGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:4px}#catGrid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:82px;padding:8px 0;font-size:10px;letter-spacing:-.3px;line-height:1.25;background:var(--card);border-radius:16px;overflow-wrap:anywhere}#catGrid span{font-size:28px;line-height:1.2}
 #catSkip{background:var(--btn);border-color:var(--btn);color:var(--btnink);font-weight:600}#amt{border:3px solid var(--btn)}#newCatBox{margin-top:22px;border:1.5px solid var(--acc);border-radius:16px;padding:40px 12px 12px;position:relative}#closeCatBox{position:absolute;top:4px;right:4px;border:0;background:none;padding:6px 10px;font-size:20px;line-height:1;color:var(--acc)}.catlinks{display:flex;gap:18px;margin:4px 0}.catlinks button{border:0;background:none;padding:8px 2px;font-size:14px;color:var(--acc)}.catlinks #dropCat{color:var(--bad);margin-left:auto}.catlinks #dropCat[hidden]+#cancelCat{margin-left:auto}#emojiGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px;max-height:200px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:6px;overscroll-behavior:contain}#emojiGrid button{border:0;background:none;font-size:24px;line-height:1;padding:7px 0;min-height:0}
+
+/* a permanent bar at the bottom */
+#tabs5{position:fixed;left:0;right:0;bottom:0;z-index:1;background:var(--card);border-top:1px solid var(--line);padding:4px 6px max(6px,env(safe-area-inset-bottom))}
+#tabs5 .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);align-items:end}
+html #tabs5 button{background:none;border:0;border-radius:10px;padding:4px 0;min-height:48px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;line-height:1.2;color:var(--mut)}
+#tabs5 button i{display:grid;place-items:center;height:26px}
+html #tabs5 button[aria-current=page]{color:var(--acc);font-weight:700}
+html #tabs5 #nav_tAdd{color:var(--ink);font-weight:700}
+#tabs5 #nav_tAdd i{width:56px;height:56px;margin-top:-24px;border-radius:50%;background:var(--btn);color:var(--btnink);display:grid;place-items:center;box-shadow:0 0 0 4px var(--card)}
+body{padding-bottom:96px!important}
+#tripView .searchrow,.searchrow #openLook,.searchrow,#back,#homeBody>.tabs,#homeNew,#list,#openHist{display:none!important}
+#findBox .searchrow{display:flex!important}
+body.undoing #bar{bottom:66px}
+#selBtn,#filtBtn{float:right;font-size:13px;padding:4px 10px}#filtBtn{margin-right:6px}#filtBtn[aria-expanded=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+#histFilters,#histSum,#histSection #histList{clear:both}
+/* statistics: names in the heading font, numbers in a fixed-width font */
+h2[data-cur]::after{content:'in ' attr(data-cur);float:right;font:400 12px ui-monospace,'SF Mono',Menlo,monospace;color:var(--mut);margin-top:4px}
+#cats summary,#placeStats summary{list-style:none;display:block}#cats summary::-webkit-details-marker,#placeStats summary::-webkit-details-marker{display:none}
+.srow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.sname{font-family:var(--hfont);font-weight:600;min-width:0;overflow-wrap:anywhere}.sname small{font-weight:400;font-size:12px;color:var(--mut)}
+summary .sname::after{content:' ›';color:var(--mut)}details[open]>summary .sname::after{content:' ⌄'}
+.snum,#cats .line>span:last-child,#placeStats .line>span:last-child{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-weight:500;font-size:14px;white-space:nowrap}
+.strack{display:flex;align-items:center;gap:8px;margin-top:4px}.strack>div{flex:1;min-width:0}.strack .bar{margin:0!important;height:6px}
+.spct{flex:0 0 38px;text-align:right;font:400 12px ui-monospace,'SF Mono',Menlo,monospace;color:var(--mut)}.stat{margin-bottom:10px}#cats details,#placeStats details{margin-bottom:12px!important}
+.backrow{margin:8px 0;font-size:15px}
+#histFilters[hidden]{display:none}
+#homeBody.stats>.tabs{display:flex!important}
+
+/* home: the year at a glance, then a card for each trip */
+#homeSum{margin:10px 0 0;padding:16px;background:var(--card);border-radius:20px}#homeSum .lbl{font-size:13px}#homeSum .sum{font:700 34px var(--hfont);line-height:1.3;overflow-wrap:anywhere}
+html[data-style=bold] #homeSum{background:var(--head);color:var(--headink);margin:0 -14px;padding:0 22px 22px;border-radius:0 0 32px 32px}html[data-style=bold] #homeSum .sum{color:var(--btn)}
+html[data-style=bold] body.hassum:not(.intrip) h1{border-radius:0;padding-bottom:12px}
+#tripsBox{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}#trips h2{margin:18px 2px 0}
+#trips .tcard{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;width:100%;text-align:left;margin-top:10px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;color:inherit}
+.tcard>span{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}.tcard>.r{text-align:right;margin-left:auto}.tcard b{font-size:19px}.tcard strong{font-size:17px}.tcard small{font-size:12px;color:var(--mut)}
+#trips .tcard.soon{background:var(--btn);color:var(--btnink);border-color:var(--btn)}.tcard.soon small{color:inherit}
+.tcard>.tbar{flex:0 0 100%;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.tbar i{display:block;height:100%;background:var(--acc)}
+h1{white-space:nowrap}h1 .flight{display:flex;align-items:center;flex:0 1 110px;min-width:0;color:var(--headink,var(--acc));animation:h1fly .85s ease-out}h1 .flight i{flex:1;min-width:0;height:3px;border-radius:3px;margin-right:-4px;background:linear-gradient(90deg,transparent,currentColor)}html:not([data-style=bold]) h1 .flight{color:var(--acc)}@keyframes h1fly{from{transform:translateX(-90px);opacity:0}}@media (prefers-reduced-motion:reduce){h1 .flight{animation:none}}
+#trips .tcard:not(.soon){margin-top:7px;padding:8px 12px;gap:4px 10px;border-radius:14px;line-height:1.3}.tcard:not(.soon) b{font-size:16px}.tcard:not(.soon) strong{font-size:15px}.tcard:not(.soon) small{font-size:11.5px}.tcard>.tbar{height:4px}#trips h2{margin-top:14px}
+.page button,.page select,.page input:not([type=checkbox]):not([type=radio]),.page textarea{font-size:14px;padding:7px 10px}.page input[type=date]{min-height:38px}.page input::file-selector-button{font:inherit;font-size:13px}.page summary{font-size:15px}
+.setrow{width:100%;text-align:left;margin-top:10px}.setrow::after{content:'›';float:right}.setcheck{color:var(--ink);font-size:14px;margin:12px 0 0}#setCat #newCatBox>label:last-child{display:none}
+.payrow{display:flex;gap:5px;margin-top:8px}.payrow input{flex:1;min-width:0}.payrow input:first-child{flex:0 0 44px;text-align:center;padding-left:2px;padding-right:2px}.payrow input[readonly]{opacity:.6}.page .payrow button{flex:0 0 auto;min-width:34px;padding:6px 8px}.payrow button:disabled{opacity:.3}
 </style>
 </head>
 <body>
@@ -195,12 +258,14 @@ html[data-style=bold] .tiles.budgeted>div:not(:first-child){padding-top:8px;padd
 <script>
 // cover page: about a second on every fresh start, tap to skip
 (()=>{const c=document.getElementById('cover');
+ try{if(localStorage.getItem('travel-expenses-splash')==='0'){c.remove();return}}catch(e){}
  c.hidden=false;const done=()=>{c.classList.add('gone');setTimeout(()=>c.remove(),250)};c.onclick=done;setTimeout(done,800)})();
 </script>
 
 <main>
-<h1>Travel Expense <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true" style="flex:none"><path transform="rotate(90 32 32)" fill="currentColor" d="M32 3c3 0 4.5 3.5 4.5 8v13L60 38v6L36.5 36.500 35.500 50 43 56v4.500L32 57.500 21 60.500V56l7.500-6-1-13.500L4 44v-6L27.500 24V11c0-4.500 1.500-8 4.500-8z"/></svg></h1>
+<h1>Travel Expense <span class="flight" aria-hidden="true"><i></i><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true" style="flex:none"><path transform="rotate(90 32 32)" fill="currentColor" d="M32 3c3 0 4.5 3.5 4.5 8v13L60 38v6L36.5 36.500 35.500 50 43 56v4.500L32 57.500 21 60.500V56l7.500-6-1-13.500L4 44v-6L27.500 24V11c0-4.500 1.500-8 4.500-8z"/></svg></span></h1>
 <div id="homeView">
+ <div id="homeSum" hidden></div>
  <div class="searchrow"><input type="search" id="q" placeholder="🔍 Search all expenses" aria-label="Search all expenses" autocomplete="off"><button type="button" id="openLook" aria-label="Settings" title="Settings">⚙️</button></div>
  <section id="found" hidden><div class="mut" id="foundCount" role="status"></div><div id="foundList"></div></section>
  <div id="homeBody">
@@ -208,7 +273,7 @@ html[data-style=bold] .tiles.budgeted>div:not(:first-child){padding-top:8px;padd
  <section id="monthBox" hidden><h2>Month view</h2><div class="cols head"><span>Month</span><span>Total</span><span>Average</span></div><div id="months"></div>
   </section>
  <details id="compare" hidden><summary>Compare</summary><div class="mut" id="cmpHint"></div><div class="chips" id="cmpPick"></div><div class="scroll" id="cmpTable"></div></details>
- <section id="tripsBox"><h2>All trips</h2><div class="cols four head"><span>Trip</span><span>Date</span><span>Total</span><span>Average</span></div><div id="trips"></div>
+ <section id="tripsBox"><div id="trips"></div>
   <button type="button" class="main" id="homeNew">Start a new trip</button></section>
  <details id="compareTrips"><summary>Compare</summary><div class="mut" id="trHint"></div><div class="chips" id="trPick"></div><div class="scroll" id="trTable"></div></details>
 </div>
@@ -227,7 +292,7 @@ html[data-style=bold] .tiles.budgeted>div:not(:first-child){padding-top:8px;padd
 </section>
 </div>
 
-<section id="histSection" style="cursor:pointer"><h2>History</h2><div class="chips curpick" role="group" aria-label="Currency shown"></div><div id="list"></div><button type="button" id="openHist" style="width:100%;margin-top:8px"></button></section>
+<section id="histSection"><h2>History</h2><div id="list"></div><button type="button" id="openHist" style="width:100%;margin-top:8px"></button></section>
 
 <div class="page" id="setPage" role="dialog" aria-modal="true" aria-labelledby="setTitle" hidden><div class="inner">
  <div class="top backtop"><button type="button" data-close aria-label="Back">←</button><h2 id="setTitle">Trip settings</h2></div>
@@ -250,14 +315,14 @@ html[data-style=bold] .tiles.budgeted>div:not(:first-child){padding-top:8px;padd
 </div></div>
 <div class="page" id="histPage" role="dialog" aria-modal="true" aria-labelledby="histTitle" hidden><div class="inner">
  <div class="top backtop"><button type="button" data-close aria-label="Back">←</button><h2 id="histTitle" class="quiet">Full history</h2></div>
- <div class="chips" id="histModes" role="group" aria-label="Group history by"></div>
- <div class="chips curpick" role="group" aria-label="Currency shown"></div>
+ <div id="histFilters" role="group" aria-label="Filter history"></div>
+ <div id="histSum" aria-live="polite" hidden></div>
  <div id="histList"></div>
 </div></div>
 <div class="page" id="catPage" role="dialog" aria-modal="true" aria-labelledby="catTitle" style="z-index:4" hidden><div class="inner">
  <div class="top backtop"><button type="button" id="catClose" aria-label="Cancel">✕</button><h2 id="catTitle">Choose a category</h2></div>
  <div id="catGrid"></div>
- <div class="row" style="margin-top:14px"><button type="button" id="catSkip">Skip</button><button type="button" id="catNew">✏️ Edit</button></div>
+ <div class="row" style="margin-top:14px"><button type="button" id="catSkip">Skip</button><button type="button" id="catNew">Edit</button></div>
  <div id="catEdit"></div>
 </div></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="formTitle" hidden><div class="inner">
@@ -281,9 +346,9 @@ html[data-style=bold] .tiles.budgeted>div:not(:first-child){padding-top:8px;padd
    <div><label for="date" id="dateLabel" class="quiet">Date</label><input id="date" type="date" required></div>
    <div id="entryCombo"><label for="entryToggle" class="quiet">Country</label><button type="button" id="entryToggle" aria-expanded="false" aria-controls="entryPop">🌍</button><div id="entryPop" hidden><input id="placeFind" placeholder="Search country" aria-label="Search country" autocomplete="off" autocorrect="off" spellcheck="false"><div id="entryList" role="listbox"></div></div><input type="hidden" id="place"></div>
   </div>
-  <button type="button" id="formEdit" style="border:0;background:none;padding:6px 2px 0;font-size:13px;color:var(--acc)">✏️ Edit</button>
+  <button type="button" id="formEdit" style="border:0;background:none;padding:6px 2px 0;font-size:13px;color:var(--acc)">Edit</button>
   <label><input type="checkbox" id="spread">Spread across days</label>
-  <div id="spreadBox" hidden><label for="days">Number of days</label><input id="days" type="number" inputmode="numeric" min="2" max="731" step="1"><div class="mut" id="spreadHint" style="margin-top:4px"></div></div>
+  <div id="spreadBox" hidden><label for="days">How many days?</label><div class="stepper"><button type="button" id="daysLess" aria-label="One day fewer">−</button><input id="days" type="number" readonly min="2" max="731"><button type="button" id="daysMore" aria-label="One day more">+</button></div><div class="mut" id="spreadHint" style="margin-top:4px"></div></div>
   <div id="newCatBox" hidden><button type="button" id="closeCatBox" aria-label="Close">✕</button><label for="newCat" id="catLabel" class="quiet">New category: emoji and name</label><div class="row"><input id="newEmoji" aria-label="Choose an emoji" placeholder="🙂" maxlength="16" autocomplete="off" inputmode="none" style="flex:0 0 58px;text-align:center"><input id="newCat" maxlength="30" placeholder="Category Name"><button type="button" id="addCat" style="flex:0 0 auto">Add</button></div>
    <div id="emojiGrid" role="group" aria-label="Emoji" hidden></div>
    <div class="catlinks"><button type="button" id="openOrder">↕ Change the order</button><button type="button" id="dropCat" class="bad">Remove</button><button type="button" id="cancelCat">Cancel</button></div>
@@ -306,20 +371,35 @@ html[data-style=bold] .tiles.budgeted>div:not(:first-child){padding-top:8px;padd
 </div></div>
 <div id="toast" role="status"></div>
 
+<div class="chips curpick" role="group" aria-label="Currency shown"></div>
 <section id="placeSection" hidden><h2>Place</h2><div id="placeStats"></div></section>
-<section><h2>Category</h2><div class="chips curpick" role="group" aria-label="Currency shown"></div><div id="cats"></div></section>
+<section><h2>Category</h2><div id="cats"></div></section>
 <section><h2>Payment method</h2><div id="pays"></div></section>
 
 
 </div>
 <div class="page" id="lookPage" role="dialog" aria-modal="true" aria-labelledby="lookTitle" style="z-index:3" hidden><div class="inner">
  <div class="top"><h2 id="lookTitle">Settings</h2><button type="button" id="lookDone">Done</button></div>
+ <details id="catsBox"><summary>Categories</summary>
+ <button type="button" id="setCatBtn" class="setrow">Edit categories</button>
+ <div id="setCat"></div>
+ <label class="setcheck"><input type="checkbox" id="skipCat">Skip the category screen when adding</label>
+ </details>
+ <details id="payBox"><summary>Payment methods</summary>
+ <div id="payList"></div>
+ <div class="payrow"><input id="payIcon" maxlength="16" placeholder="🙂" aria-label="Emoji for the new payment method"><input id="payName" maxlength="20" placeholder="New payment method" aria-label="New payment method"><button type="button" id="payAdd">Add</button></div>
+ <div class="bad" id="payErr" role="alert"></div>
+ <div class="mut">Applies to all trips. Cash can't be renamed or removed, as cash rates depend on it.</div>
+ </details>
+ <details id="genBox"><summary>General</summary>
+ <label class="setcheck"><input type="checkbox" id="splashOn">Show the splash screen</label>
+ <label for="newCur">Budget currency for new trips</label><select id="newCur"></select>
+ </details>
  <details id="styleBox"><summary>Style <span class="mut" id="lookName"></span></summary>
  <div class="tabs" id="styleTabs" role="group" aria-label="Style"><button type="button" data-s="bold">Bold</button><button type="button" data-s="quiet">Quiet</button></div>
  <div class="swatches" id="swatches"></div>
  </details>
- <div style="border-top:1px solid var(--line);margin-top:12px;padding:14px 0 2px"><label style="color:var(--ink);font-size:16px;font-weight:600;margin:0"><input type="checkbox" id="skipCat">Skip the category screen when adding</label></div>
- <details id="expBox">
+  <details id="expBox">
  <summary>Export and backup</summary>
  <p class="mut">Entries are stored only in this browser, so back up now and then. Back up always saves everything.</p>
  <label for="expTrip" id="expLabel">What to export as CSV</label><select id="expTrip"></select>
@@ -361,7 +441,8 @@ function look(c){if(data.catEdit&&Object.hasOwn(data.catEdit,c))return data.catE
 const KEY='daybook-v1',$=i=>document.getElementById(i);
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const newTrip=()=>({id:uid(),name:'My trip',home:'SGD',budget:0,start:today(),end:'',manualStart:false,manualEnd:false,items:[],rates:{}});
+const newCur=()=>{try{const c=localStorage.getItem('travel-expenses-newcur');return /^[A-Z]{3}$/.test(c)?c:'SGD'}catch(e){return 'SGD'}};
+const newTrip=()=>({id:uid(),name:'My trip',home:newCur(),budget:0,start:today(),end:'',manualStart:false,manualEnd:false,items:[],rates:{}});
 const valid=d=>d&&Array.isArray(d.trips)&&d.trips.length&&d.trips.every(t=>t&&Array.isArray(t.items)&&/^[A-Z]{3}$/.test(t.home));
 let data,editing=null,armed=null;
 const RENAMED={'No category':'Uncategorised','Flights':'Flight','Stay':'Accommodation','Other':'Misc','Transport':'Transportation','Card Fees':'Fees & Charges'};
@@ -434,9 +515,12 @@ function orderUI(focus){const list=catList().slice(1);
   [['▲',-1,'up'],['▼',1,'down']].forEach(([sign,step,word])=>{const b=el('button',sign);b.type='button';b.disabled=!list[i+step];b.setAttribute('aria-label','Move '+c+' '+word);
    b.onclick=()=>{const next=[...list];[next[i],next[i+step]]=[next[i+step],next[i]];data.order=next;store();orderUI([i+step,step])};r.append(b)});return r}));
  if(focus){const bs=$('orderList').children[focus[0]].querySelectorAll('button'),b=bs[focus[1]<0?0:1];(b.disabled?bs[focus[1]<0?1:0]:b).focus()}}
+// it is also opened from Settings on the home page, so it cannot sit inside the trip screen
+document.body.append($('orderPage'));
 $('openOrder').onclick=()=>{orderUI();$('orderPage').hidden=false;$('orderPage').scrollTop=0};
 $('orderDone').onclick=()=>{$('orderPage').hidden=true;backToList()};
-function catUI(pick){queueMicrotask(drawGrid);const own=Array.isArray(data.cats)?data.cats:[];$('cat').replaceChildren();const list=catList();if(pick&&!list.includes(pick))list.push(pick);list.forEach(c=>$('cat').add(new Option(look(c)[0]+'\u2002'+c,c)));if($('newCatBox').parentNode.id==='catEdit')$('cat').add(new Option('✏️ Edit',NEW));if(pick)$('cat').value=pick;$('newCatBox').hidden=$('cat').value!==NEW;if($('cat').value!==NEW)lastCat=$('cat').value;ownUI();catFace()}
+const catsInList=()=>['catEdit','setCat'].includes($('newCatBox').parentNode.id);
+function catUI(pick){queueMicrotask(drawGrid);const own=Array.isArray(data.cats)?data.cats:[];$('cat').replaceChildren();const list=catList();if(pick&&!list.includes(pick))list.push(pick);list.forEach(c=>$('cat').add(new Option(look(c)[0]+'\u2002'+c,c)));if(catsInList())$('cat').add(new Option('Edit',NEW));if(pick)$('cat').value=pick;$('newCatBox').hidden=$('cat').value!==NEW;if($('cat').value!==NEW)lastCat=$('cat').value;ownUI();catFace()}
 let lastCat='Uncategorised';
 // a preference of this device: + Add can go straight to the entry form
 const SKIPKEY='travel-expenses-skip-category';
@@ -454,7 +538,7 @@ function ownUI(){const list=catList().slice(1),on=canEdit(catPick);$('ownBox').h
  $('ownCats').replaceChildren(...list.map(c=>{const b=el('button',look(c)[0]+'\u2002'+c);b.type='button';b.setAttribute('aria-pressed',c===catPick);b.onclick=()=>{pickCat(c);$('newCat').scrollIntoView({block:'center'})};return b}))}
 function pickCat(c){$('emojiGrid').hidden=true;catPick=c;dropArmed=false;$('newCat').value=c||'';$('newEmoji').value=c?look(c)[0]:'';$('err').textContent='';ownUI()}
 // on the category screen the list uses its own entry; on the entry form the chosen category stays put
-function backToList(){if($('newCatBox').parentNode.id==='catEdit'){catUI();$('cat').value=NEW}else{const c=$('cat').value;catUI(catList().includes(c)?c:'Uncategorised')}$('newCatBox').hidden=false;catFace()}
+function backToList(){if(catsInList()){catUI();$('cat').value=NEW}else{const c=$('cat').value;catUI(catList().includes(c)?c:'Uncategorised')}$('newCatBox').hidden=false;catFace()}
 $('formEdit').onclick=()=>{if(!$('newCatBox').hidden){closeCats();return}pickCat(null);$('newCatBox').hidden=false;$('newCatBox').scrollIntoView({block:'nearest'})};
 $('closeCatBox').onclick=()=>closeCats();
 $('cancelCat').onclick=()=>canEdit(catPick)?pickCat(null):closeCats();
@@ -474,7 +558,7 @@ function saveCat(old,name,emoji){
   // the new name keeps the old one's place in the list
   data.order=list.slice(1).map(c=>c===old?name:c);
   data.trips.forEach(t=>t.items.forEach(x=>{if(x.cat===old)x.cat=name}))}
- store();pickCat(null);if($('newCatBox').parentNode.id==='catEdit')backToList();else catUI($('cat').value===old?name:$('cat').value);render();toast('Category saved')}
+ store();pickCat(null);if(catsInList())backToList();else catUI($('cat').value===old?name:$('cat').value);render();toast('Category saved')}
 const firstEmoji=v=>v.trim()?(Intl.Segmenter?[...new Intl.Segmenter().segment(v.trim())][0].segment:[...v.trim()][0]):'';
 function addCat(){const n=$('newCat').value.trim();if(!n){$('err').textContent='Type a name for the category.';return}
  if(canEdit(catPick)){saveCat(catPick,n,firstEmoji($('newEmoji').value));return}
@@ -496,17 +580,22 @@ $('newCat').onkeydown=$('newEmoji').onkeydown=e=>{if(e.key==='Enter'){e.preventD
 let rateOpen=false;
 const shown=r=>r>0?String(+(1/r).toPrecision(8)):'';
 const opened=new Set();
-const PAYS=['Cash','Debit card','Credit card','QR','Others'];
+const BASEPAYS=['Cash','Debit card','Credit card','QR','Others'];
+// your own list once you have changed it; Cash is always in it, because cash rates hang on it
+const pays=()=>{const l=Array.isArray(data.pays)?data.pays.filter(p=>typeof p==='string'&&p):[];return l.length?(l.includes('Cash')?l:['Cash',...l]):BASEPAYS};
+const defPay=t=>{const l=pays();return l.includes(t.defPay)?t.defPay:l.includes('Credit card')?'Credit card':l[0]};
 const PAYICON={'Cash':['💵','Cash'],'Debit card':['🏧','Debit'],'Credit card':['💳','Credit'],'QR':['📱','QR'],'Others':['⋯','Others']};
-PAYS.forEach(v=>$('tPay').add(new Option(v,v)));
-function payUI(v){$('pay').value=v??(PAYS.includes(trip().defPay)?trip().defPay:'Credit card');[...$('payBtns').children].forEach(b=>b.setAttribute('aria-pressed',b.value===$('pay').value))}
+function payUI(v){$('pay').value=v??defPay(trip());[...$('payBtns').children].forEach(b=>b.setAttribute('aria-pressed',b.value===$('pay').value))}
 // moving to or from cash must always swap the rate, including on a saved or typed one
 function payPick(p){const before=$('pay').value;payUI(p);const t=trip(),c=$('cur').value,old=editing&&t.items.find(x=>x.id===editing&&x.cur===c);
   const cashSwap=(before==='Cash')!==(p==='Cash')&&!!(t.cash&&t.cash[c]);
   if(cashSwap){if(old&&(old.pay==='Cash')===(p==='Cash')){savedRate(old);rateUI()}else autoRate()}
   else if(!editing&&!rateTyped)autoRate();else rateUI();
   spreadUI()}
-PAYS.forEach(p=>{const b=document.createElement('button');b.type='button';b.value=p;b.setAttribute('aria-label',p);b.append(Object.assign(document.createElement('span'),{textContent:PAYICON[p][0]}),PAYICON[p][1]);b.onclick=()=>payPick(p);$('payBtns').append(b)});
+const payIcon=p=>data.payIcons&&Object.hasOwn(data.payIcons,p)?data.payIcons[p]:Object.hasOwn(PAYICON,p)?PAYICON[p][0]:'💠';
+function payList(){
+ $('payBtns').replaceChildren(...pays().map(p=>{const b=el('button');b.type='button';b.value=p;b.setAttribute('aria-label',p);b.setAttribute('aria-pressed',p===$('pay').value);b.append(el('span',payIcon(p)),Object.hasOwn(PAYICON,p)?PAYICON[p][1]:p);b.onclick=()=>payPick(p);return b}));
+ $('tPay').replaceChildren(...pays().map(p=>new Option(p,p)))}
 var tripArmed;
 // which rate fills in: your cash rate when paying cash, otherwise the day's rate, otherwise the last one used
 let rateAuto=0,rateTyped=false,rateNote='';
@@ -556,6 +645,7 @@ function resetForm(){editing=null;$('entryPop').hidden=true;placeSet(trip().last
 const dayCount=()=>{const n=Number($('days').value);return Number.isInteger(n)&&n>1?n:0};
 const lastDay=(from,n)=>new Date(Date.parse(from)+(n-1)*DAY).toISOString().slice(0,10);
 function spreadUI(){const on=$('spread').checked,t=trip(),a=num($('amt').value),c=$('cur').value,r=c===t.home?1:1/num($('rate').value),from=$('date').value;
+ if(on&&!$('days').value)$('days').value=2;
  $('spreadBox').hidden=!on;$('dateLabel').textContent=on?'From date':'Date';$('dateLabel').classList.toggle('quiet',!on);
  const n=on&&from&&dayCount()<=731?dayCount():0;
  $('spreadHint').textContent=n?'Until '+new Date(lastDay(from,n)).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})+(a>0&&r>0&&r<Infinity?' · '+money(a*r/n)+' a day':''):''}
@@ -597,7 +687,7 @@ $('entryToggle').onclick=()=>$('entryPop').hidden?openEntry():entryList(false);
 $('placeFind').onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();entryList(false);$('placeFind').blur()}
  else if(e.key==='Enter'){e.preventDefault();const hit=$('placeFind').value.trim()&&placeMatches($('placeFind').value)[0];if(hit)pickEntry(hit[0])}};
 document.addEventListener('click',e=>{if(!$('entryPop').hidden&&!$('entryCombo').contains(e.target)&&e.target.isConnected)entryList(false)});
-function fillTrip(){draft=placesOf(trip());$('tPlace').value='';placeList(false);placeUI();const t=trip();$('tName').value=t.name;$('tPay').value=PAYS.includes(t.defPay)?t.defPay:'Credit card';keepCur($('tHome'),t.home);$('tHome').value=t.home;$('tHome').disabled=t.items.length>0;$('lockInfo').hidden=!t.items.length;formTip(null);$('tBudget').value=t.budget||'';$('tStart').value=t.start;$('tEnd').value=t.end||'';
+function fillTrip(){draft=placesOf(trip());$('tPlace').value='';placeList(false);placeUI();const t=trip();$('tName').value=t.name;$('tPay').value=defPay(t);keepCur($('tHome'),t.home);$('tHome').value=t.home;$('tHome').disabled=t.items.length>0;$('lockInfo').hidden=!t.items.length;formTip(null);$('tBudget').value=t.budget||'';$('tStart').value=t.start;$('tEnd').value=t.end||'';
  $('dateHint').textContent='Dates follow your expenses. You can also set your own, or clear to reset.';$('tripErr').textContent=''}
 function figures(t){
  const now=today(),last=t.end&&t.end<now?t.end:now;
@@ -611,7 +701,7 @@ function search(){
  const words=$('q').value.toLowerCase().split(/\s+/).filter(Boolean);
  $('found').hidden=!words.length;$('homeBody').hidden=!!words.length;
  if(!words.length){$('foundList').replaceChildren();return}
- const hits=data.trips.flatMap(t=>t.items.map(x=>({t,x}))).filter(({t,x})=>{
+ const hits=data.trips.filter(o=>view!=='trip'||!oneTrip||o.id===data.cur).flatMap(t=>t.items.map(x=>({t,x}))).filter(({t,x})=>{
   const text=[x.note,x.details,x.refund?'refund':'',x.cat,x.pay,x.cur,names?names.of(x.cur):'',t.name,x.place?country(x.place):'',...placesOf(t).map(country),x.date,monthName(x.date.slice(0,7))].join(' ').toLowerCase();
   return words.every(w=>text.includes(w))}).sort((a,b)=>b.x.date.localeCompare(a.x.date)||b.x.id.localeCompare(a.x.id));
  $('foundCount').textContent=(hits.length?hits.length+(hits.length===1?' entry':' entries'):'No entries match.')+(hits.length>100?', showing the newest 100':'');
@@ -619,28 +709,44 @@ function search(){
   const b=el('button',null,'item hit'),a=el('span'),price=el('span'),ic=el('span',look(x.cat)[0],'ic');b.type='button';
   ic.style.background=look(x.cat)[1]+'33';ic.style.borderColor=look(x.cat)[1];
   a.append(el('b',x.note||x.cat),el('div',nice(x.date)+' · '+t.name+' · '+x.cat,'mut'));
-  price.append(el('div',oneAmt(t,x),x.refund?'back':null));
+  price.append(el('div',priceText(x),x.refund?'back':null));if(x.cur!==t.home)price.append(el('div','≈ '+money(home(x),t.home),'mut'));
   const low=(x.details||'').toLowerCase(),head=[x.note,x.cat,x.pay,x.cur,names?names.of(x.cur):'',t.name,x.place?country(x.place):'',...placesOf(t).map(country)].join(' ').toLowerCase(),w=words.find(w=>!head.includes(w)&&low.includes(w));
   if(w){const line=x.details.split('\n').find(l=>l.toLowerCase().includes(w))||x.details,from=Math.max(0,line.toLowerCase().indexOf(w)-30);
    a.append(el('div','📝 '+(from?'…':'')+line.slice(from,from+80)+(line.length>from+80?'…':''),'mut'))}
   b.append(ic,a,price);b.onclick=()=>openHit(t,x);return b}))}
 // show the entry in its trip's full history, already picked for edit, delete or move
-function openHit(t,x){data.cur=t.id;store();show();go('trip');histMode='All';selecting=true;sel.add(x.id);openPage('histPage');render();
+function openHit(t,x){data.cur=t.id;store();show();go('trip');clearFilters();selecting=true;sel.add(x.id);render();
  $('histList').querySelector('.sel')?.scrollIntoView({block:'center'})}
 $('q').oninput=search;
 function renderHome(){
  search();
  renderTripCompare();
- // newest start date first; trips starting the same day: most recently created first
- $('trips').replaceChildren(...[...data.trips].sort((a,b)=>b.start.localeCompare(a.start)||b.id.localeCompare(a.id)).map(t=>{
-  const f=figures(t),c=el('button',null,'card cols four'),name=el('span'),dates=el('span');c.type='button';
-  name.append(el('b',t.name),el('span',f.days?f.days+(f.days===1?' day':' days'):'not started','mut'));
-  const short=d=>d?d.slice(8)+'/'+d.slice(5,7)+'/'+d.slice(2,4):'–';
-  dates.append(el('div',short(t.start)),el('div',short(t.end)));
-  const sum=(tag,n,cur)=>{const e=el(tag,money(n,cur).slice(cur.length+1));e.append(el('small',cur));return e};
-  placesOf(t).forEach((p,i)=>{const f=el('span',flag(p),i?'fl':'fl first');f.title=country(p);name.lastChild.append(f)});
-  c.append(name,dates,sum('strong',f.total,t.home),f.days?sum('span',f.avg,t.home):el('span','–'));
-  c.onclick=()=>{data.cur=t.id;store();show();go('trip')};return c}))
+ const now=today(),all=data.trips.map(t=>({t,f:figures(t)}));
+ const byNew=(a,b)=>b.t.start.localeCompare(a.t.start)||b.t.id.localeCompare(a.t.id);
+ const live=all.filter(({t})=>t.start<=now&&t.end&&t.end>=now).sort(byNew);
+ const next=all.filter(({t})=>t.start>now).sort((a,b)=>a.t.start.localeCompare(b.t.start));
+ const past=all.filter(o=>!live.includes(o)&&!next.includes(o)).sort(byNew);
+ const day=(d,o)=>new Date(d+'T00:00:00').toLocaleDateString('en-GB',o),yr=d=>d.slice(0,4)===now.slice(0,4)?'':' '+d.slice(0,4);
+ const range=t=>{const s=t.start,e=t.end||s;if(s===e)return shortDay(s)+yr(s);return (s.slice(0,7)===e.slice(0,7)?+s.slice(8):shortDay(s)+(s.slice(0,4)===e.slice(0,4)?'':' '+s.slice(0,4)))+' – '+shortDay(e)+yr(e)};
+ const many=(n,w,ws)=>n+' '+(n===1?w:ws||w+'s');
+ // the latest year with a trip that has begun; one total for each budget currency
+ const begun=[...live,...past],year=begun.map(o=>o.t.start.slice(0,4)).sort().pop(),mine=begun.filter(o=>o.t.start.slice(0,4)===year);
+ $('homeSum').replaceChildren();
+ if(mine.length){const sums=Object.create(null);mine.forEach(({t,f})=>sums[t.home]=(sums[t.home]||0)+f.total);
+  const countries=new Set(mine.flatMap(({t})=>placesOf(t))).size;
+  $('homeSum').append(el('div','Spent in '+year,'lbl'),...Object.entries(sums).map(([c,v])=>el('div',money(v,c),'sum')),
+   el('div',[many(mine.length,'trip'),many(mine.reduce((n,o)=>n+o.f.days,0),'day'),countries?many(countries,'country','countries'):''].filter(Boolean).join(' · '),'lbl'))}
+ const max=Object.create(null);past.forEach(({t,f})=>max[t.home]=Math.max(max[t.home]||0,f.total));
+ const card=({t,f},tag)=>{const c=el('button',null,'card tcard'+(tag?' soon':'')),left=el('span'),right=el('span',null,'r'),flags=placesOf(t).map(flag).join(' ');c.type='button';
+  if(tag)left.append(el('small',tag));
+  left.append(el('b',(flags?flags+' ':'')+t.name),el('small',t.start>now?'From '+shortDay(t.start)+yr(t.start):range(t)+(f.days?' · '+many(f.days,'day'):'')));
+  right.append(el('strong',money(f.total,t.home)),el('small',t.start>now?(f.total?'booked so far':'nothing spent yet'):money(f.avg,t.home).slice(t.home.length+1)+' a day'));
+  c.append(left,right);
+  if(!tag){const bar=el('span',null,'tbar'),fill=el('i');fill.style.width=(max[t.home]>0?Math.max(f.total,0)/max[t.home]*100:0)+'%';bar.append(fill);c.append(bar)}
+  c.onclick=()=>{data.cur=t.id;store();show();go('trip')};return c};
+ const inDays=d=>{const n=Math.round((Date.parse(d)-Date.parse(now))/DAY);return n===1?'tomorrow':'in '+n+' days'};
+ $('trips').replaceChildren(...live.map(o=>card(o,'On now')),...next.map((o,i)=>card(o,(i?'Later':'Up next')+' · '+inDays(o.t.start))),
+  ...(past.length?[el('h2','Past trips'),...past.map(o=>card(o))]:[]));
  if(!data.trips.length)$('trips').append(el('div','No trips yet.','mut'))}
 let homeTab='trips';
 const paneOf=new Map(),openMonths=new Set(),picked=new Set();
@@ -722,18 +828,25 @@ function expUI(){const was=$('expTrip').value;
 function tab(v){homeTab=v;$('tripsBox').hidden=v!=='trips';$('monthBox').hidden=$('compare').hidden=v!=='months';$('compareTrips').hidden=v!=='trips';$('tabTrips').setAttribute('aria-pressed',v==='trips');$('tabMonths').setAttribute('aria-pressed',v==='months');if(v==='months')renderMonths()}
 $('tabTrips').onclick=()=>tab('trips');$('tabMonths').onclick=()=>tab('months');
 let view='home';
-function go(v){view=v;document.body.classList.toggle('intrip',v==='trip');stopSelect();$('homeView').hidden=v!=='home';$('tripView').hidden=v!=='trip';if(v==='home'){renderHome();tab(homeTab)}barUI();window.scrollTo(0,0)}
+function go(v){view=v;screen='main';filterOpen=false;clearFilters();document.body.classList.toggle('intrip',v==='trip');stopSelect();$('homeView').hidden=v!=='home';$('tripView').hidden=v!=='trip';if(v==='home'){renderHome();tab(homeTab)}barUI();window.scrollTo(0,0);paint()}
 $('back').onclick=()=>go('home');
 const placeName=c=>c?flag(c)+' '+country(c):'No country';
 // totals by country for one trip, each opening to its categories
+// statistics: name and amount on one line, the share of the total at the end of its bar
+const share=(v,all)=>{const p=all>0?Math.max(v,0)/all*100:0;return p>0&&p<1?'<1%':Math.round(p)+'%'};
+const positive=l=>l.reduce((s,v)=>s+Math.max(v,0),0);
+function statRow(name,count,amount,v,all){const top=el('div',null,'srow'),n=el('span',name,'sname'),low=el('div',null,'strack'),wrap=el('div'),b=el('div',null,'bar');
+ if(count)n.append(el('small',' '+count));top.append(n,el('span',amount,'snum'));
+ b.style.width=(all>0?Math.max(v,0)/all*100:0)+'%';b.style.background='var(--acc)';wrap.append(b);low.append(wrap,el('span',share(v,all),'spct'));return [top,low]}
+const unit=(id,c)=>$(id).closest('section').querySelector('h2').dataset.cur=c;
 function renderPlaces(t){const groups=new Map();t.items.flatMap(eachDay).forEach(x=>{const k=x.place||'';groups.has(k)||groups.set(k,[]);groups.get(k).push(x)});
- $('placeSection').hidden=!t.items.some(x=>x.place);const sum=l=>l.reduce((s,x)=>s+home(x),0),list=[...groups].sort((a,b)=>sum(b[1])-sum(a[1])),max=Math.max(...list.map(g=>sum(g[1])),1);
- $('placeStats').replaceChildren(...list.map(([k,items])=>{const d=el('details'),h=el('summary'),b=el('div',null,'bar'),key=t.id+'|place|'+k,v=sum(items);
-  b.style.width=Math.max(v,0)/max*100+'%';b.style.background='var(--acc)';h.append(placeName(k)+' · '+money(v)+' ('+items.length+')',b);d.append(h);
+ $('placeSection').hidden=!t.items.some(x=>x.place);const sum=l=>l.reduce((s,x)=>s+home(x),0),list=[...groups].sort((a,b)=>sum(b[1])-sum(a[1])),whole=positive(list.map(g=>sum(g[1])));unit('placeStats',shownFor(t));const inCur=l=>l.reduce((s,x)=>s+inShown(t,x),0);
+ $('placeStats').replaceChildren(...list.map(([k,items])=>{const d=el('details'),h=el('summary'),key=t.id+'|place|'+k,v=sum(items);
+  h.append(...statRow(placeName(k),items.length,fmt(inCur(items)),v,whole));d.append(h);
   const daily=items.filter(x=>!x.extra),days=new Set(daily.flatMap(datesOf)).size,row=(a,c)=>{const r=el('div',null,'line');r.append(el('span',a),el('span',c));d.append(r)};
-  if(days)row(days+(days===1?' day':' days')+' with spending',money(sum(daily)/days)+' a day');
-  const cats=Object.create(null);items.forEach(x=>cats[x.cat]=(cats[x.cat]||0)+home(x));
-  Object.entries(cats).sort((a,c)=>c[1]-a[1]).forEach(([c,n])=>row(look(c)[0]+'\u2002'+c,money(n)));
+  if(days)row(days+(days===1?' day':' days')+' with spending',fmt(inCur(daily)/days)+' a day');
+  const cats=Object.create(null);items.forEach(x=>cats[x.cat]=(cats[x.cat]||0)+inShown(t,x));
+  Object.entries(cats).sort((a,c)=>c[1]-a[1]).forEach(([c,n])=>row(look(c)[0]+'\u2002'+c,fmt(n)));
   d.open=opened.has(key);d.ontoggle=()=>d.open?opened.add(key):opened.delete(key);return d}))}
 function render(){
  const t=trip(),now=today();
@@ -754,16 +867,15 @@ function render(){
  tipOpen(null);
  renderPlaces(t);
  const by=Object.create(null);t.items.forEach(x=>by[x.cat]=(by[x.cat]||0)+home(x));
- const max=Math.max(...Object.values(by),1);
+ const whole=positive(Object.values(by));unit('cats',shownFor(t));unit('pays',shownFor(t));
  $('cats').replaceChildren(...Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([c,v])=>{
-  const d=el('details'),h=el('summary'),b=el('div',null,'bar'),key=t.id+'|'+c,items=t.items.flatMap(eachDay).filter(x=>x.cat===c).sort((a,b)=>b.date.localeCompare(a.date));
-  b.style.width=Math.max(v,0)/max*100+'%';b.style.background='var(--acc)';
-  h.append(look(c)[0]+'\u2002'+c+' · '+sumAmt(t,items)+' ('+items.length+')',b);d.append(h);
-  items.forEach(x=>{const r=el('div',null,'line');const l=el('span',null,'entry');l.append(el('span',shortDay(x.date),'when'),el('span',(x.note||c)+(x.refund?' · refund':'')+(x.of?' · Day '+x.part+'/'+x.of:'')));r.append(l,el('span',oneAmt(t,x)));d.append(r)});
+  const d=el('details'),h=el('summary'),key=t.id+'|'+c,items=t.items.flatMap(eachDay).filter(x=>x.cat===c).sort((a,b)=>b.date.localeCompare(a.date));
+  h.append(...statRow(look(c)[0]+'\u2002'+c,items.length,fmt(items.reduce((s,x)=>s+inShown(t,x),0)),v,whole));d.append(h);
+  items.forEach(x=>{const r=el('div',null,'line');const l=el('span',null,'entry');l.append(el('span',shortDay(x.date),'when'),el('span',(x.note||c)+(x.refund?' · refund':'')+(x.of?' · Day '+x.part+'/'+x.of:'')));r.append(l,el('span',fmt(inShown(t,x))));d.append(r)});
   d.open=opened.has(key);d.ontoggle=()=>d.open?opened.add(key):opened.delete(key);return d}));
  const paid=Object.create(null);t.items.forEach(x=>{const k=x.pay||'Not recorded';paid[k]=(paid[k]||0)+home(x)});
  curPicks(t);
- $('pays').replaceChildren(...[...PAYS,'Not recorded'].filter(k=>k in paid).map(k=>{const r=el('div',null,'line');r.style.paddingLeft=0;r.append(el('span',k),el('span',money(paid[k])));return r}));
+ $('pays').replaceChildren(...[...new Set([...pays(),...Object.keys(paid).filter(k=>k!=='Not recorded'),'Not recorded'])].filter(k=>k in paid).map(k=>{const r=el('div',null,'stat');r.append(...statRow(k,0,fmt(t.items.filter(x=>(x.pay||'Not recorded')===k).reduce((s,x)=>s+inShown(t,x),0)),paid[k],positive(Object.values(paid))));return r}));
  if(!t.items.length)$('pays').append(el('div','Nothing logged yet.','mut'));
  if(!t.items.length)$('cats').append(el('div','Nothing logged yet.','mut'));
  const all=t.items.flatMap(eachDay).sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
@@ -801,19 +913,20 @@ function byDay(t,items){const out=[];let day,box;
 function itemRow(t,x){
   const r=el('div',null,'item'),a=el('div'),b=el('div');
   a.append(el('div',(x.note||x.cat)+(x.details?'\u2002📝':'')),el('div',(x.place?flag(x.place)+' ':'')+(x.of?'Day '+x.part+'/'+x.of+' · ':'')+x.cat+(x.pay?' · '+x.pay:'')+(x.refund?' · Refund':'')+(x.extra?' · excluded':''),'mut'));
-  b.append(el('div',oneAmt(t,x),x.refund?'back':null));const ic=el('div',look(x.cat)[0],'ic');ic.style.background=look(x.cat)[1]+'33';ic.style.borderColor=look(x.cat)[1];r.append(ic,a,b);
+  b.append(el('div',priceText(x),x.refund?'back':null));if(x.cur!==t.home)b.append(el('div',money(home(x),t.home),'mut'));const ic=el('div',look(x.cat)[0],'ic');ic.style.background=look(x.cat)[1]+'33';ic.style.borderColor=look(x.cat)[1];r.append(ic,a,b);
   if(selecting){const on=sel.has(x.id);r.className='item pick'+(on?' sel':'');r.tabIndex=0;r.setAttribute('role','button');r.setAttribute('aria-pressed',on);
    r.onclick=()=>{on?sel.delete(x.id):sel.add(x.id);armed=moving=false;render()};r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();r.onclick()}}}
   else{if(x.details&&!(x.part>1))a.append(el('div',x.details,'more'));r.classList.add('pick');r.tabIndex=0;r.setAttribute('role','button');
    r.onclick=()=>editEntry(x.whole||x);r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();r.onclick()}}}
   return r}
-let histMode='All',selecting=false,moving=false;
+let selecting=false,moving=false,changing='';
 const sel=new Set();
-function stopSelect(){selecting=moving=false;sel.clear();armed=false}
+function stopSelect(){selecting=moving=false;changing='';sel.clear();armed=false}
 function editEntry(x){editing=x.id;$('entryPop').hidden=true;placeSet(x.place);$('amt').value=x.amt;keepCur($('cur'),x.cur);$('cur').value=x.cur;savedRate(x);$('cashPanel').hidden=true;catUI(x.cat);payUI(x.pay||'');$('date').value=x.date;$('note').value=x.note;$('details').value=x.details||'';detailsUI();$('extra').checked=x.extra;$('refund').checked=!!x.refund;refundUI();$('spread').checked=span(x)>1;$('days').value=span(x)>1?span(x):'';spreadUI();$('formTitle').textContent='Edit spending';$('err').textContent='';rateUI();openSheet()}
 // the last move or delete can be taken back until something else is saved
 let undo=null;
-function takeBack(){const {from,to,xs,text}=undo,ids=new Set(xs.map(x=>x.id)),find=id=>data.trips.find(t=>t.id===id),a=find(from),b=to&&find(to);
+function takeBack(){if(undo.old){const {from,key,old,places,text}=undo,t=data.trips.find(y=>y.id===from);old.forEach(([x,v])=>x[key]=v);if(t&&places)t.places=places;undo=null;stopSelect();store();fillTrip();render();toast(text);return}
+ const {from,to,xs,text}=undo,ids=new Set(xs.map(x=>x.id)),find=id=>data.trips.find(t=>t.id===id),a=find(from),b=to&&find(to);
  undo=null;if(!a){render();return}if(b)b.items=b.items.filter(x=>!ids.has(x.id));
  a.items.push(...xs.filter(x=>!a.items.some(y=>y.id===x.id)));stopSelect();store();fillTrip();render();toast(text)}
 const needsRate=(t,x,to)=>to.home!==t.home&&x.cur!==to.home;
@@ -836,16 +949,31 @@ function barUI(){
  // entries are edited in full history; on the trip page this button opens the trip settings
  const inHist=!$('histPage').hidden;
  $('editMode').textContent=selecting?'Done':inHist?'☑️ Select':'⚙️ Trip settings';$('editMode').disabled=inHist&&!selecting&&!t.items.length;$('fab').hidden=selecting;
- $('barHint').textContent=!selecting?'':!n?'Tap one or more entries.':moving?'Move '+count+' to which trip?':count+' selected';
- $('barExtra').replaceChildren();$('barBtns').replaceChildren();$('barBtns').className='row';$('barMain').hidden=false;
+ $('barHint').textContent=!selecting?'':!n?'Tap one or more entries.':moving?'Move '+count+' to which trip?':changing==='pick'?'Change what for '+count+'?':changing?'Change '+count+' to which '+{cat:'category',pay:'payment method',place:'country'}[changing]+'?':count+' selected';
+ $('barExtra').replaceChildren();
+ $('bar').hidden=!(view==='trip'&&(selecting||undo))||!$('sheet').hidden||!$('setPage').hidden;document.body.classList.toggle('undoing',!selecting);if($('selBtn'))$('selBtn').hidden=selecting||!t.items.length;$('barBtns').replaceChildren();$('barBtns').className='row';$('barMain').hidden=false;
+ if(!selecting)$('barMain').hidden=true;
  if(!selecting&&undo){$('barHint').textContent=undo.label;
   [['↩ Undo',takeBack],['Dismiss',()=>{undo=null;barUI()}]].forEach(([label,act])=>{const b=el('button',label);b.type='button';b.onclick=act;$('barBtns').append(b)})}
  if(!selecting||!n)return;
  const btn=(label,act,cls)=>{const b=el('button',label,cls);b.type='button';b.onclick=act;$('barBtns').append(b)};
+ if(changing){
+  const step=v=>{changing=v;barUI()},apply=(key,v,name)=>{const old=xs.map(x=>[x,x[key]]),places=t.places;xs.forEach(x=>x[key]=v);if(key==='place'&&v&&!placesOf(t).includes(v))t.places=[...placesOf(t),v];undo={from:t.id,key,old,places:key==='place'?places||[]:null,label:'Changed '+count+' to '+name,text:'Changed back'};stopSelect();store();fillTrip();render();toast('Changed '+count+' to '+name)};
+  $('barBtns').className=changing==='pick'?'dest':'catpick';
+  if(changing==='pick')[['Category','cat'],['Payment method','pay'],['Country','place']].forEach(([name,key])=>{btn('',()=>step(key));const b=$('barBtns').lastChild,n=el('span');n.append(el('b',name));b.append(n,el('i','›'))});
+  if(changing==='cat')catList().forEach(c=>btn(look(c)[0]+'\u2002'+c,()=>apply('cat',c,c)));
+  if(changing==='pay')pays().forEach(k=>btn(k,()=>apply('pay',k,k)));
+  if(changing==='place'){[...new Set([...placesOf(t),...t.items.map(x=>x.place).filter(Boolean)])].forEach(c=>btn(placeName(c),()=>apply('place',c,country(c))));
+   btn('No country',()=>apply('place','','No country'));
+   const more=el('select');more.id='moreCountry';more.setAttribute('aria-label','Another country');more.add(new Option('Another country',''));
+   [...ISO].sort((a,b)=>country(a).localeCompare(country(b))).forEach(c=>more.add(new Option(placeName(c),c)));
+   more.onchange=()=>{if(more.value)apply('place',more.value,country(more.value))};$('barBtns').append(more)}
+  btn('‹ Back',()=>step(changing==='pick'?'':'pick'),'back-link');return}
  if(!moving){
-  if(n===1)btn('Edit',()=>{stopSelect();render();editEntry(xs[0])});
+  if(n===1)btn('Edit',()=>{stopSelect();render();editEntry(xs[0])});else btn('Change',()=>{changing='pick';armed=false;barUI()});
+  btn('Move to trip',()=>{moving=true;armed=false;barUI()});
   btn(armed?'Tap to confirm':'Delete',()=>{if(!armed){armed=true;barUI();return}t.items=t.items.filter(y=>!xs.includes(y));undo={from:t.id,xs,label:'Deleted '+count,text:'Put back'};stopSelect();store();fillTrip();render();toast('Deleted '+count)},'bad');
-  btn('Move to trip',()=>{moving=true;armed=false;barUI()});return}
+  return}
  const others=data.trips.filter(o=>o!==t);
  // trips are a list to pick from, so they do not look like the action buttons
  $('barBtns').className='dest';$('barMain').hidden=others.length>0;
@@ -853,21 +981,27 @@ function barUI(){
   const b=$('barBtns').lastChild,name=el('span'),flags=placesOf(to).map(flag).join(' ');name.append(el('b',to.name),el('small',(flags?flags+' · ':'')+entries(to.items.length)));b.append(name,el('i','›'))});
  if(!others.length)$('barHint').textContent='There is no other trip yet. Start one from Trip settings.';
  btn('‹ Back',()=>{moving=false;barUI()},'back-link')}
-$('editMode').onclick=()=>{if($('histPage').hidden){fillTrip();openPage('setPage');return}if(selecting)stopSelect();else selecting=true;render()};
-const histOpen=new Map();
-['All','Month','Category','Place','Payment'].forEach(m=>{const b=el('button',m);b.type='button';b.onclick=()=>{histMode=m;render()};$('histModes').append(b)});
+$('editMode').onclick=()=>{if($('histPage').hidden&&!selecting){fillTrip();openPage('setPage');return}if(selecting)stopSelect();else selecting=true;render();paint()};
+// null means any
+const histF={cat:null,pay:null,place:null};
+const clearFilters=()=>{histF.cat=histF.pay=histF.place=null};
 function renderHistory(t,all,empty){
- [...$('histModes').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===histMode));
- if(!all.length||histMode==='All'){$('histList').replaceChildren(...(all.length?byDay(t,all):[empty()]));return}
- const by={Month:x=>x.date.slice(0,7),Category:x=>x.cat,Place:x=>x.place||'',Payment:x=>x.pay||'Not recorded'}[histMode],groups=new Map();
- all.forEach(x=>{const k=by(x);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x)});
- const sum=items=>items.reduce((s,x)=>s+home(x),0);
- // months run newest first; categories and payment methods largest first
- const list=[...groups];if(histMode!=='Month')list.sort((a,b)=>sum(b[1])-sum(a[1]));
- const title=k=>histMode==='Month'?monthName(k):histMode==='Category'?look(k)[0]+'\u2002'+k:histMode==='Place'?placeName(k):k;
- $('histList').replaceChildren(...list.map(([k,items],i)=>{const d=el('details'),key=t.id+'|'+histMode+'|'+k;
-  d.append(el('summary',title(k)+' · '+sumAmt(t,items)+' ('+items.length+')'),...byDay(t,items));
-  d.open=histOpen.has(key)?histOpen.get(key):i===0;d.ontoggle=()=>histOpen.set(key,d.open);return d}));
+ // three filters that narrow the list together
+ const kinds=[['cat','Category',x=>x.cat,k=>k],['pay','Payment',x=>x.pay||'Not recorded',k=>k],['place','Place',x=>x.place||'',placeName]];
+ $('histFilters').replaceChildren(...kinds.map(([key,name,of,title])=>{
+  const s=el('select'),values=[...new Set(all.map(of))].sort((a,b)=>a.localeCompare(b));
+  if(histF[key]!==null&&!values.includes(histF[key]))histF[key]=null;
+  s.setAttribute('aria-label','Filter by '+name.toLowerCase());
+  s.append(new Option(name+' ▾','*'),...values.map(v=>new Option(title(v),'='+v)));
+  s.value=histF[key]===null?'*':'='+histF[key];
+  const box=el('span',null,histF[key]===null?'fbox':'fbox on');box.append(el('span',histF[key]===null?name+' ▾':title(histF[key])+' ▾'),s);
+  box.hidden=key==='place'&&!all.some(x=>x.place);
+  s.onchange=()=>{histF[key]=s.value==='*'?null:s.value.slice(1);sel.clear();armed=moving=false;render()};return box}));
+ const on=kinds.filter(([key])=>histF[key]!==null),shown=all.filter(x=>on.every(([key,,of])=>of(x)===histF[key]));
+ $('histSum').hidden=!on.length;
+ if(on.length){const clear=el('button','Clear');clear.type='button';clear.onclick=()=>{clearFilters();sel.clear();render()};
+  $('histSum').replaceChildren(el('span',(shown.length===1?'1 entry':shown.length+' entries')+' · '+money(shown.reduce((s,x)=>s+home(x),0))),clear)}
+ $('histList').replaceChildren(...(shown.length?byDay(t,shown):[all.length?el('div','No entries match.','mut'):empty()]));
 }
 const num=s=>Number(String(s).replace(/,/g,'').trim());
 $('curFind').onfocus=$('curFind').onclick=()=>{if(!$('curList').hidden)return;$('curFind').placeholder=$('curFind').value;$('curFind').value='';curList(true)};
@@ -914,11 +1048,40 @@ function closeSheet(){$('sheet').hidden=true;barUI();document.body.style.overflo
 function openPage(id){$(id).hidden=false;$(id).scrollTop=0;document.body.style.overflow='hidden';barUI();tripArmed=null;$('delTrip').textContent='Delete this trip'}
 function closePages(){$('setPage').hidden=$('histPage').hidden=true;stopSelect();closeSheet();render()}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>leavePage());
-$('histSection').onclick=()=>{if(!trip().items.length)return;stopSelect();render();openPage('histPage')};
+
 // a new entry starts with the category, then the rest
 function drawGrid(){if($('catPage').hidden)return;$('catGrid').replaceChildren(...catList().filter(c=>c!=='Uncategorised').map(c=>{const b=el('button');b.type='button';b.append(el('span',look(c)[0]),c);b.onclick=()=>toForm(c);return b}))}
 // the edit panel is shared with the entry page: it moves here and back
 const catBoxHome=$('newCatBox').nextElementSibling;
+const homeCats=()=>{if($('newCatBox').parentNode!==$('setCat'))return;closeCats();catBoxHome.before($('newCatBox'));catUI()};
+$('setCatBtn').onclick=()=>{if($('newCatBox').parentNode===$('setCat')&&!$('newCatBox').hidden){homeCats();return}
+ $('setCat').append($('newCatBox'));catUI();$('cat').value=NEW;$('cat').onchange()};
+
+// payment methods: rename, reorder, remove and add
+let payArmed=null;
+const savePays=()=>{undo=null;store();payList();payEdit();render()};
+function renamePay(old,name){
+ if(!name||name===old){payEdit();return}
+ if(name==='Not recorded'||pays().some(p=>p!==old&&p.toLowerCase()===name.toLowerCase())){payEdit();$('payErr').textContent='That name is already in use.';return}
+ data.payIcons={...data.payIcons,[name]:payIcon(old)};data.pays=pays().map(p=>p===old?name:p);
+ data.trips.forEach(t=>{if(t.defPay===old)t.defPay=name;t.items.forEach(x=>{if(x.pay===old)x.pay=name})});savePays()}
+function payEdit(){const list=pays();$('payErr').textContent='';
+ $('payList').replaceChildren(...list.map((p,i)=>{const r=el('div',null,'payrow'),cash=p==='Cash';
+  const icon=el('input'),name=el('input');icon.value=payIcon(p);icon.maxLength=16;icon.setAttribute('aria-label','Emoji for '+p);name.value=p;name.maxLength=20;name.readOnly=cash;name.setAttribute('aria-label','Name of '+p);
+  icon.onchange=()=>{data.payIcons={...data.payIcons,[p]:firstEmoji(icon.value)||payIcon(p)};savePays()};name.onchange=()=>renamePay(p,name.value.trim());
+  const btn=(text,label,act,off)=>{const b=el('button',text);b.type='button';b.setAttribute('aria-label',label);b.disabled=off;b.onclick=act;return b};
+  const move=step=>{const l=[...list];[l[i],l[i+step]]=[l[i+step],l[i]];data.pays=l;savePays()};
+  r.append(icon,name,btn('▲','Move '+p+' up',()=>move(-1),!i),btn('▼','Move '+p+' down',()=>move(1),i===list.length-1),
+   btn(payArmed===p?'Sure?':'✕','Remove '+p,()=>{if(payArmed!==p){payArmed=p;payEdit();return}payArmed=null;data.pays=list.filter(x=>x!==p);savePays()},cash));return r}))}
+$('payAdd').onclick=()=>{const n=$('payName').value.trim();if(!n){$('payErr').textContent='Type a name first.';return}
+ if(n==='Not recorded'||pays().some(p=>p.toLowerCase()===n.toLowerCase())){$('payErr').textContent='That name is already in use.';return}
+ data.payIcons={...data.payIcons,[n]:firstEmoji($('payIcon').value)||Object.hasOwn(PAYICON,n)&&PAYICON[n][0]||'💠'};data.pays=[...pays(),n];$('payName').value=$('payIcon').value='';savePays()};
+
+// splash screen and the currency new trips start in are settings of this device
+{const read=k=>{try{return localStorage.getItem(k)}catch(e){return null}},keep=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+ $('splashOn').checked=read('travel-expenses-splash')!=='0';$('splashOn').onchange=()=>keep('travel-expenses-splash',$('splashOn').checked?'1':'0');
+ curOpts($('newCur'));keepCur($('newCur'),newCur());$('newCur').value=newCur();$('newCur').onchange=()=>keep('travel-expenses-newcur',$('newCur').value)}
+payList();
 function closePick(){if($('newCatBox').parentNode===$('catEdit')){closeCats();catBoxHome.before($('newCatBox'));catUI()}$('catPage').hidden=true;document.body.style.overflow=pageOpen()?'hidden':''}
 function toForm(c){closePick();if(c){$('cat').value=c;lastCat=c;catFace()}openSheet()}
 $('fab').onclick=()=>{resetForm();if(skipCats){openSheet();return}openPage('catPage');drawGrid()};
@@ -927,7 +1090,7 @@ $('catNew').onclick=()=>{if($('newCatBox').parentNode===$('catEdit')&&!$('newCat
  $('catEdit').append($('newCatBox'));catUI();$('cat').value=NEW;$('cat').onchange();$('newCatBox').scrollIntoView({block:'nearest'})};
 
 $('close').onclick=()=>{resetForm();closeSheet()};
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(tipFor)tipOpen(null);else if(!$('catPage').hidden)closePick();else if(!$('lookPage').hidden)$('lookDone').onclick();else if(!$('orderPage').hidden)$('orderDone').onclick();else if(!$('sheet').hidden)$('close').onclick();else if(pageOpen())leavePage()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(tipFor)tipOpen(null);else if(!$('catPage').hidden)closePick();else if(!$('orderPage').hidden)$('orderDone').onclick();else if(!$('lookPage').hidden)$('lookDone').onclick();else if(!$('sheet').hidden)$('close').onclick();else if(pageOpen())leavePage()});
 function show(){$('orderPage').hidden=true;stopSelect();closePages();tripArmed=null;$('delTrip').textContent='Delete this trip';catUI();resetForm();fillTrip();render()}
 $('pick').onchange=()=>{data.cur=$('pick').value;store();show()};
 $('trip').onsubmit=e=>{e.preventDefault();const t=trip();const s=$('tStart').value,n=$('tEnd').value,mS=s?t.manualStart||s!==t.start:false,mE=n?t.manualEnd||n!==(t.end||''):false;
@@ -953,6 +1116,13 @@ $('delTrip').onclick=()=>{const t=trip();if(tripArmed!==t.id){tripArmed=t.id;$('
 $('pad').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;let v=$('amt').value.replace(/,/g,'');
  if(k==='del')v=v.slice(0,-1);else if(k==='.'){if(!v.includes('.'))v=(v||'0')+'.'}else if(v==='0')v=k;else if(!/\.\d\d$/.test(v)&&v.length<12)v+=k;
  $('amt').value=v;$('err').textContent='';spreadUI()};
+// tap to change the number of days by one; hold to keep going
+const stepDays=by=>{$('days').value=Math.min(731,Math.max(2,(dayCount()||2)+by));$('err').textContent='';spreadUI()};
+[['daysLess',-1],['daysMore',1]].forEach(([id,by])=>{const b=$(id);let wait,run,held=false;
+ const stop=()=>{clearTimeout(wait);clearInterval(run)};
+ b.onpointerdown=()=>{stop();held=false;wait=setTimeout(()=>run=setInterval(()=>{held=true;stepDays(by)},110),400)};
+ b.onpointerup=b.onpointerleave=b.onpointercancel=stop;b.oncontextmenu=e=>e.preventDefault();
+ b.onclick=()=>{stop();if(!held)stepDays(by);held=false}});
 ['amt','rate','date','days','cur'].forEach(i=>$(i).addEventListener('input',spreadUI));
 $('cur').addEventListener('change',spreadUI);$('days').addEventListener('input',()=>$('err').textContent='');$('spread').onchange=spreadUI;
 let dl=null;
@@ -988,13 +1158,17 @@ $('restoreNo').onclick=endRestore;
 $('restoreGo').onclick=()=>{const list=chosenTrips();
  // on a fresh install, the whole category list comes back as it was
  if(!data.trips.some(t=>t.items.length)&&!data.cats?.length&&!data.gone?.length){data.cats=backupData.cats;data.gone=backupData.gone;data.order=backupData.order}
+ const paidWith=new Set(list.flatMap(t=>t.items.map(x=>x.pay)));
+ if(!data.trips.some(t=>t.items.length)&&!data.pays)data.pays=backupData.pays;
+ else (Array.isArray(backupData.pays)?backupData.pays:[]).forEach(p=>{if(paidWith.has(p)&&!pays().includes(p))data.pays=[...pays(),p]});
+ data.payIcons={...backupData.payIcons,...data.payIcons};
  // drop the untouched starter trip of a fresh install
  if(data.trips.length===1&&!data.trips[0].items.length&&data.trips[0].name==='My trip'&&!list.some(t=>t.id===data.trips[0].id))data.trips=[];
  list.forEach(t=>{const i=data.trips.findIndex(x=>x.id===t.id);i<0?data.trips.push(t):data.trips[i]=t});
  data.catEdit={...backupData.catEdit,...data.catEdit};
  const used=new Set(list.flatMap(t=>t.items.map(x=>x.cat)));
  (Array.isArray(backupData.cats)?backupData.cats:[]).forEach(c=>{if(used.has(c)&&!(data.cats||[]).includes(c))data.cats=[...(data.cats||[]),c]});
- data.catStyle={...backupData.catStyle,...data.catStyle};
+ data.catStyle={...backupData.catStyle,...data.catStyle};payList();
  if(!data.trips.some(t=>t.id===data.cur))data.cur=list[0].id;
  undo=null;endRestore();store();show();go('home');expUI();document.body.style.overflow='hidden';$('msg').textContent='Restored '+list.length+(list.length===1?' trip.':' trips.')};
 // the look is a preference of this device, kept apart from the entries and their backups
@@ -1023,12 +1197,59 @@ function pickLook(l){applyLook(l);try{localStorage.setItem(LOOKKEY,l.id)}catch(e
 function lookUI(){$('lookName').textContent='· '+(lookNow.style==='bold'?'Bold':'Quiet')+', '+lookNow.name;[...$('styleTabs').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===lookNow.style));
  $('swatches').replaceChildren(...LOOKS.filter(l=>l.style===lookNow.style).map(l=>{const b=el('button'),sw=el('i');b.type='button';b.setAttribute('aria-pressed',l===lookNow);sw.style.background=l.chip[0];
   l.chip.slice(1).forEach(c=>{const d=el('b');d.style.background=c;sw.append(d)});b.append(sw,l.name);b.onclick=()=>pickLook(l);return b}))}
-$('openLook').onclick=()=>{lookUI();expUI();endRestore();$('msg').textContent='';$('styleBox').open=$('expBox').open=false;$('lookPage').hidden=false;$('lookPage').scrollTop=0;document.body.style.overflow='hidden'};
-$('lookDone').onclick=()=>{$('lookPage').hidden=true;document.body.style.overflow=''};
+$('openLook').onclick=()=>{lookUI();expUI();endRestore();$('msg').textContent='';$('styleBox').open=$('catsBox').open=$('payBox').open=$('genBox').open=$('expBox').open=false;payEdit();$('lookPage').hidden=false;$('lookPage').scrollTop=0;document.body.style.overflow='hidden'};
+$('lookDone').onclick=()=>{homeCats();payArmed=null;$('lookPage').hidden=true;document.body.style.overflow=''};
 [...$('styleTabs').children].forEach(b=>b.onclick=()=>pickLook(LOOKS.find(l=>l.id===lastOf[b.dataset.s])));
 applyLook(lookNow);
 const F=['amt','cur','rate','cat','pay','date','note','days','details','place'];
 window.claude?.hot?.snapshot?.(()=>({homeTab,view,editing,sheet:!$('sheet').hidden,page:['setPage','histPage'].find(i=>!$(i).hidden),extra:$('extra').checked,refund:$('refund').checked,spread:$('spread').checked,f:F.map(i=>$(i).value)}));
+
+// Home, Stats, Add, Search and Settings stay at the bottom
+let screen='main',oneTrip=true,filterOpen=false;
+const statsBox=el('div'),findBox=el('div');findBox.id='findBox';
+const backBtn=()=>{const b=el('button','← Back','backrow');b.type='button';b.onclick=()=>{screen='main';if(view==='home')tab('trips');paint()};return b};
+const scope=el('div',null,'chips');
+[['This trip',true],['All trips',false]].forEach(([n,v])=>{const b=el('button',n);b.type='button';b.onclick=()=>{oneTrip=v;search();paint()};scope.append(b)});
+{const first=$('placeSection');first.before(statsBox);statsBox.append(backBtn(),document.querySelector('.curpick'),first,$('cats').parentElement,$('pays').parentElement);
+ $('tripView').after(findBox);findBox.append(backBtn(),scope,document.querySelector('.searchrow'),$('found'));
+ $('histSection').prepend($('histFilters'),$('histSum'),$('histList'));
+ const head=$('histSection').querySelector('h2'),pick=el('button','Select');pick.id='selBtn';pick.type='button';
+ pick.onclick=()=>{selecting=true;render();paint()};
+ // the three filters stay out of the way until asked for; closing them shows everything again
+ const filt=el('button','Filter');filt.id='filtBtn';filt.type='button';filt.onclick=()=>{filterOpen=!filterOpen;if(!filterOpen)clearFilters();render();paint()};
+ $('histSection').prepend(pick,filt,head)}
+const bar5=el('nav');bar5.id='tabs5';const inner=el('div',null,'in');bar5.append(inner);document.body.append(bar5);
+const tabBtns=['nav_tHome','nav_tStats','nav_tAdd','nav_tFind','nav_tSet'].map(id=>{const b=el('button');b.id=id;b.type='button';b.append(el('i'),el('span'));inner.append(b);return b});
+const svg=d=>'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
+const ICONS={home:'M4 11l8-7 8 7M6 9.5V20h12V9.5',trips:'M4 8h16v12H4zM9 8V5h6v3',stats:'M5 20v-7M12 20V4M19 20v-11',add:'M12 5v14M5 12h14',find:'M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4',set:'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4'};
+const [nav_tHome,nav_tStats,nav_tAdd,nav_tFind,nav_tSet]=tabBtns;
+const leave=()=>{stopSelect();window.scrollTo(0,0)};
+nav_tHome.onclick=()=>{leave();if(view==='trip'){go('home')}tab('trips');screen='main';paint()};
+nav_tStats.onclick=()=>{leave();screen='stats';if(view==='home'){tab('trips');$('compareTrips').open=true}render();paint()};
+['tabTrips','tabMonths'].forEach(id=>$(id).addEventListener('click',()=>{paint()}));
+nav_tAdd.onclick=()=>{leave();render();$(view==='trip'?'fab':'homeNew').click()};
+nav_tFind.onclick=()=>{leave();screen='find';render();search();paint();$('q').focus()};
+nav_tSet.onclick=()=>{leave();render();if(view==='trip'){fillTrip();openPage('setPage')}else $('openLook').click()};
+function paint(){
+ const inTrip=view==='trip';
+ const label=(b,i,t)=>{b.firstChild.innerHTML=svg(ICONS[i]);b.lastChild.textContent=t};
+ label(nav_tHome,inTrip?'home':'trips',inTrip?'Home':'Trips');label(nav_tStats,'stats','Stats');label(nav_tAdd,'add',inTrip?'Add expense':'Add trip');label(nav_tFind,'find','Search');label(nav_tSet,'set','Settings');
+ [[nav_tStats,'stats'],[nav_tFind,'find'],[nav_tHome,'main']].forEach(([b,k])=>screen===k&&!(inTrip&&k==='main')?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ findBox.hidden=screen!=='find';scope.hidden=!inTrip;[...scope.children].forEach((b,i)=>b.setAttribute('aria-pressed',oneTrip===!i));
+ statsBox.hidden=screen!=='stats';
+ document.querySelector('#tripView .hero').hidden=screen!=='main';$('histSection').hidden=screen!=='main';
+ $('tripView').hidden=!inTrip||screen==='find';
+ $('homeView').hidden=inTrip||screen==='find';$('homeBody').hidden=false;
+ const st=screen==='stats';$('homeBody').classList.toggle('stats',st);
+ $('homeSum').hidden=st||!$('homeSum').childElementCount||!!$('q').value.trim();document.body.classList.toggle('hassum',!inTrip&&screen==='main'&&!$('homeSum').hidden);
+ $('tripsBox').hidden=st;$('compareTrips').hidden=!(st&&homeTab==='trips');
+ $('monthBox').hidden=$('compare').hidden=!(st&&homeTab==='months');
+ $('filtBtn').hidden=!trip().items.length;$('filtBtn').setAttribute('aria-expanded',filterOpen);
+ $('histFilters').hidden=!filterOpen||!trip().items.length;
+ document.querySelector('#homeView').querySelectorAll('.trialback').forEach(b=>b.remove());
+ if(!inTrip&&screen==='stats'){const b=backBtn();b.classList.add('trialback');$('homeView').prepend(b)}
+ findBox.firstChild.hidden=false;$('selBtn').hidden=selecting||!trip().items.length;
+ barUI()}
 function start(s){homeTab=s?.homeTab||'trips';show();go(s?.view==='trip'?'trip':'home');if(s?.f){editing=s.editing;F.forEach((i,n)=>$(i).value=s.f[n]??'');placeSet($('place').value);$('extra').checked=s.extra;$('refund').checked=!!s.refund;refundUI();detailsUI();$('spread').checked=!!s.spread;spreadUI();payUI($('pay').value);rateUI();if(s.page)openPage(s.page);if(s.sheet)openSheet();$('newCatBox').hidden=$('cat').value!==NEW}}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 </script>
