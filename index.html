@@ -490,6 +490,14 @@ function syncDates(t){const spends=t.items.filter(x=>!x.refund),d=(spends.length
  if(!t.manualStart&&first)t.start=t.manualEnd&&t.end<first?t.end:first;
  if(!t.manualEnd)t.end=latest?(latest>t.start?latest:t.start):''}
 const localDay=ms=>{const d=new Date(ms);return isNaN(d)?'':new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+// cards were once called "Debit card" and "Credit card"; done once per saved file, so a name you type later is kept
+const shortPays=d=>{if(d.paysShort)return;d.paysShort=true;
+ const list=Array.isArray(d.pays)?d.pays:[],used=[...list,...d.trips.flatMap(t=>t.items.map(x=>x.pay))].filter(p=>typeof p==='string');
+ [['Debit card','Debit'],['Credit card','Credit']].forEach(([old,short])=>{
+  const to=used.find(p=>p.toLowerCase()===short.toLowerCase())||short;
+  if(Array.isArray(d.pays))d.pays=[...new Set(d.pays.map(p=>p===old?to:p))];
+  if(d.payIcons&&Object.hasOwn(d.payIcons,old)){if(!Object.hasOwn(d.payIcons,to))d.payIcons[to]=d.payIcons[old];delete d.payIcons[old]}
+  d.trips.forEach(t=>{if(t.defPay===old)t.defPay=to;t.items.forEach(x=>{if(x.pay===old)x.pay=to})})})};
 const migrate=d=>{const mine=new Set([...(Array.isArray(d.cats)?d.cats:[]),...Object.keys(d.catEdit??{})]),renamed=c=>Object.hasOwn(RENAMED,c)&&!mine.has(c);
  d.trips.forEach(t=>{t.items.forEach(x=>{if(x.details==='undefined')delete x.details;if(renamed(x.cat))x.cat=RENAMED[x.cat]});
  // trips saved before this change: keep any date that was evidently typed in
@@ -500,6 +508,7 @@ const migrate=d=>{const mine=new Set([...(Array.isArray(d.cats)?d.cats:[]),...Ob
  if(Array.isArray(d.order)){d.order=d.order.map(c=>renamed(c)?RENAMED[c]:c).filter(c=>c!=='Entrance Fees'||mine.has(c));
   if(!d.catsMoved&&d.order.includes('Transportation')){d.order=d.order.filter(c=>c!=='Wellness'&&c!=='Flight');d.order.splice(d.order.indexOf('Transportation')+1,0,'Flight')}}
  d.catsMoved=true;
+ shortPays(d);
  d.catStyle??={};(Array.isArray(d.cats)?d.cats:[]).forEach((c,i)=>{if(!Object.hasOwn(d.catStyle,c))d.catStyle[c]=['🏷️',EXTRA[i%EXTRA.length]]});return d};
 try{data=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!valid(data)&&!(Array.isArray(data?.trips)&&!data.trips.length))data={trips:[],cur:''};
@@ -640,11 +649,11 @@ $('newCat').onkeydown=$('newEmoji').onkeydown=e=>{if(e.key==='Enter'){e.preventD
 let rateOpen=false;
 const shown=r=>r>0?String(+(1/r).toPrecision(8)):'';
 const opened=new Set();
-const BASEPAYS=['Cash','Debit card','Credit card','QR','Others'];
+const BASEPAYS=['Cash','Debit','Credit','QR','Others'];
 // your own list once you have changed it; Cash is always in it, because cash rates hang on it
 const pays=()=>{const l=Array.isArray(data.pays)?data.pays.filter(p=>typeof p==='string'&&p):[];return l.length?(l.includes('Cash')?l:['Cash',...l]):BASEPAYS};
-const defPay=t=>{const l=pays();return l.includes(t.defPay)?t.defPay:l.includes('Credit card')?'Credit card':l[0]};
-const PAYICON={'Cash':['💵','Cash'],'Debit card':['🏧','Debit'],'Credit card':['💳','Credit'],'QR':['📱','QR'],'Others':['⋯','Others']};
+const defPay=t=>{const l=pays();return l.includes(t.defPay)?t.defPay:l.includes('Credit')?'Credit':l[0]};
+const PAYICON={'Cash':['💵','Cash'],'Debit':['🏧','Debit'],'Credit':['💳','Credit'],'QR':['📱','QR'],'Others':['⋯','Others']};
 function payUI(v){$('pay').value=v??defPay(trip());[...$('payBtns').children].forEach(b=>b.setAttribute('aria-pressed',b.value===$('pay').value))}
 // moving to or from cash must always swap the rate, including on a saved or typed one
 function payPick(p){const before=$('pay').value;payUI(p);const t=trip(),c=$('cur').value,old=editing&&t.items.find(x=>x.id===editing&&x.cur===c);
@@ -749,11 +758,12 @@ $('placeFind').onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();entryList(
 document.addEventListener('click',e=>{if(!$('entryPop').hidden&&!$('entryCombo').contains(e.target)&&e.target.isConnected)entryList(false)});
 function fillTrip(){draft=placesOf(trip());$('tPlace').value='';placeList(false);placeUI();const t=trip();$('tName').value=t.name;$('tPay').value=defPay(t);keepCur($('tHome'),t.home);$('tHome').value=t.home;$('tHome').disabled=t.items.length>0;$('lockInfo').hidden=!t.items.length;formTip(null);$('tBudget').value=t.budget||'';$('tStart').value=t.start;$('tEnd').value=t.end||'';
  $('dateHint').textContent='Dates follow your expenses. You can also set your own, or clear to reset.';$('tripErr').textContent=''}
-function figures(t){
- const now=today(),last=t.end&&t.end<now?t.end:now;
- const days=Math.max(0,Math.round((Date.parse(last)-Date.parse(t.start))/864e5)+1);
+// with a year, days and avg cover only the part of the trip in that year
+function figures(t,year){
+ const now=today(),upTo=t.end&&t.end<now?t.end:now,last=year&&upTo>year+'-12-31'?year+'-12-31':upTo,first=year&&t.start<year+'-01-01'?year+'-01-01':t.start;
+ const days=Math.max(0,Math.round((Date.parse(last)-Date.parse(first))/864e5)+1);
  const total=t.items.reduce((s,x)=>s+home(x),0);
- const avg=t.items.filter(x=>!x.extra).reduce((s,x)=>s+shareIn(x,t.start,last),0)/(days||1);
+ const avg=t.items.filter(x=>!x.extra).reduce((s,x)=>s+shareIn(x,first,last),0)/(days||1);
  return {last,days,total,avg}}
 const nice=d=>new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 // every word typed must appear somewhere in the entry
@@ -886,11 +896,11 @@ function renderAllStats(){statsView($('allStats'),tripRows(),'Total across ',all
 function renderYearStats(){
  const box=$('yearStats'),all=tripRows().flatMap(r=>{const n={};datesOf(r.x).forEach(d=>n[d.slice(0,4)]=(n[d.slice(0,4)]||0)+1);return Object.entries(n).map(([y,days])=>({...r,y,v:perDay(r.x)*days}))});
  const years=[...new Set(all.map(r=>r.y))].sort().reverse(),now=today().slice(0,4),year=years.includes(yearPick)?yearPick:years.includes(now)?now:years[0];
- const shown=statsView(box,all.filter(r=>r.y===year),'Total in '+year+' · ',yearPane,n=>yearPane=n,renderMonths,true);
+ const shown=statsView(box,all.filter(r=>r.y===year),'Total in '+year+' · ',yearPane,n=>yearPane=n,renderMonths,year);
  if(years.length){const chips=el('div',null,'chips');chips.setAttribute('role','group');chips.setAttribute('aria-label','Year');
   years.forEach(y=>{const b=el('button',y);b.type='button';b.setAttribute('aria-pressed',y===year);b.onclick=()=>{yearPick=y;renderMonths()};chips.append(b)});box.prepend(chips)}
  return {year,...shown}}
-function statsView(box,all,label,want,keep,again,months){
+function statsView(box,all,label,want,keep,again,year){
  if(!all.length){box.replaceChildren(el('div','Nothing logged yet.','mut'));return {}}
  const curs=[...new Set(all.map(r=>r.t.home))],cur=curs.includes(allCur)?allCur:curs[0];
  const rows=all.filter(r=>r.t.home===cur);
@@ -899,7 +909,7 @@ function statsView(box,all,label,want,keep,again,months){
  // each row opens to a breakdown when one is given
  const section=(title,key,name,count,inner,label)=>{const s=el('section'),h=el('h2',title),list=groups(rows,key),whole=positive(list.map(g=>sum(g[1])));h.dataset.cur=curName(cur);s.append(h);
   const cut=title==='By country'&&list.length>6,shown=cut&&!allMore?list.slice(0,5):list;
-  shown.forEach(([k,l])=>{const top=statRow(name(k),count?count(l):0,fmt(sum(l)),sum(l),whole);
+  shown.forEach(([k,l])=>{const top=statRow(name(k),count?count(l,k):0,fmt(sum(l)),sum(l),whole);
    if(!inner){const r=el('div',null,'stat');r.append(...top);s.append(r);return}
    const d=el('details'),sm=el('summary'),id=label+cur+'|'+title+'|'+k;sm.append(...top);d.append(sm);
    groups(l,inner).forEach(([j,m])=>{const r=el('div',null,'line');r.append(el('span',label(j,m)),el('span',fmt(sum(m))));d.append(r)});
@@ -908,8 +918,8 @@ function statsView(box,all,label,want,keep,again,months){
   return s};
  const catName=c=>look(c)[0]+'\u2002'+c,head=el('section'),out=[];
  head.append(el('div',label+many(new Set(rows.map(r=>r.t.id)).size),'mut'),el('div',money(sum(rows),cur),'alltotal'));
- // the daily average for all trips follows the trip page: excluded items and dates outside the trip are left out
- if(!months){const ts=[...new Set(rows.map(r=>r.t))],fs=ts.map(figures),days=fs.reduce((s,f)=>s+f.days,0),box=el('div',null,'allavg');
+ // the daily average, for all trips or one year, follows the trip page: excluded items and dates outside the trip are left out
+ {const ts=year?data.trips.filter(t=>t.home===cur&&t.items.length):[...new Set(rows.map(r=>r.t))],fs=ts.map(t=>figures(t,year)),days=fs.reduce((s,f)=>s+f.days,0),box=el('div',null,'allavg');
   const add=(name,v)=>{const d=el('div');d.append(el('div',name,'mut'),el('b',money(v,cur)));box.append(d)};
   if(days)add('Average per day',fs.reduce((s,f)=>s+f.avg*f.days,0)/days);
   if(box.childElementCount)head.append(box)}
@@ -918,8 +928,10 @@ function statsView(box,all,label,want,keep,again,months){
  out.push(head);
  // one list at a time, so the page stays short however many countries there are
  const panes={};
- if(months)panes.Months=()=>null;
- if(rows.some(r=>r.x.place))panes.Country=()=>section('By country',r=>r.x.place||'',placeName,l=>many(new Set(l.map(r=>r.t.id)).size),r=>r.x.cat,catName);
+ if(year)panes.Months=()=>null;
+ // a country's trips are those with its flag in the trip settings, whatever the flags on the entries
+ const visits=c=>{const n=[...new Set(rows.map(r=>r.t))].filter(t=>placesOf(t).includes(c)).length;return n?many(n):''};
+ if(rows.some(r=>r.x.place))panes.Country=()=>section('By country',r=>r.x.place||'',placeName,(l,k)=>visits(k),r=>r.x.cat,catName);
  panes.Category=()=>section('By category',r=>r.x.cat,catName,l=>l.length,r=>r.t.id,(id,m)=>m[0].t.name);
  panes.Payment=()=>section('By payment method',r=>r.x.pay||'Not recorded',k=>k);
  const pane=panes[want]?want:Object.keys(panes)[0],tabs=el('div',null,'tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Statistics by');
