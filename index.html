@@ -214,7 +214,7 @@ html #tabs5 button{background:none;border:0;border-radius:10px;padding:4px 0;min
 #tabs5 button i{display:grid;place-items:center;height:26px}
 html #tabs5 button[aria-current=page]{color:var(--acc);font-weight:700}
 html #tabs5 #nav_tAdd{color:var(--ink);font-weight:700}
-#tabs5 #nav_tAdd i{width:56px;height:56px;margin-top:-24px;border-radius:50%;background:var(--btn);color:var(--btnink);display:grid;place-items:center;box-shadow:0 0 0 4px var(--card)}
+#tabs5 #nav_tAdd i{width:56px;height:56px;margin-top:-31px;margin-bottom:7px;border-radius:50%;background:var(--btn);color:var(--btnink);display:grid;place-items:center;box-shadow:0 0 0 4px var(--card)}
 body{padding-bottom:96px!important}
 #tripView .searchrow,.searchrow #openLook,.searchrow,#back,#homeBody>.tabs,#homeNew,#list,#openHist{display:none!important}
 #findBox .searchrow{display:flex!important}
@@ -261,6 +261,20 @@ html.installed[data-style=bold] body.darktop::before{background:var(--head)}
 html.installed main{padding-top:calc(20px + var(--sat))}
 html.installed .page .inner,html.installed #sheet .inner{padding-top:max(12px,var(--sat))}
 html[data-style=quiet] :is(#list,#histList,#foundList) .day+.day{border-top:1px solid var(--line);margin-top:6px;padding-top:2px}
+/* all trips statistics, set out like the ones inside a trip */
+.statview .alltotal{font:700 30px var(--hfont);overflow-wrap:anywhere}
+html .statview details{background:none;border:0;border-radius:0;padding:0;margin:0 0 12px}.statview summary{list-style:none;display:block}.statview summary::-webkit-details-marker{display:none}
+.statview .allmore{width:100%}.statview>.tabs{margin-top:14px}
+.statview .line>span:last-child{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-weight:500;font-size:14px}.statview .bar{margin-bottom:4px}
+/* home page only: mountains in the bottom corner of the blue header, behind the text */
+html[data-look=sky][data-style=bold] body.athome.hassum #homeSum{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 90' preserveAspectRatio='none'%3E%3Cpath d='M0 90L52 46L78 62L122 14L150 44L180 24V90Z' fill='%231f8a5f'/%3E%3Cpath d='M40 90L92 56L124 72L158 46L180 58V90Z' fill='%230f6a4c'/%3E%3Cpath d='M14 90Q70 70 120 80T180 74V90Z' fill='%2306382b'/%3E%3C/svg%3E") right bottom/235px 140px no-repeat,var(--head);padding-bottom:46px}
+html[data-look=sky][data-style=bold] body.athome:not(.hassum) h1{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 90' preserveAspectRatio='none'%3E%3Cpath d='M0 90L52 46L78 62L122 14L150 44L180 24V90Z' fill='%231f8a5f'/%3E%3Cpath d='M40 90L92 56L124 72L158 46L180 58V90Z' fill='%230f6a4c'/%3E%3Cpath d='M14 90Q70 70 120 80T180 74V90Z' fill='%2306382b'/%3E%3C/svg%3E") right bottom/235px 92px no-repeat,var(--head);padding-bottom:86px}
+/* Blue sky, the default: blue header, yellow actions, splash green bar */
+html[data-look=sky][data-style=bold] .hero .tiles>div,html[data-look=sky][data-style=bold] .hero .tiles>div .mut{color:#06382b}
+html[data-look=sky] #tabs5{background:#1f8a60;border-top-color:#1f8a60}
+html[data-look=sky] #tabs5 button{color:#fff}
+html[data-look=sky] #tabs5 button[aria-current=page]{color:#fff;background:#0b4a3a}
+html[data-look=sky] #tabs5 #nav_tAdd{color:#fff}
 </style>
 </head>
 <body>
@@ -278,18 +292,20 @@ html[data-style=quiet] :is(#list,#histList,#foundList) .day+.day{border-top:1px 
 </script>
 
 <main>
-<h1>Travel Expense <span class="flight" aria-hidden="true"><i></i><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true" style="flex:none"><path transform="rotate(90 32 32)" fill="currentColor" d="M32 3c3 0 4.5 3.5 4.5 8v13L60 38v6L36.5 36.500 35.500 50 43 56v4.500L32 57.500 21 60.500V56l7.500-6-1-13.500L4 44v-6L27.500 24V11c0-4.500 1.500-8 4.500-8z"/></svg></span></h1>
+<h1>Travel Expense <span class="flight" aria-hidden="true"><i></i><svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true" style="flex:none;margin:-5px 0"><path transform="rotate(90 32 32)" fill="currentColor" d="M32 3c3 0 4.5 3.5 4.5 8v13L60 38v6L36.5 36.500 35.500 50 43 56v4.500L32 57.500 21 60.500V56l7.500-6-1-13.500L4 44v-6L27.500 24V11c0-4.500 1.500-8 4.500-8z"/></svg></span></h1>
 <div id="homeView">
  <div id="homeSum" hidden></div>
  <div class="searchrow"><input type="search" id="q" placeholder="🔍 Search all expenses" aria-label="Search all expenses" autocomplete="off"><button type="button" id="openLook" aria-label="Settings" title="Settings">⚙️</button></div>
  <section id="found" hidden><div class="mut" id="foundCount" role="status"></div><div id="foundList"></div></section>
  <div id="homeBody">
- <div class="tabs" role="group" aria-label="Home view"><button type="button" id="tabTrips">Trips</button><button type="button" id="tabMonths">Months</button></div>
+ <div class="tabs" role="group" aria-label="Home view"><button type="button" id="tabTrips">All time</button><button type="button" id="tabMonths">By year</button></div>
+ <div id="yearStats" class="statview" hidden></div>
  <section id="monthBox" hidden><h2>Month view</h2><div class="cols head"><span>Month</span><span>Total</span><span>Average</span></div><div id="months"></div>
   </section>
  <details id="compare" hidden><summary>Compare</summary><div class="mut" id="cmpHint"></div><div class="chips" id="cmpPick"></div><div class="scroll" id="cmpTable"></div></details>
  <section id="tripsBox"><div id="trips"></div>
   <button type="button" class="main" id="homeNew">Start a new trip</button></section>
+ <div id="allStats" class="statview" hidden></div>
  <details id="compareTrips"><summary>Compare</summary><div class="mut" id="trHint"></div><div class="chips" id="trPick"></div><div class="scroll" id="trTable"></div></details>
 </div>
 </div>
@@ -778,7 +794,8 @@ function renderMonths(){
  const info=[...groups].map(([k,rows])=>{const [m,c]=k.split('|'),days=tripDays(m,data.trips.filter(t=>t.home===c)),total=rows.reduce((s,r)=>s+r.v,0);
   const daily=rows.filter(r=>!r.x.extra).map(r=>{const last=r.t.end&&r.t.end<today()?r.t.end:today();return {v:perDay(r.x)*r.dates.filter(d=>d>=r.t.start&&d<=last).length}});
   return {k,m,c,rows,days,total,avg:days?daily.reduce((s,r)=>s+r.v,0)/days:null,daily}}).sort((a,b)=>b.m.localeCompare(a.m)||a.c.localeCompare(b.c));
- $('months').replaceChildren(...info.map(g=>{
+ const {year,cur,pane}=renderYearStats();$('monthBox').hidden=pane!=='Months';
+ $('months').replaceChildren(...info.filter(g=>g.m.startsWith(year)&&g.c===cur).map(g=>{
   const d=el('details'),h=el('summary',null,'cols'),name=el('span');
   name.append(el('b',monthName(g.m)),el('div',g.days+(g.days===1?' day':' days'),'mut'));
   h.append(name,el('strong',money(g.total,g.c)),el('span',g.avg===null?'–':money(g.avg,g.c)));d.append(h);
@@ -830,6 +847,52 @@ function renderCompare(cols,picked,ids,noun,daysLabel){
  block('Category',r=>r.x.cat,k=>look(k)[0]+'\u2002'+k);
  block('Payment',r=>r.x.pay||'Not recorded',k=>k);
  out.append(table);
+}
+// all trips together; trips budgeted in different currencies are never added up
+let allCur='',allPane='Country',allMore=false;
+const tripRows=()=>data.trips.slice().sort((a,b)=>b.start.localeCompare(a.start)).flatMap(t=>t.items.map(x=>({t,x,v:home(x)})));
+let yearPick='',yearPane='Months';
+function renderAllStats(){statsView($('allStats'),tripRows(),'Total across ',allPane,n=>allPane=n,renderAllStats)}
+// the same layout for one year, with its months as the first list; a spread entry counts only the days in that year
+function renderYearStats(){
+ const box=$('yearStats'),all=tripRows().flatMap(r=>{const n={};datesOf(r.x).forEach(d=>n[d.slice(0,4)]=(n[d.slice(0,4)]||0)+1);return Object.entries(n).map(([y,days])=>({...r,y,v:perDay(r.x)*days}))});
+ const years=[...new Set(all.map(r=>r.y))].sort().reverse(),now=today().slice(0,4),year=years.includes(yearPick)?yearPick:years.includes(now)?now:years[0];
+ const shown=statsView(box,all.filter(r=>r.y===year),'Total in '+year+' · ',yearPane,n=>yearPane=n,renderMonths,true);
+ if(years.length){const chips=el('div',null,'chips');chips.setAttribute('role','group');chips.setAttribute('aria-label','Year');
+  years.forEach(y=>{const b=el('button',y);b.type='button';b.setAttribute('aria-pressed',y===year);b.onclick=()=>{yearPick=y;renderMonths()};chips.append(b)});box.prepend(chips)}
+ return {year,...shown}}
+function statsView(box,all,label,want,keep,again,months){
+ if(!all.length){box.replaceChildren(el('div','Nothing logged yet.','mut'));return {}}
+ const curs=[...new Set(all.map(r=>r.t.home))],cur=curs.includes(allCur)?allCur:curs[0];
+ const rows=all.filter(r=>r.t.home===cur);
+ const sum=l=>l.reduce((s,r)=>s+r.v,0),many=n=>n+(n===1?' trip':' trips');
+ const groups=(l,key)=>{const m=new Map();l.forEach(r=>{const k=key(r);m.has(k)||m.set(k,[]);m.get(k).push(r)});return [...m].sort((a,b)=>sum(b[1])-sum(a[1]))};
+ // each row opens to a breakdown when one is given
+ const section=(title,key,name,count,inner,label)=>{const s=el('section'),h=el('h2',title),list=groups(rows,key),whole=positive(list.map(g=>sum(g[1])));h.dataset.cur=cur;s.append(h);
+  const cut=title==='By country'&&list.length>6,shown=cut&&!allMore?list.slice(0,5):list;
+  shown.forEach(([k,l])=>{const top=statRow(name(k),count?count(l):0,fmt(sum(l)),sum(l),whole);
+   if(!inner){const r=el('div',null,'stat');r.append(...top);s.append(r);return}
+   const d=el('details'),sm=el('summary'),id=label+cur+'|'+title+'|'+k;sm.append(...top);d.append(sm);
+   groups(l,inner).forEach(([j,m])=>{const r=el('div',null,'line');r.append(el('span',label(j,m)),el('span',fmt(sum(m))));d.append(r)});
+   d.open=opened.has(id);d.ontoggle=()=>d.open?opened.add(id):opened.delete(id);s.append(d)});
+  if(cut){const b=el('button',allMore?'Show top 5':'Show all countries','allmore');b.type='button';b.onclick=()=>{allMore=!allMore;again()};s.append(b)}
+  return s};
+ const catName=c=>look(c)[0]+'\u2002'+c,head=el('section'),out=[];
+ head.append(el('div',label+many(new Set(rows.map(r=>r.t.id)).size),'mut'),el('div',money(sum(rows),cur),'alltotal'));
+ if(curs.length>1){const chips=el('div',null,'chips');chips.setAttribute('role','group');chips.setAttribute('aria-label','Budget currency');
+  curs.forEach(c=>{const b=el('button',c);b.type='button';b.setAttribute('aria-pressed',c===cur);b.onclick=()=>{allCur=c;again()};chips.append(b)});head.append(chips)}
+ out.push(head);
+ // one list at a time, so the page stays short however many countries there are
+ const panes={};
+ if(months)panes.Months=()=>null;
+ if(rows.some(r=>r.x.place))panes.Country=()=>section('By country',r=>r.x.place||'',placeName,l=>many(new Set(l.map(r=>r.t.id)).size),r=>r.x.cat,catName);
+ panes.Category=()=>section('By category',r=>r.x.cat,catName,l=>l.length,r=>r.t.id,(id,m)=>m[0].t.name);
+ panes.Payment=()=>section('By payment method',r=>r.x.pay||'Not recorded',k=>k);
+ const pane=panes[want]?want:Object.keys(panes)[0],tabs=el('div',null,'tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Statistics by');
+ Object.keys(panes).forEach(n=>{const b=el('button',n);b.type='button';b.setAttribute('aria-pressed',n===pane);b.onclick=()=>{keep(n);again()};tabs.append(b)});
+ const list=panes[pane]();out.push(tabs,...(list?[list]:[]));
+ box.replaceChildren(...out);
+ return {cur,pane};
 }
 function renderTripCompare(){
  const cols=data.trips.filter(t=>t.items.length).sort((a,b)=>b.start.localeCompare(a.start)).map(t=>{const f=figures(t);
@@ -899,6 +962,7 @@ function render(){
  $('list').querySelectorAll('.item').forEach(r=>{r.onclick=r.onkeydown=null;r.removeAttribute('tabindex');r.removeAttribute('role');r.querySelector('.more')?.remove()});
  $('openHist').hidden=!all.length;$('openHist').textContent='Full history ('+all.length+') ›';
  renderHistory(t,all,empty);
+ renderAllStats();
  barUI();
 }
 let tipFor=null;
@@ -1196,16 +1260,17 @@ const LOOKS=[
  quiet('terracotta','Terracotta','#fdf9f5','#211815','#6d5d55','#b04a26','#efe3da','#ffffff'),
  quiet('plum','Plum','#fbf8fc','#1d1622','#655a6c','#7b3a8c','#ebe3ee','#ffffff'),
  quiet('night','Night (dark)','#14171a','#eef1f3','#9fa9b2','#8fbaff','#2b3137','#0e1116',true),
+ {...bold('sky','Blue sky','#0a6cf0','#ffffff','#ffffff','#ffd21f','#ffd21f','#06382b','#eef7ff','#06382b','#1f8a60'),chip:['#0a6cf0','#ffd21f','#1f8a60']},
  bold('forest','Forest and lime','#0b4a3a','#17604c','#ffffff','#a8f060','#8ee53f','#06281f','#eef8e9','#0f2b22','#0b4a3a'),
  bold('purple','Purple and neon yellow','#3425a8','#4a3bc4','#ffffff','#d6f36b','#d6f36b','#171233','#f1effb','#171233','#3425a8'),
  bold('electric','Electric blue and neon','#1531c4','#2846d6','#ffffff','#eaff3d','#eaff3d','#111737','#eef0fd','#111737','#1531c4'),
  bold('magenta','Magenta and lemon','#a80f68','#ba2579','#ffffff','#ffef42','#ffef42','#2e0b1f','#fdeff6','#2e0b1f','#a80f68'),
- bold('yellow','Yellow and navy','#ffd23f','#ffe27a','#171233','#171233','#171233','#ffd23f','#fffaeb','#171233','#171233'),
+ bold('yellow','Yellow and navy','#ffd23f','#ffe27a','#1b2f7a','#1b2f7a','#1b2f7a','#ffd23f','#fffaeb','#1b2f7a','#1b2f7a'),
  bold('midnight','Midnight and hot coral','#141852','#272c6e','#ffffff','#ff8a70','#ff8a70','#10123a','#eff0f8','#10123a','#2d34a0')];
 let lookNow;try{lookNow=LOOKS.find(l=>l.id===localStorage.getItem(LOOKKEY))}catch(e){}
-lookNow??=LOOKS.find(l=>l.id==='forest');
-const lastOf={quiet:'blue',bold:'forest'};
-function applyLook(l){lookNow=l;lastOf[l.style]=l.id;const r=document.documentElement;r.dataset.style=l.style;r.style.colorScheme=l.dark?'dark':'light';
+lookNow??=LOOKS.find(l=>l.id==='sky');
+const lastOf={quiet:'blue',bold:'sky'};
+function applyLook(l){lookNow=l;lastOf[l.style]=l.id;const r=document.documentElement;r.dataset.style=l.style;r.dataset.look=l.id;r.style.colorScheme=l.dark?'dark':'light';
  Object.entries(l.vars).forEach(([k,v])=>r.style.setProperty('--'+k,v));r.style.setProperty('--hfont',l.style==='bold'?"'Space Grotesk',system-ui,sans-serif":"Inter,system-ui,sans-serif");
  document.body.style.fontFamily='Inter,system-ui,sans-serif'}
 function pickLook(l){applyLook(l);try{localStorage.setItem(LOOKKEY,l.id)}catch(e){}lookUI()}
@@ -1256,9 +1321,12 @@ function paint(){
  $('tripView').hidden=!inTrip||screen==='find';
  $('homeView').hidden=inTrip||screen==='find';$('homeBody').hidden=false;
  document.body.classList.toggle('darktop',!inTrip||screen==='main');
+ document.body.classList.toggle('athome',!inTrip&&screen==='main');
  const st=screen==='stats';$('homeBody').classList.toggle('stats',st);
  $('homeSum').hidden=st||!$('homeSum').childElementCount||!!$('q').value.trim();document.body.classList.toggle('hassum',!inTrip&&screen==='main'&&!$('homeSum').hidden);
- $('tripsBox').hidden=st;$('compareTrips').hidden=!(st&&homeTab==='trips');
+ $('tripsBox').hidden=st;$('compareTrips').hidden=$('allStats').hidden=!(st&&homeTab==='trips');
+ if(!$('allStats').hidden)renderAllStats();
+ $('yearStats').hidden=!(st&&homeTab==='months');if(!$('yearStats').hidden)renderMonths();
  $('monthBox').hidden=$('compare').hidden=!(st&&homeTab==='months');
  $('filtBtn').hidden=!trip().items.length;$('filtBtn').setAttribute('aria-expanded',filterOpen);
  $('histFilters').hidden=!filterOpen||!trip().items.length;
