@@ -205,7 +205,21 @@ html[data-style=bold] .tiles.budgeted>div:not(:first-child){padding-top:8px;padd
 .cv-plane{position:absolute;top:27%;left:-100px;animation:cvfly .85s linear forwards}@keyframes cvfly{to{left:calc(100% + 10px);transform:translateY(-36px)}}
 @media (prefers-reduced-motion:reduce){.cv-plane{animation:none;left:calc(50% - 48px)}}
 #catGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:4px}#catGrid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:82px;padding:8px 0;font-size:10px;letter-spacing:-.3px;line-height:1.25;background:var(--card);border-radius:16px;overflow-wrap:anywhere}#catGrid span{font-size:28px;line-height:1.2}
-#catSkip{background:var(--btn);border-color:var(--btn);color:var(--btnink);font-weight:600}#amt{border:3px solid var(--btn)}#newCatBox{margin-top:22px;border:1.5px solid var(--acc);border-radius:16px;padding:40px 12px 12px;position:relative}#closeCatBox{position:absolute;top:4px;right:4px;border:0;background:none;padding:6px 10px;font-size:20px;line-height:1;color:var(--acc)}.catlinks{display:flex;gap:18px;margin:4px 0}.catlinks button{border:0;background:none;padding:8px 2px;font-size:14px;color:var(--acc)}.catlinks #dropCat{color:var(--bad);margin-left:auto}.catlinks #dropCat[hidden]+#cancelCat{margin-left:auto}#emojiGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px;max-height:200px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:6px;overscroll-behavior:contain}#emojiGrid button{border:0;background:none;font-size:24px;line-height:1;padding:7px 0;min-height:0}
+#catSkip{background:var(--btn);border-color:var(--btn);color:var(--btnink);font-weight:600}#amt{border:3px solid var(--btn)}#newCatBox{margin-top:22px;border:1.5px solid var(--acc);border-radius:16px;padding:40px 12px 12px;position:relative}#closeCatBox{position:absolute;top:4px;right:4px;border:0;background:none;padding:6px 10px;font-size:20px;line-height:1;color:var(--acc)}.catlinks{display:flex;gap:18px;margin:4px 0}.catlinks button{border:0;background:none;padding:8px 2px;font-size:14px;color:var(--acc)}.catlinks #dropCat{color:var(--bad);margin-left:auto}.catlinks #dropCat[hidden]+#cancelCat{margin-left:auto}#orderUndo:disabled{opacity:.4;cursor:default}#orderPage h2{font-size:16px}#orderPage .order{padding:2px 0;font-size:13px}#orderPage button{font-size:13px;padding:6px 10px}#orderPage .order button{font-size:10px;padding:0;height:30px}#newCatBox #ownCats{gap:5px;margin:6px 0}#newCatBox #ownCats button{font-size:12px;padding:4px 8px;line-height:1.35}#ownBox>label{font-size:12px;margin-top:4px}#payBox .payrow{margin-top:5px}#payBox .payrow input,#payBox .payrow button{height:30px;min-height:0;font-size:13px;padding-top:0;padding-bottom:0}#payList .payrow button{font-size:10px}#payBox .mut{font-size:12px;margin-top:6px}
+/* the header inside a trip uses the home page's sizes */
+html[data-style] .title #titleText{font-size:28px}html[data-style] .hero .big{font-size:34px;line-height:1.3;letter-spacing:normal}
+/* Edit, Move, Delete, Done and Undo: smaller than Save, and one line even for Tap to confirm */
+html[data-style] #bar .row button{min-height:40px;padding:6px 4px;font-size:14px;font-weight:600}html[data-style] #bar .catpick button{font-size:14px;padding:8px 10px}@media(max-width:380px){html[data-style] #barBtns.row button{padding:6px 2px;font-size:12px}}
+/* entries to check: yellow, listed on the home page and at the top of their trip */
+.item.check,html #histSection #histList .item.check{background:#fff3c4!important;color:#3d2c00;outline:2px solid #e0a100;outline-offset:-2px;border-radius:14px}.item.check .mut{color:#6b5300}.item .tag{font-size:12px;font-weight:700;color:#8a5a00}.item.check.sel,html #histSection #histList .item.check.sel{outline:3px solid var(--acc)}
+html #checks,html #tripChecks{border:2px solid #e0a100;border-radius:14px;padding:10px 12px}#checks summary,#tripChecks summary{font-weight:700;font-size:14px}:is(#checks,#tripChecks) .hit{padding:9px 10px;margin-top:8px}.tickrow{display:flex;justify-content:space-between;align-items:center;margin-top:8px}#sheet .tickrow label{margin:0;padding:3px 0}#checkLab{color:var(--ink)}
+/* Settings: every box and button the same compact size */
+#lookPage h2{font-size:16px}#lookPage summary{font-size:14px}#lookPage summary .mut{font-size:12px}#lookPage #lookDone{font-size:13px;padding:6px 10px}
+#lookPage .inner>details{padding:10px 0;margin-top:6px}
+#lookPage :is(#styleBox,#genBox,#expBox) :is(button,select,input:not([type=checkbox])){font-size:13px;min-height:32px;padding:4px 10px}
+#lookPage #styleTabs{margin-top:8px}#lookPage .swatches{gap:5px;margin-top:8px}#lookPage .swatches button{gap:10px}#lookPage .swatches i{flex-basis:46px;height:22px;border-radius:7px}#lookPage .swatches i b{width:10px;height:10px}
+#lookPage :is(#genBox,#expBox) label:not(.setcheck),#lookPage #expBox .mut,#lookPage #restoreInfo{font-size:12px!important}#lookPage #genBox .mut{font-size:12px;margin-left:24px}#lookPage .setcheck,#lookPage #newCatBox+label,#lookPage .setrow{font-size:13px}
+#lookPage #newCatBox .row :is(input,button){font-size:13px;height:32px;padding-top:0;padding-bottom:0}#lookPage .catlinks button{font-size:13px;padding:6px 2px}#emojiGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px;max-height:200px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:6px;overscroll-behavior:contain}#emojiGrid button{border:0;background:none;font-size:24px;line-height:1;padding:7px 0;min-height:0}
 #emojiGrid{max-height:min(320px,45vh);position:relative;padding-top:0}#emojiGrid[hidden]{display:none}#emojiGrid .etabs{grid-column:1/-1;position:sticky;top:0;z-index:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));background:var(--card);border-bottom:1px solid var(--line);margin:0 -6px;padding:2px 6px}#emojiGrid .etabs button{font-size:19px;padding:9px 0}#emojiGrid .ehead{grid-column:1/-1;font-size:12px;color:var(--mut);padding:8px 4px 2px}#emojiKeys{width:100%;margin-top:8px;font-size:14px}#emojiKeys[hidden]{display:none}
 
 /* a permanent bar at the bottom */
@@ -312,7 +326,7 @@ html[data-look=sky][data-style=bold] .hero .tiles>div .mut{color:#06382b!importa
  <section id="monthBox" hidden><h2>Month view</h2><div class="cols head"><span>Month</span><span>Total</span><span>Average</span></div><div id="months"></div>
   </section>
  <details id="compare" hidden><summary>Compare</summary><div class="mut" id="cmpHint"></div><div class="chips" id="cmpPick"></div><div class="scroll" id="cmpTable"></div></details>
- <section id="tripsBox"><div id="trips"></div>
+ <section id="tripsBox"><details id="checks" hidden><summary></summary><div></div></details><div id="trips"></div>
   <button type="button" class="main" id="homeNew">Start a new trip</button></section>
  <div id="allStats" class="statview" hidden></div>
  <details id="compareTrips"><summary>Compare</summary><div class="mut" id="trHint"></div><div class="chips" id="trPick"></div><div class="scroll" id="trTable"></div></details>
@@ -332,6 +346,7 @@ html[data-look=sky][data-style=bold] .hero .tiles>div .mut{color:#06382b!importa
 </section>
 </div>
 
+<details id="tripChecks" hidden><summary></summary><div></div></details>
 <section id="histSection"><h2>History</h2><div id="list"></div><button type="button" id="openHist" style="width:100%;margin-top:8px"></button></section>
 
 <div class="page" id="setPage" role="dialog" aria-modal="true" aria-labelledby="setTitle" hidden><div class="inner">
@@ -368,7 +383,7 @@ html[data-look=sky][data-style=bold] .hero .tiles>div .mut{color:#06382b!importa
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="formTitle" hidden><div class="inner">
  <div class="top"><h2 id="formTitle" class="quiet">Add spending</h2><button type="button" id="close" aria-label="Cancel">✕</button></div>
  <form id="add">
-  <div class="amount"><div class="curbox"><input id="curFind" aria-label="Currency" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="combobox" aria-controls="curList" aria-expanded="false"><select id="cur" tabindex="-1" aria-hidden="true"></select></div><input id="amt" inputmode="none" placeholder="0" aria-label="Amount" autocomplete="off" required></div>
+  <div class="amount"><div class="curbox"><input id="curFind" aria-label="Currency" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="combobox" aria-controls="curList" aria-expanded="false"><select id="cur" tabindex="-1" aria-hidden="true"></select></div><input id="amt" inputmode="none" placeholder="0" aria-label="Amount" autocomplete="off"></div>
   <div id="curList" role="listbox" hidden></div>
   <div id="rateLine" class="mut ratehead" hidden><span id="rateText"></span><button type="button" class="redo" aria-label="Get the latest rate" data-tip="Get the latest daily rate from exchangerate-api.com. For cash, goes back to your cash rate if you saved one.">↻</button><button type="button" id="rateChange">Edit rate</button></div>
   <div id="rateBox" hidden><label for="rate" id="rateLabel"></label><div class="raterow"><input id="rate" inputmode="decimal"><button type="button" class="redo" aria-label="Get the latest rate" data-tip="Get the latest daily rate from exchangerate-api.com. For cash, goes back to your cash rate if you saved one.">↻</button></div></div>
@@ -387,7 +402,7 @@ html[data-look=sky][data-style=bold] .hero .tiles>div .mut{color:#06382b!importa
    <div id="entryCombo"><label for="entryToggle" class="quiet">Country</label><button type="button" id="entryToggle" aria-expanded="false" aria-controls="entryPop">🌍</button><div id="entryPop" hidden><input id="placeFind" placeholder="Search country" aria-label="Search country" autocomplete="off" autocorrect="off" spellcheck="false"><div id="entryList" role="listbox"></div></div><input type="hidden" id="place"></div>
   </div>
   <button type="button" id="formEdit" style="border:0;background:none;padding:6px 2px 0;font-size:13px;color:var(--acc)">Edit</button>
-  <label><input type="checkbox" id="spread">Spread across days</label>
+  <div class="tickrow"><label><input type="checkbox" id="spread">Spread across days</label><label id="checkLab"><input type="checkbox" id="toCheck" aria-label="Check this later">⚠️ Check</label></div>
   <div id="spreadBox" hidden><label for="days">How many days?</label><div class="stepper"><button type="button" id="daysLess" aria-label="One day fewer">−</button><input id="days" type="number" readonly min="2" max="731"><button type="button" id="daysMore" aria-label="One day more">+</button></div><div class="mut" id="spreadHint" style="margin-top:4px"></div></div>
   <div id="newCatBox" hidden><button type="button" id="closeCatBox" aria-label="Close">✕</button><label for="newCat" id="catLabel" class="quiet">New category: emoji and name</label><div class="row"><input id="newEmoji" aria-label="Choose an emoji" placeholder="🙂" maxlength="16" autocomplete="off" inputmode="none" style="flex:0 0 58px;text-align:center"><input id="newCat" maxlength="30" placeholder="Category Name"><button type="button" id="addCat" style="flex:0 0 auto">Add</button></div>
    <div id="emojiGrid" role="group" aria-label="Emoji" hidden></div>
@@ -407,6 +422,7 @@ html[data-look=sky][data-style=bold] .hero .tiles>div .mut{color:#06382b!importa
 </div></div>
 <div class="page" id="orderPage" role="dialog" aria-modal="true" aria-labelledby="orderTitle" style="z-index:5" hidden><div class="inner">
  <div class="top"><h2 id="orderTitle">Category order</h2><button type="button" id="orderDone">Done</button></div>
+ <div class="row" role="group" aria-label="Sort categories" style="margin:12px 0 10px"><button type="button" id="orderUsed">Most used</button><button type="button" id="orderAZ">A to Z</button><button type="button" id="orderUndo" disabled>↩ Undo</button></div>
  <div id="orderList"></div>
 </div></div>
 <div id="toast" role="status"></div>
@@ -426,6 +442,8 @@ html[data-look=sky][data-style=bold] .hero .tiles>div .mut{color:#06382b!importa
  </details>
  <details id="genBox"><summary>General</summary>
  <label class="setcheck"><input type="checkbox" id="splashOn">Show the splash screen</label>
+ <label class="setcheck"><input type="checkbox" id="checksOn">⚠️ Use “Check this later”</label>
+ <div class="mut">Mark expenses to go back to, or save one with no amount yet. Turning this off hides the marks but keeps them.</div>
  <label for="newCur">Budget currency for new trips</label><select id="newCur"></select>
  </details>
  <details id="catsBox"><summary>Categories</summary>
@@ -498,6 +516,10 @@ const shortPays=d=>{if(d.paysShort)return;d.paysShort=true;
   if(Array.isArray(d.pays))d.pays=[...new Set(d.pays.map(p=>p===old?to:p))];
   if(d.payIcons&&Object.hasOwn(d.payIcons,old)){if(!Object.hasOwn(d.payIcons,to))d.payIcons[to]=d.payIcons[old];delete d.payIcons[old]}
   d.trips.forEach(t=>{if(t.defPay===old)t.defPay=to;t.items.forEach(x=>{if(x.pay===old)x.pay=to})})})};
+// a setting of this device; marks stay saved with the entries while it is off
+let checksOn=false;try{checksOn=localStorage.getItem('travel-expenses-checks')==='1'}catch(e){}
+// entries saved before "to check" existed: no amount, or a "To check:" note from an import; done once per saved file
+const markChecks=d=>{if(d.checksMarked)return;d.checksMarked=true;d.trips.forEach(t=>t.items.forEach(x=>{if(!x.amt||/(^|\. )To check: /.test(x.details||''))x.check=true}))};
 const migrate=d=>{const mine=new Set([...(Array.isArray(d.cats)?d.cats:[]),...Object.keys(d.catEdit??{})]),renamed=c=>Object.hasOwn(RENAMED,c)&&!mine.has(c);
  d.trips.forEach(t=>{t.items.forEach(x=>{if(x.details==='undefined')delete x.details;if(renamed(x.cat))x.cat=RENAMED[x.cat]});
  // trips saved before this change: keep any date that was evidently typed in
@@ -508,7 +530,7 @@ const migrate=d=>{const mine=new Set([...(Array.isArray(d.cats)?d.cats:[]),...Ob
  if(Array.isArray(d.order)){d.order=d.order.map(c=>renamed(c)?RENAMED[c]:c).filter(c=>c!=='Entrance Fees'||mine.has(c));
   if(!d.catsMoved&&d.order.includes('Transportation')){d.order=d.order.filter(c=>c!=='Wellness'&&c!=='Flight');d.order.splice(d.order.indexOf('Transportation')+1,0,'Flight')}}
  d.catsMoved=true;
- shortPays(d);
+ shortPays(d);markChecks(d);
  d.catStyle??={};(Array.isArray(d.cats)?d.cats:[]).forEach((c,i)=>{if(!Object.hasOwn(d.catStyle,c))d.catStyle[c]=['🏷️',EXTRA[i%EXTRA.length]]});return d};
 try{data=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!valid(data)&&!(Array.isArray(data?.trips)&&!data.trips.length))data={trips:[],cur:''};
@@ -523,7 +545,7 @@ const curName=c=>c==='SGD'?'$':c;
 const money=(n,c=trip().home)=>c!=='SGD'?c+' '+fmt(n):Math.round(n*100)<0?'−$'+fmt(-n):'$'+fmt(n);
 const amtOf=x=>x.refund?-x.amt:x.amt;
 const home=x=>amtOf(x)*x.rate;
-const priceText=x=>(x.refund?'−':'')+money(x.amt,x.cur);
+const priceText=x=>checksOn&&x.check&&!x.amt?(x.cur==='SGD'?'$?':x.cur+' ?'):(x.refund?'−':'')+money(x.amt,x.cur);
 // every day an entry covers; a spread entry counts an equal share on each
 const DAY=864e5;
 const span=x=>x.end&&x.end>x.date?Math.round((Date.parse(x.end)-Date.parse(x.date))/DAY)+1:1;
@@ -561,14 +583,21 @@ const canEdit=c=>c!=='Uncategorised'&&catList().includes(c);
 function catList(){const own=Array.isArray(data.cats)?data.cats:[],all=[...builtIn(),...own.filter(c=>!CATS.some(b=>b.toLowerCase()===c.toLowerCase()))],order=Array.isArray(data.order)?data.order:[];
  const rank=c=>{if(c==='Uncategorised')return -1;const i=order.indexOf(c);return i<0?order.length+all.indexOf(c):i};
  return all.sort((a,b)=>rank(a)-rank(b))}
+// one tap sorts the list, by number of entries over all trips or by name; Undo puts back the order from before
+let orderWas=null;
+const orderBtn=()=>$('orderUndo').disabled=!orderWas;
+const orderBy=sort=>{orderWas??={order:data.order};data.order=catList().slice(1).sort(sort);store();orderUI();orderBtn()};
+$('orderUsed').onclick=()=>{const n=Object.create(null);data.trips.forEach(t=>t.items.forEach(x=>n[x.cat]=(n[x.cat]||0)+1));orderBy((a,b)=>(n[b]||0)-(n[a]||0))};
+$('orderAZ').onclick=()=>orderBy((a,b)=>a.localeCompare(b,'en-GB',{sensitivity:'base'}));
+$('orderUndo').onclick=()=>{if(!orderWas)return;data.order=orderWas.order;orderWas=null;store();orderUI();orderBtn()};
 function orderUI(focus){const list=catList().slice(1);
  $('orderList').replaceChildren(...list.map((c,i)=>{const r=el('div',null,'order');r.append(el('span',look(c)[0]+'\u2002'+c));
   [['▲',-1,'up'],['▼',1,'down']].forEach(([sign,step,word])=>{const b=el('button',sign);b.type='button';b.disabled=!list[i+step];b.setAttribute('aria-label','Move '+c+' '+word);
-   b.onclick=()=>{const next=[...list];[next[i],next[i+step]]=[next[i+step],next[i]];data.order=next;store();orderUI([i+step,step])};r.append(b)});return r}));
+   b.onclick=()=>{const next=[...list];[next[i],next[i+step]]=[next[i+step],next[i]];data.order=next;orderWas=null;orderBtn();store();orderUI([i+step,step])};r.append(b)});return r}));
  if(focus){const bs=$('orderList').children[focus[0]].querySelectorAll('button'),b=bs[focus[1]<0?0:1];(b.disabled?bs[focus[1]<0?1:0]:b).focus()}}
 // it is also opened from Settings on the home page, so it cannot sit inside the trip screen
 document.body.append($('orderPage'));
-$('openOrder').onclick=()=>{orderUI();$('orderPage').hidden=false;$('orderPage').scrollTop=0};
+$('openOrder').onclick=()=>{orderWas=null;orderBtn();orderUI();$('orderPage').hidden=false;$('orderPage').scrollTop=0};
 $('orderDone').onclick=()=>{$('orderPage').hidden=true;backToList()};
 const catsInList=()=>['catEdit','setCat'].includes($('newCatBox').parentNode.id);
 function catUI(pick){queueMicrotask(drawGrid);const own=Array.isArray(data.cats)?data.cats:[];$('cat').replaceChildren();const list=catList();if(pick&&!list.includes(pick))list.push(pick);list.forEach(c=>$('cat').add(new Option(look(c)[0]+'\u2002'+c,c)));if(catsInList())$('cat').add(new Option('Edit',NEW));if(pick)$('cat').value=pick;$('newCatBox').hidden=$('cat').value!==NEW;if($('cat').value!==NEW)lastCat=$('cat').value;ownUI();catFace()}
@@ -709,7 +738,7 @@ function cashSides(){const t=trip(),c=$('cur').value,a=cashFlipped?c:t.home,b=ca
 function cashOpen(on){const t=trip(),c=$('cur').value,have=t.cash&&t.cash[c];$('cashPanel').hidden=!on;
   if(on){const now=have?have.rate:rateAuto;cashFlipped=now>1;cashExact=have?have.rate:0;cashSides();$('got').value=have?cashText(have.rate):'';$('cashSum').textContent='';$('cashDrop').hidden=!have;$('cashDate').value=have?have.date:today()}
   rateUI()}
-function resetForm(){editing=null;$('entryPop').hidden=true;placeSet(trip().lastPlace??placesOf(trip())[0]);closeCats();catUI('Uncategorised');$('amt').value=$('note').value=$('details').value='';detailsUI();$('extra').checked=$('refund').checked=false;refundUI();$('spread').checked=false;$('days').value='';$('date').value=today();$('formTitle').textContent='Add spending';$('err').textContent='';rateOpen=false;keepCur($('cur'),trip().lastCur||trip().home);$('cur').value=trip().lastCur||trip().home;payUI();$('cashPanel').hidden=true;autoRate();spreadUI();refreshRate()}
+function resetForm(){editing=null;$('entryPop').hidden=true;placeSet(trip().lastPlace??placesOf(trip())[0]);closeCats();catUI('Uncategorised');$('amt').value=$('note').value=$('details').value='';detailsUI();$('toCheck').checked=$('extra').checked=$('refund').checked=false;refundUI();$('spread').checked=false;$('days').value='';$('date').value=today();$('formTitle').textContent='Add spending';$('err').textContent='';rateOpen=false;keepCur($('cur'),trip().lastCur||trip().home);$('cur').value=trip().lastCur||trip().home;payUI();$('cashPanel').hidden=true;autoRate();spreadUI();refreshRate()}
 // the number of days typed, or 0 until it is a whole number from 2 up
 const dayCount=()=>{const n=Number($('days').value);return Number.isInteger(n)&&n>1?n:0};
 const lastDay=(from,n)=>new Date(Date.parse(from)+(n-1)*DAY).toISOString().slice(0,10);
@@ -783,7 +812,14 @@ function search(){
   const low=(x.details||'').toLowerCase(),head=[x.note,x.cat,x.pay,x.cur,names?names.of(x.cur):'',t.name,x.place?country(x.place):'',...placesOf(t).map(country)].join(' ').toLowerCase(),w=words.find(w=>!head.includes(w)&&low.includes(w));
   if(w){const line=x.details.split('\n').find(l=>l.toLowerCase().includes(w))||x.details,from=Math.max(0,line.toLowerCase().indexOf(w)-30);
    a.append(el('div','📝 '+(from?'…':'')+line.slice(from,from+80)+(line.length>from+80?'…':''),'mut'))}
+  if(checksOn&&x.check){b.classList.add('check');a.append(el('div','⚠️ To check','tag'))}
   b.append(ic,a,price);b.onclick=()=>openHit(t,x);return b}))}
+// entries marked to check, newest first: every trip's on the home page, one trip's inside it; tap one to edit it
+function checksUI(){[['checks',data.trips],['tripChecks',[trip()]]].forEach(([id,trips])=>{const box=$(id),due=!checksOn?[]:trips.flatMap(t=>t.items.filter(x=>x.check).map(x=>({t,x}))).sort((a,b)=>b.x.date.localeCompare(a.x.date));
+ box.hidden=!due.length||(id==='tripChecks'&&screen!=='main');box.firstElementChild.textContent='⚠️ '+due.length+' to check';
+ box.lastElementChild.replaceChildren(...due.map(({t,x})=>{const b=el('button',null,'item hit check'),a=el('span'),ic=el('span',look(x.cat)[0],'ic');b.type='button';ic.style.background=look(x.cat)[1]+'33';ic.style.borderColor=look(x.cat)[1];
+  a.append(el('b',x.note||x.cat),el('div',nice(x.date)+(id==='checks'?' · '+t.name:'')+' · '+x.cat,'mut'));b.append(ic,a,el('span',priceText(x)));
+  b.onclick=()=>{if(view!=='trip'){data.cur=t.id;store();show();go('trip')}else if(selecting){stopSelect();render()}editEntry(x)};return b}))})}
 // show the entry in its trip's full history, already picked for edit, delete or move
 function openHit(t,x){data.cur=t.id;store();show();go('trip');clearFilters();selecting=true;sel.add(x.id);render();
  $('histList').querySelector('.sel')?.scrollIntoView({block:'center'})}
@@ -1009,6 +1045,7 @@ function render(){
  $('openHist').hidden=!all.length;$('openHist').textContent='Full history ('+all.length+') ›';
  renderHistory(t,all,empty);
  renderAllStats();
+ checksUI();
  barUI();
 }
 let tipFor=null;
@@ -1043,11 +1080,12 @@ function itemRow(t,x){
    r.onclick=()=>{on?sel.delete(x.id):sel.add(x.id);armed=moving=false;render()};r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();r.onclick()}}}
   else{if(x.details&&!(x.part>1))a.append(el('div',x.details,'more'));r.classList.add('pick');r.tabIndex=0;r.setAttribute('role','button');
    r.onclick=()=>editEntry(x.whole||x);r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();r.onclick()}}}
+  if(checksOn&&x.check){r.classList.add('check');a.append(el('div','⚠️ To check','tag'))}
   return r}
 let selecting=false,moving=false,changing='';
 const sel=new Set();
 function stopSelect(){selecting=moving=false;changing='';sel.clear();armed=false}
-function editEntry(x){editing=x.id;$('entryPop').hidden=true;placeSet(x.place);$('amt').value=x.amt;keepCur($('cur'),x.cur);$('cur').value=x.cur;savedRate(x);$('cashPanel').hidden=true;catUI(x.cat);payUI(x.pay||'');$('date').value=x.date;$('note').value=x.note;$('details').value=x.details||'';detailsUI();$('extra').checked=x.extra;$('refund').checked=!!x.refund;refundUI();$('spread').checked=span(x)>1;$('days').value=span(x)>1?span(x):'';spreadUI();$('formTitle').textContent='Edit spending';$('err').textContent='';rateUI();openSheet()}
+function editEntry(x){editing=x.id;$('toCheck').checked=!!x.check;$('entryPop').hidden=true;placeSet(x.place);$('amt').value=x.amt||'';keepCur($('cur'),x.cur);$('cur').value=x.cur;savedRate(x);$('cashPanel').hidden=true;catUI(x.cat);payUI(x.pay||'');$('date').value=x.date;$('note').value=x.note;$('details').value=x.details||'';detailsUI();$('extra').checked=x.extra;$('refund').checked=!!x.refund;refundUI();$('spread').checked=span(x)>1;$('days').value=span(x)>1?span(x):'';spreadUI();$('formTitle').textContent='Edit spending';$('err').textContent='';rateUI();openSheet()}
 // the last move or delete can be taken back until something else is saved
 let undo=null;
 function takeBack(){if(undo.old){const {from,key,old,places,text}=undo,t=data.trips.find(y=>y.id===from);old.forEach(([x,v])=>x[key]=v);if(t&&places)t.places=places;undo=null;stopSelect();store();fillTrip();render();toast(text);return}
@@ -1149,11 +1187,13 @@ $('details').oninput=()=>detailsUI(true);
 $('rateChange').onclick=()=>{rateOpen=true;rateUI();$('rate').select()};
 $('add').onsubmit=e=>{e.preventDefault();const t=trip(),cur=$('cur').value,amt=num($('amt').value),typed=num($('rate').value),old=editing?t.items.find(x=>x.id===editing):null,
   kept=[old&&old.cur===cur?old.rate:0,rateAuto,t.rates[cur]].find(r=>r>0&&Number(shown(r))===typed),rate=cur===t.home?1:kept||1/typed;
- if(!(amt>0)){$('err').textContent='Enter an amount above zero.';return}
+ if(!checksOn&&!(amt>0)){$('err').textContent='Enter an amount above zero.';return}
+ if(!(amt>=0)){$('err').textContent='Enter the amount, or leave it blank if you do not know it yet.';return}
  if(!(rate>0&&rate<Infinity)){$('err').textContent='Enter the exchange rate.';return}
  if($('cat').value===NEW){$('err').textContent='Add the new category first, or pick another.';return}
  const item={id:editing||uid(),amt,cur,rate,cat:$('cat').value,pay:$('pay').value,date:$('date').value,note:$('note').value.trim(),extra:$('extra').checked};
  if($('refund').checked)item.refund=true;
+ if($('toCheck').checked||!amt)item.check=true;
  if($('place').value)item.place=$('place').value;
  if($('details').value.trim())item.details=$('details').value.trim();
  if($('spread').checked){const n=dayCount();
@@ -1164,10 +1204,10 @@ $('add').onsubmit=e=>{e.preventDefault();const t=trip(),cur=$('cur').value,amt=n
  if(cur!==t.home&&(!editing||!t.rates[cur])&&!($('pay').value==='Cash'&&t.cash&&t.cash[cur]))t.rates[cur]=rate;
  if(!old){t.lastCur=cur;t.lastPlace=$('place').value}
  if(item.place&&!placesOf(t).includes(item.place))t.places=[...placesOf(t),item.place];
- undo=null;store();resetForm();closeSheet();fillTrip();render();toast(old?'Changes saved':'Saved')};
+ undo=null;store();resetForm();closeSheet();fillTrip();render();toast(checksOn&&item.check?'Saved, marked to check':old?'Changes saved':'Saved')};
 let toastTimer;
 const toast=m=>{$('toast').textContent=m;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',2500)};
-function openSheet(){$('formEdit').hidden=!skipCats;$('sheet').hidden=false;$('bar').hidden=true;document.body.style.overflow='hidden';$('more').open=$('extra').checked||$('refund').checked;$('sheet').scrollTop=0}
+function openSheet(){$('checkLab').hidden=!checksOn;$('formEdit').hidden=!skipCats;$('sheet').hidden=false;$('bar').hidden=true;document.body.style.overflow='hidden';$('more').open=$('extra').checked||$('refund').checked;$('sheet').scrollTop=0}
 const pageOpen=()=>!$('setPage').hidden||!$('histPage').hidden;
 function closeSheet(){$('sheet').hidden=true;barUI();document.body.style.overflow=pageOpen()?'hidden':''}
 function openPage(id){$(id).hidden=false;$(id).scrollTop=0;document.body.style.overflow='hidden';barUI();tripArmed=null;$('delTrip').textContent='Delete this trip'}
@@ -1205,6 +1245,7 @@ $('payAdd').onclick=()=>{const n=$('payName').value.trim();if(!n){$('payErr').te
 // splash screen and the currency new trips start in are settings of this device
 {const read=k=>{try{return localStorage.getItem(k)}catch(e){return null}},keep=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
  $('splashOn').checked=read('travel-expenses-splash')!=='0';$('splashOn').onchange=()=>keep('travel-expenses-splash',$('splashOn').checked?'1':'0');
+ $('checksOn').checked=checksOn;$('checksOn').onchange=()=>{checksOn=$('checksOn').checked;keep('travel-expenses-checks',checksOn?'1':'0');render();renderHome()};
  curOpts($('newCur'));keepCur($('newCur'),newCur());$('newCur').value=newCur();$('newCur').onchange=()=>keep('travel-expenses-newcur',$('newCur').value)}
 payList();
 function closePick(){if($('newCatBox').parentNode===$('catEdit')){closeCats();catBoxHome.before($('newCatBox'));catUI()}$('catPage').hidden=true;document.body.style.overflow=pageOpen()?'hidden':''}
@@ -1258,8 +1299,8 @@ if(!window.claude){dl={save:async({filename,data})=>{const f=new File([data],fil
 async function save(filename,content){try{await dl.save({filename,data:content});$('msg').textContent='Saved '+filename}catch(e){$('msg').textContent='The file was not saved.'}}
 const cell=v=>{let s=String(v);if(/^[=+\-@]/.test(s)&&!/^-\d+(\.\d+)?$/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
 $('csv').onclick=()=>{const v=$('expTrip').value,byMonth=v.startsWith('m:'),pick=v.slice(2);
- const head=['Trip','Date','Category','Paid by','Title','Details','Amount','Currency','Home currency','Foreign per 1 home','In home currency','Excluded from daily metrics','Spread to','Refund','Country'];
- const line=(t,x,part=1)=>[t.name,x.date,x.cat,x.pay||'',x.note,x.details||'',+(amtOf(x)*part).toFixed(2),x.cur,t.home,shown(x.rate),(home(x)*part).toFixed(2),x.extra?'yes':'no',x.end||'',x.refund?'yes':'no',x.place?country(x.place):''];
+ const head=['Trip','Date','Category','Paid by','Title','Details','Amount','Currency','Home currency','Foreign per 1 home','In home currency','Excluded from daily metrics','Spread to','Refund','Country','To check'];
+ const line=(t,x,part=1)=>[t.name,x.date,x.cat,x.pay||'',x.note,x.details||'',+(amtOf(x)*part).toFixed(2),x.cur,t.home,shown(x.rate),(home(x)*part).toFixed(2),x.extra?'yes':'no',x.end||'',x.refund?'yes':'no',x.place?country(x.place):'',x.check?'yes':'no'];
  let rows;
  if(byMonth){ // one row per entry per month, so a spread expense adds up the same way as Month view
   rows=data.trips.flatMap(t=>t.items.flatMap(x=>{const n={};datesOf(x).forEach(d=>n[d.slice(0,7)]=(n[d.slice(0,7)]||0)+1);
@@ -1328,7 +1369,7 @@ $('lookDone').onclick=()=>{homeCats();payArmed=null;$('lookPage').hidden=true;do
 [...$('styleTabs').children].forEach(b=>b.onclick=()=>pickLook(LOOKS.find(l=>l.id===lastOf[b.dataset.s])));
 applyLook(lookNow);
 const F=['amt','cur','rate','cat','pay','date','note','days','details','place'];
-window.claude?.hot?.snapshot?.(()=>({homeTab,view,editing,sheet:!$('sheet').hidden,page:['setPage','histPage'].find(i=>!$(i).hidden),extra:$('extra').checked,refund:$('refund').checked,spread:$('spread').checked,f:F.map(i=>$(i).value)}));
+window.claude?.hot?.snapshot?.(()=>({homeTab,view,editing,sheet:!$('sheet').hidden,page:['setPage','histPage'].find(i=>!$(i).hidden),extra:$('extra').checked,refund:$('refund').checked,check:$('toCheck').checked,spread:$('spread').checked,f:F.map(i=>$(i).value)}));
 
 // Home, Stats, Add, Search and Settings stay at the bottom
 let screen='main',oneTrip=true,filterOpen=false;
@@ -1388,9 +1429,10 @@ function paint(){
  $('histFilters').hidden=!filterOpen||!trip().items.length;
  document.querySelector('#homeView').querySelectorAll('.trialback').forEach(b=>b.remove());
  if(!inTrip&&screen==='stats'){const b=backBtn();b.classList.add('trialback');$('homeView').prepend(b)}
+ checksUI();
  findBox.firstChild.hidden=false;$('selBtn').hidden=selecting||!trip().items.length;
  barUI()}
-function start(s){homeTab=s?.homeTab||'trips';show();go(s?.view==='trip'?'trip':'home');if(s?.f){editing=s.editing;F.forEach((i,n)=>$(i).value=s.f[n]??'');placeSet($('place').value);$('extra').checked=s.extra;$('refund').checked=!!s.refund;refundUI();detailsUI();$('spread').checked=!!s.spread;spreadUI();payUI($('pay').value);rateUI();if(s.page)openPage(s.page);if(s.sheet)openSheet();$('newCatBox').hidden=$('cat').value!==NEW}}
+function start(s){homeTab=s?.homeTab||'trips';show();go(s?.view==='trip'?'trip':'home');if(s?.f){editing=s.editing;F.forEach((i,n)=>$(i).value=s.f[n]??'');placeSet($('place').value);$('extra').checked=s.extra;$('refund').checked=!!s.refund;$('toCheck').checked=!!s.check;refundUI();detailsUI();$('spread').checked=!!s.spread;spreadUI();payUI($('pay').value);rateUI();if(s.page)openPage(s.page);if(s.sheet)openSheet();$('newCatBox').hidden=$('cat').value!==NEW}}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
