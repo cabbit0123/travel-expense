@@ -236,8 +236,9 @@ body{padding-bottom:96px!important}
 body.undoing #bar{bottom:66px}
 #selBtn,#filtBtn{float:right;font-size:13px;padding:4px 10px}#filtBtn{margin-right:6px}#filtBtn[aria-expanded=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
 #histFilters,#histSum,#histSection #histList{clear:both}
-/* holding an entry selects it, so the phone's own text selection stays out of the way */
-#histList .item{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+body.picktrips #homeView{padding-bottom:130px}#trips .tcard.sel{outline:3px solid var(--acc);outline-offset:1px}html[data-style] #trips .tcard.soon.sel{outline-color:var(--ink)}
+/* holding an entry or a trip selects it, so the phone's own text selection stays out of the way */
+#histList .item,#trips .tcard{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 #histSection #histList{padding-top:6px}.day h3:has(.daysum){display:flex;justify-content:space-between;gap:10px}html #histSection #histList .day h3:has(.daysum){padding-right:9px}.day h3:has(.daysum){align-items:center}.daysum{white-space:nowrap}
 /* Quiet: a soft band behind each date and its total, in place of the line between days */
 html[data-style=quiet] #histSection #histList .day h3{background:color-mix(in srgb,var(--acc) 8%,var(--bg));color:var(--ink);padding:5px 9px;border-radius:8px}html[data-style=quiet] #histSection #histList .day+.day{border-top:0}
@@ -849,7 +850,8 @@ function renderHome(){
   right.append(el('strong',money(f.total,t.home)),el('small',t.start>now?(f.total?'booked so far':'nothing spent yet'):fmt(f.avg)+' a day'));
   c.append(left,right);
   if(!tag){const bar=el('span',null,'tbar'),fill=el('i');fill.style.width=(max[t.home]>0?Math.max(f.total,0)/max[t.home]*100:0)+'%';bar.append(fill);c.append(bar)}
-  c.onclick=()=>{data.cur=t.id;store();show();go('trip')};return c};
+  c.dataset.id=t.id;if(tripSel){const on=tripSel.has(t.id);c.classList.toggle('sel',on);c.setAttribute('aria-pressed',on)}
+  c.onclick=()=>{if(tripSel){tripSel.has(t.id)?tripSel.delete(t.id):tripSel.add(t.id);armed=false;changing='';renderHome();barUI();return}data.cur=t.id;store();show();go('trip')};return c};
  const inDays=d=>{const n=Math.round((Date.parse(d)-Date.parse(now))/DAY);return n===1?'tomorrow':'in '+n+' days'};
  $('trips').replaceChildren(...live.map(o=>card(o,'On now')),...next.map((o,i)=>card(o,(i?'Later':'Up next')+' · '+inDays(o.t.start))),
   ...(past.length?[el('h2','Past trips'),...past.map(o=>card(o))]:[]));
@@ -988,7 +990,7 @@ function expUI(){const was=$('expTrip').value;
 function tab(v){homeTab=v;$('tripsBox').hidden=v!=='trips';$('monthBox').hidden=$('compare').hidden=v!=='months';$('compareTrips').hidden=v!=='trips';$('tabTrips').setAttribute('aria-pressed',v==='trips');$('tabMonths').setAttribute('aria-pressed',v==='months');if(v==='months')renderMonths()}
 $('tabTrips').onclick=()=>tab('trips');$('tabMonths').onclick=()=>tab('months');
 let view='home';
-function go(v){view=v;screen='main';filterOpen=false;clearFilters();document.body.classList.toggle('intrip',v==='trip');stopSelect();$('homeView').hidden=v!=='home';$('tripView').hidden=v!=='trip';if(v==='home'){renderHome();tab(homeTab)}barUI();window.scrollTo(0,0);paint()}
+function go(v){view=v;if(v==='trip'&&undo?.trips)undo=null;screen='main';filterOpen=false;clearFilters();document.body.classList.toggle('intrip',v==='trip');stopSelect();$('homeView').hidden=v!=='home';$('tripView').hidden=v!=='trip';if(v==='home'){renderHome();tab(homeTab)}barUI();window.scrollTo(0,0);paint()}
 $('back').onclick=()=>go('home');
 const placeName=c=>c?flag(c)+' '+country(c):'No country';
 // totals by country for one trip, each opening to its categories
@@ -1084,11 +1086,15 @@ function itemRow(t,x){
   return r}
 let selecting=false,moving=false,changing='';
 const sel=new Set();
-function stopSelect(){selecting=moving=false;changing='';sel.clear();armed=false}
+// trips picked on the home page; null when not picking
+let tripSel=null;
+function stopSelect(){tripSel=null;selecting=moving=false;changing='';sel.clear();armed=false}
 function editEntry(x){editing=x.id;$('toCheck').checked=!!x.check;$('entryPop').hidden=true;placeSet(x.place);$('amt').value=x.amt||'';keepCur($('cur'),x.cur);$('cur').value=x.cur;savedRate(x);$('cashPanel').hidden=true;catUI(x.cat);payUI(x.pay||'');$('date').value=x.date;$('note').value=x.note;$('details').value=x.details||'';detailsUI();$('extra').checked=x.extra;$('refund').checked=!!x.refund;refundUI();$('spread').checked=span(x)>1;$('days').value=span(x)>1?span(x):'';spreadUI();$('formTitle').textContent='Edit spending';$('err').textContent='';rateUI();openSheet()}
 // the last move or delete can be taken back until something else is saved
 let undo=null;
-function takeBack(){if(undo.old){const {from,key,old,places,text}=undo,t=data.trips.find(y=>y.id===from);old.forEach(([x,v])=>x[key]=v);if(t&&places)t.places=places;undo=null;stopSelect();store();fillTrip();render();toast(text);return}
+function takeBack(){if(undo.trips){const u=undo;undo=null;if(u.old)u.old.forEach(([t,v])=>v===undefined?delete t[u.key]:t[u.key]=v);else{u.trips.forEach(([i,t])=>data.trips.splice(i,0,t));data.cur=u.cur}
+  stopSelect();store();fillTrip();render();renderHome();barUI();toast(u.text);return}
+ if(undo.old){const {from,key,old,places,text}=undo,t=data.trips.find(y=>y.id===from);old.forEach(([x,v])=>x[key]=v);if(t&&places)t.places=places;undo=null;stopSelect();store();fillTrip();render();toast(text);return}
  const {from,to,xs,text}=undo,ids=new Set(xs.map(x=>x.id)),find=id=>data.trips.find(t=>t.id===id),a=find(from),b=to&&find(to);
  undo=null;if(!a){render();return}if(b)b.items=b.items.filter(x=>!ids.has(x.id));
  a.items.push(...xs.filter(x=>!a.items.some(y=>y.id===x.id)));stopSelect();store();fillTrip();render();toast(text)}
@@ -1106,7 +1112,32 @@ function askRates(t,xs,to){const curs=[...new Set(xs.filter(x=>needsRate(t,x,to)
    if(!(rate>0&&rate<Infinity)){$('barHint').textContent='Enter the exchange rate for '+f.c+'.';return}rates[f.c]=rate}
   moveEntries(t,xs,to,rates)};
  $('barExtra').replaceChildren(...fields.flatMap(f=>[f.label,f.inp]),ok);$('barBtns').replaceChildren();$('barMain').hidden=false}
+// the same panel for trips picked on the home page
+function tripBar(){const xs=data.trips.filter(t=>tripSel?.has(t.id)),n=xs.length,count=n===1?'1 trip':n+' trips',on=view==='home'&&screen==='main'&&(tripSel||undo?.trips)&&$('lookPage').hidden;
+ document.body.classList.toggle('picktrips',!!on);if(view!=='home')return false;
+ $('bar').hidden=!on;document.body.classList.toggle('undoing',!tripSel);if(!on)return true;
+ const btn=(label,act,cls)=>{const b=el('button',label,cls);b.type='button';b.onclick=act;$('barBtns').append(b);return b},again=()=>{stopSelect();renderHome();barUI()};
+ $('barExtra').replaceChildren();$('barBtns').replaceChildren();$('barBtns').className='row';$('barMain').hidden=!tripSel;$('fab').hidden=true;$('editMode').textContent='Done';$('editMode').disabled=false;
+ if(!tripSel){$('barHint').textContent=undo.label;btn('↩ Undo',takeBack);btn('Done',()=>{undo=null;barUI()});return true}
+ $('barHint').textContent=!n?'Tap one or more trips.':changing==='pick'?'Change what for '+count+'?':changing==='defPay'?'Default payment method for '+count+'?':changing==='places'?'Add which country to '+count+'?':count+' selected';
+ if(!n)return true;
+ if(changing){const step=v=>{changing=v;barUI()},apply=(key,of,label)=>{undo={trips:xs,key,old:xs.map(t=>[t,t[key]]),label,text:'Changed back'};xs.forEach(t=>t[key]=of(t));store();fillTrip();render();again();toast(label)};
+  $('barBtns').className=changing==='pick'?'dest':'catpick';
+  if(changing==='pick')[['Default payment method','defPay'],['Add a country','places']].forEach(([name,key])=>{const b=btn('',()=>step(key)),s=el('span');s.append(el('b',name));b.append(s,el('i','›'))});
+  if(changing==='defPay')pays().forEach(k=>btn(payIcon(k)+'\u2002'+k,()=>apply('defPay',()=>k,'Changed '+count+' to '+k)));
+  if(changing==='places'){const add=c=>apply('places',t=>[...new Set([...placesOf(t),c])],'Added '+country(c)+' to '+count);
+   [...new Set(data.trips.flatMap(t=>[...placesOf(t),...t.items.map(x=>x.place).filter(c=>ISO.includes(c))]))].forEach(c=>btn(placeName(c),()=>add(c)));
+   const more=el('select');more.setAttribute('aria-label','Another country');more.add(new Option('Another country',''));PLACES.forEach(([c])=>more.add(new Option(placeName(c),c)));more.onchange=()=>{if(more.value)add(more.value)};$('barBtns').append(more)}
+  btn('‹ Back',()=>step(changing==='pick'?'':'pick'),'back-link');return true}
+ if(n===1)btn('Edit',()=>{data.cur=xs[0].id;store();show();go('trip');openPage('setPage')});else btn('Change',()=>{armed=false;changing='pick';barUI()});
+ if(armed){const k=xs.reduce((s,t)=>s+t.items.length,0);$('barHint').textContent='Delete '+count+' and '+(n===1?'its ':'their ')+entries(k)+'?'}
+ btn(armed?'Tap to confirm':'Delete',()=>{if(!armed){armed=true;barUI();return}
+  undo={trips:data.trips.map((t,i)=>[i,t]).filter(([,t])=>xs.includes(t)),cur:data.cur,label:'Deleted '+count,text:'Put back'};
+  data.trips=data.trips.filter(t=>!xs.includes(t));if(!data.trips.some(t=>t.id===data.cur))data.cur=data.trips[0]?.id||'';
+  store();show();go('home');toast('Deleted '+count)},'bad');
+ return true}
 function barUI(){
+ if(tripBar())return;
  $('bar').hidden=view!=='trip'||!$('sheet').hidden||!$('setPage').hidden;
  const t=trip(),xs=t.items.filter(y=>sel.has(y.id)),n=xs.length,count=n===1?'1 entry':n+' entries';
  // entries are edited in full history; on the trip page this button opens the trip settings
@@ -1114,9 +1145,9 @@ function barUI(){
  $('editMode').textContent=selecting?'Done':inHist?'☑️ Select':'⚙️ Trip settings';$('editMode').disabled=inHist&&!selecting&&!t.items.length;$('fab').hidden=selecting;
  $('barHint').textContent=!selecting?'':!n?'Tap one or more entries.':moving?'Move '+count+' to which trip?':changing==='pick'?'Change what for '+count+'?':changing?'Change '+count+' to which '+{cat:'category',pay:'payment method',place:'country'}[changing]+'?':count+' selected';
  $('barExtra').replaceChildren();
- $('bar').hidden=!(view==='trip'&&(selecting||undo))||!$('sheet').hidden||!$('setPage').hidden;document.body.classList.toggle('undoing',!selecting);if($('selBtn'))$('selBtn').hidden=selecting||!t.items.length;$('barBtns').replaceChildren();$('barBtns').className='row';$('barMain').hidden=false;
+ $('bar').hidden=!(view==='trip'&&(selecting||undo&&!undo.trips))||!$('sheet').hidden||!$('setPage').hidden;document.body.classList.toggle('undoing',!selecting);if($('selBtn'))$('selBtn').hidden=selecting||!t.items.length;$('barBtns').replaceChildren();$('barBtns').className='row';$('barMain').hidden=false;
  if(!selecting)$('barMain').hidden=true;
- if(!selecting&&undo){$('barHint').textContent=undo.label;
+ if(!selecting&&undo&&!undo.trips){$('barHint').textContent=undo.label;
   [['↩ Undo',takeBack],['Done',()=>{undo=null;barUI()}]].forEach(([label,act])=>{const b=el('button',label);b.type='button';b.onclick=act;$('barBtns').append(b)})}
  if(!selecting||!n)return;
  const btn=(label,act,cls)=>{const b=el('button',label,cls);b.type='button';b.onclick=act;$('barBtns').append(b)};
@@ -1144,7 +1175,7 @@ function barUI(){
   const b=$('barBtns').lastChild,name=el('span'),flags=placesOf(to).map(flag).join(' ');name.append(el('b',to.name),el('small',(flags?flags+' · ':'')+entries(to.items.length)));b.append(name,el('i','›'))});
  if(!others.length)$('barHint').textContent='There is no other trip yet. Start one from Trip settings.';
  btn('‹ Back',()=>{moving=false;barUI()},'back-link')}
-$('editMode').onclick=()=>{if($('histPage').hidden&&!selecting){fillTrip();openPage('setPage');return}if(selecting)stopSelect();else selecting=true;render();paint()};
+$('editMode').onclick=()=>{if(tripSel){stopSelect();renderHome();barUI();return}if($('histPage').hidden&&!selecting){fillTrip();openPage('setPage');return}if(selecting)stopSelect();else selecting=true;render();paint()};
 // null means any
 const histF={cat:null,pay:null,place:null};
 const clearFilters=()=>{histF.cat=histF.pay=histF.place=null};
@@ -1385,16 +1416,20 @@ const scope=el('div',null,'chips');
  // the three filters stay out of the way until asked for; closing them shows everything again
  const filt=el('button','Filter');filt.id='filtBtn';filt.type='button';filt.onclick=()=>{filterOpen=!filterOpen;if(!filterOpen)clearFilters();render();paint()};
  $('histSection').prepend(pick,filt,head)}
-// press and hold an entry to start selecting, with that entry already picked; moving the finger means scrolling, not holding
-{const box=$('histList');let timer=0,from=null,held=false;
+// the panel serves the home page too, so it cannot sit inside the trip screen
+document.body.append($('bar'));
+// press and hold an entry or a trip to start selecting, with that one already picked; moving the finger means scrolling, not holding
+function holdToPick(box,row,busy,start){let timer=0,from=null,held=false;
  const off=()=>{clearTimeout(timer);timer=0};
- box.addEventListener('pointerdown',e=>{off();held=false;const r=e.target.closest('.item');if(selecting||!r||!e.isPrimary||e.button)return;
-  from=[e.clientX,e.clientY];timer=setTimeout(()=>{timer=0;held=true;selecting=true;sel.add(r.dataset.id);navigator.vibrate?.(15);render();paint()},500)});
+ box.addEventListener('pointerdown',e=>{off();held=false;const r=e.target.closest(row);if(busy()||!r||!e.isPrimary||e.button)return;
+  from=[e.clientX,e.clientY];timer=setTimeout(()=>{timer=0;held=true;navigator.vibrate?.(15);start(r.dataset.id)},500)});
  box.addEventListener('pointermove',e=>{if(timer&&Math.hypot(e.clientX-from[0],e.clientY-from[1])>10)off()});
  ['pointerup','pointercancel'].forEach(n=>window.addEventListener(n,off));window.addEventListener('scroll',off,{passive:true});
  // letting go after a hold is not a tap
  box.addEventListener('click',e=>{if(held){held=false;e.stopPropagation();e.preventDefault()}},true);
- box.addEventListener('contextmenu',e=>{if((timer||held)&&e.target.closest('.item'))e.preventDefault()})}
+ box.addEventListener('contextmenu',e=>{if((timer||held)&&e.target.closest(row))e.preventDefault()})}
+holdToPick($('histList'),'.item',()=>selecting,id=>{selecting=true;sel.add(id);render();paint()});
+holdToPick($('trips'),'.tcard',()=>tripSel,id=>{undo=null;tripSel=new Set([id]);armed=false;changing='';renderHome();barUI()});
 const bar5=el('nav');bar5.id='tabs5';const inner=el('div',null,'in');bar5.append(inner);document.body.append(bar5);
 const tabBtns=['nav_tHome','nav_tStats','nav_tAdd','nav_tFind','nav_tSet'].map(id=>{const b=el('button');b.id=id;b.type='button';b.append(el('i'),el('span'));inner.append(b);return b});
 const svg=d=>'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
