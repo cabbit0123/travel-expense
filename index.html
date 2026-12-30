@@ -14,7 +14,6 @@
 <meta name="claude:search" content="A travel expense tracker with trips, a month by month summary, a daily budget, several currencies and category totals. You log spending, check what is left for today and export to CSV. A simple phone-first ledger in teal and sand.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@300;400;600&display=swap">
 <style>
-html[data-look=sky][data-style=bold] .hero .tiles>div .mut{color:#06382b!important}
 :root{--hfont:system-ui,sans-serif;--btn:var(--acc);--btnink:var(--on);--refund:var(--good);--bg:#f4efe6;--card:#fffdf9;--ink:#1d2a2c;--mut:#667577;--line:#e3dbcd;--acc:#0f6b6b;--on:#fff;--bad:#a8432a;--good:#2e7d32}
 @media(prefers-color-scheme:dark){:root{--bg:#121819;--card:#1b2324;--ink:#eee9df;--mut:#99a6a7;--line:#2e393a;--acc:#62c2ba;--on:#08201f;--bad:#ee9378;--good:#7fcf86}}
 *{box-sizing:border-box}
@@ -207,6 +206,7 @@ html[data-style=bold] .tiles.budgeted>div:not(:first-child){padding-top:8px;padd
 @media (prefers-reduced-motion:reduce){.cv-plane{animation:none;left:calc(50% - 48px)}}
 #catGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:4px}#catGrid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:82px;padding:8px 0;font-size:10px;letter-spacing:-.3px;line-height:1.25;background:var(--card);border-radius:16px;overflow-wrap:anywhere}#catGrid span{font-size:28px;line-height:1.2}
 #catSkip{background:var(--btn);border-color:var(--btn);color:var(--btnink);font-weight:600}#amt{border:3px solid var(--btn)}#newCatBox{margin-top:22px;border:1.5px solid var(--acc);border-radius:16px;padding:40px 12px 12px;position:relative}#closeCatBox{position:absolute;top:4px;right:4px;border:0;background:none;padding:6px 10px;font-size:20px;line-height:1;color:var(--acc)}.catlinks{display:flex;gap:18px;margin:4px 0}.catlinks button{border:0;background:none;padding:8px 2px;font-size:14px;color:var(--acc)}.catlinks #dropCat{color:var(--bad);margin-left:auto}.catlinks #dropCat[hidden]+#cancelCat{margin-left:auto}#emojiGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px;max-height:200px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:6px;overscroll-behavior:contain}#emojiGrid button{border:0;background:none;font-size:24px;line-height:1;padding:7px 0;min-height:0}
+#emojiGrid{max-height:min(320px,45vh);position:relative;padding-top:0}#emojiGrid[hidden]{display:none}#emojiGrid .etabs{grid-column:1/-1;position:sticky;top:0;z-index:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));background:var(--card);border-bottom:1px solid var(--line);margin:0 -6px;padding:2px 6px}#emojiGrid .etabs button{font-size:19px;padding:9px 0}#emojiGrid .ehead{grid-column:1/-1;font-size:12px;color:var(--mut);padding:8px 4px 2px}#emojiKeys{width:100%;margin-top:8px;font-size:14px}#emojiKeys[hidden]{display:none}
 
 /* a permanent bar at the bottom */
 #tabs5{position:fixed;left:0;right:0;bottom:0;z-index:1;background:var(--card);border-top:1px solid var(--line);padding:4px 6px max(6px,env(safe-area-inset-bottom))}
@@ -222,6 +222,12 @@ body{padding-bottom:96px!important}
 body.undoing #bar{bottom:66px}
 #selBtn,#filtBtn{float:right;font-size:13px;padding:4px 10px}#filtBtn{margin-right:6px}#filtBtn[aria-expanded=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
 #histFilters,#histSum,#histSection #histList{clear:both}
+/* holding an entry selects it, so the phone's own text selection stays out of the way */
+#histList .item{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+#histSection #histList{padding-top:6px}.day h3:has(.daysum){display:flex;justify-content:space-between;gap:10px}html #histSection #histList .day h3:has(.daysum){padding-right:9px}.day h3:has(.daysum){align-items:center}.daysum{white-space:nowrap}
+/* Quiet: a soft band behind each date and its total, in place of the line between days */
+html[data-style=quiet] #histSection #histList .day h3{background:color-mix(in srgb,var(--acc) 8%,var(--bg));color:var(--ink);padding:5px 9px;border-radius:8px}html[data-style=quiet] #histSection #histList .day+.day{border-top:0}
+.allavg{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:10px}.allavg .mut{font-size:13px}.allavg b{font-size:18px}
 /* statistics: names in the heading font, numbers in a fixed-width font */
 h2[data-cur]::after{content:'in ' attr(data-cur);float:right;font:400 12px ui-monospace,'SF Mono',Menlo,monospace;color:var(--mut);margin-top:4px}
 #cats summary,#placeStats summary{list-style:none;display:block}#cats summary::-webkit-details-marker,#placeStats summary::-webkit-details-marker{display:none}
@@ -255,6 +261,7 @@ body.undoing #bar{z-index:0}body.undoing #bar .inner,html.installed body.undoing
 /* Settings: every box is white, a row that opens something is plain text, ticks use the theme colour */
 .page input,.page select,.page textarea{background:var(--card)}.page input[type=checkbox]{accent-color:var(--acc)}
 .page .setrow{border:0;border-radius:0;padding:8px 0;margin-top:8px}
+html .page .setrow{position:relative;padding-left:25px}html .page .setrow::after{content:none}html .page .setrow::before{content:'›';position:absolute;left:4px;width:13px;text-align:center}
 /* installed on a phone: a solid strip behind the clock and battery, the colour of whatever is at the top */
 html.installed{--sat:env(safe-area-inset-top,0px);background:var(--bg)}
 html.installed body::before{content:'';position:fixed;left:0;right:0;top:0;height:max(var(--sat),6px);background:var(--bg);z-index:1}
@@ -276,6 +283,7 @@ html[data-look=sky] #tabs5{background:#1f8a60;border-top-color:#1f8a60}
 html[data-look=sky] #tabs5 button{color:#fff}
 html[data-look=sky] #tabs5 button[aria-current=page]{color:#fff;background:#0b4a3a}
 html[data-look=sky] #tabs5 #nav_tAdd{color:#fff}
+html[data-look=sky][data-style=bold] .hero .tiles>div .mut{color:#06382b!important}
 </style>
 </head>
 <body>
@@ -501,10 +509,12 @@ const trip=()=>data.trips.find(t=>t.id===data.cur)||data.trips[0]||NONE;
 function store(){data.trips.forEach(syncDates);try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){$('err').textContent='This browser is not saving data. Export before you close the page.'}}
 // whole amounts have no decimals; anything with cents shows two
 const fmt=v=>{const c=Math.round(v*100)/100;return c.toLocaleString('en-GB',{minimumFractionDigits:Number.isInteger(c)?0:2,maximumFractionDigits:2})};
-const money=(n,c=trip().home)=>c+' '+fmt(n);
+// Singapore dollars show as $5; every other currency keeps its code, so US dollars stay USD 5
+const curName=c=>c==='SGD'?'$':c;
+const money=(n,c=trip().home)=>c!=='SGD'?c+' '+fmt(n):Math.round(n*100)<0?'−$'+fmt(-n):'$'+fmt(n);
 const amtOf=x=>x.refund?-x.amt:x.amt;
 const home=x=>amtOf(x)*x.rate;
-const priceText=x=>(x.refund?'−':'')+x.cur+' '+fmt(x.amt);
+const priceText=x=>(x.refund?'−':'')+money(x.amt,x.cur);
 // every day an entry covers; a spread entry counts an equal share on each
 const DAY=864e5;
 const span=x=>x.end&&x.end>x.date?Math.round((Date.parse(x.end)-Date.parse(x.date))/DAY)+1:1;
@@ -603,7 +613,25 @@ function addCat(){const n=$('newCat').value.trim();if(!n){$('err').textContent='
  if(!found)data.cats=[...own,n];store();$('newCat').value=$('newEmoji').value=$('err').textContent='';$('emojiGrid').hidden=true;catUI(found||n)}
 catUI();
 // tap the emoji box to pick one
-'🏷️ 🍽️ 🍜 🍔 🍕 🍣 🍱 ☕ 🧋 🍺 🍷 🍰 🍎 🥦 🛒 🛍️ 👕 👗 👟 👜 💄 💇 💅 🧴 🧺 🧹 🔧 🛋️ 🏠 🔑 💡 🚿 🔥 📶 📱 💻 🖨️ 🎮 🎬 🎵 📚 🎓 ✏️ 🎨 📷 ⚽ 🏋️ 🧘 🏊 🚴 ✈️ 🧳 🚗 ⛽ 🅿️ 🚕 🚌 🚆 💊 🩺 🦷 👓 🌸 🌱 🐶 🐱 👶 🧸 👵 🎁 🎉 💐 ❤️ 🙏 🛕 🤝 💰 💳 🏦 🧾 📦 🔁 🛡️ ⭐'.split(' ').forEach(e=>{const b=el('button',e);b.type='button';b.onclick=()=>{$('newEmoji').value=e;$('emojiGrid').hidden=true;$('err').textContent=''};$('emojiGrid').append(b)});
+const EMOJI=[["⭐","Common","🏷️ 🍽️ 🍜 🍔 🍕 🍣 🍱 ☕ 🧋 🍺 🍷 🍰 🍎 🥦 🛒 🛍️ 👕 👗 👟 👜 💄 💇 💅 🧴 🧺 🧹 🔧 🛋️ 🏠 🔑 💡 🚿 🔥 📶 📱 💻 🖨️ 🎮 🎬 🎵 📚 🎓 ✏️ 🎨 📷 ⚽ 🏋️ 🧘 🏊 🚴 ✈️ 🧳 🚗 ⛽ 🅿️ 🚕 🚌 🚆 💊 🩺 🦷 👓 🌸 🌱 🐶 🐱 👶 🧸 👵 🎁 🎉 💐 ❤️ 🙏 🛕 🤝 💰 💳 🏦 🧾 📦 🔁 🛡️ ⭐"],
+ ["🍔","Food and drink","🍽️ 🍴 🥢 🥄 🍳 🥐 🥖 🍞 🥨 🥯 🥞 🧇 🧀 🥚 🥓 🥩 🍗 🍖 🌭 🍔 🍟 🍕 🥪 🌮 🌯 🥙 🧆 🥘 🍲 🥣 🥗 🍿 🧈 🥫 🍱 🍘 🍙 🍚 🍛 🍜 🍝 🍠 🍢 🍣 🍤 🍥 🥮 🍡 🥟 🥠 🥡 🦀 🦞 🦐 🦑 🦪 🍦 🍧 🍨 🍩 🍪 🎂 🍰 🧁 🥧 🍫 🍬 🍭 🍮 🍯 🍼 🥛 ☕ 🍵 🧋 🧃 🥤 🧉 🧊 🍶 🍺 🍻 🥂 🍷 🥃 🍸 🍹 🍾 🍇 🍈 🍉 🍊 🍋 🍌 🍍 🥭 🍎 🍏 🍐 🍑 🍒 🍓 🥝 🍅 🥥 🥑 🍆 🥔 🥕 🌽 🌶️ 🥒 🥬 🥦 🧄 🧅 🍄 🥜 🌰"],
+ ["✈️","Travel and places","✈️ 🛫 🛬 🚁 🚀 🛸 🚂 🚄 🚅 🚆 🚇 🚈 🚊 🚝 🚋 🚌 🚎 🚐 🚑 🚒 🚓 🚕 🚗 🚙 🚚 🚛 🏎️ 🏍️ 🛵 🛺 🚲 🛴 🛹 🚏 🛣️ ⛽ 🚦 🅿️ ⚓ ⛵ 🛶 🚤 🛳️ ⛴️ 🚢 🚠 🚡 🚟 🎫 🎟️ 🛂 🛃 🛄 🛅 🧳 🗺️ 🧭 🏔️ ⛰️ 🌋 🏕️ ⛺ 🏖️ 🏜️ 🏝️ 🏞️ 🏟️ 🏛️ 🏘️ 🏠 🏡 🏢 🏥 🏦 🏨 🏩 🏪 🏫 🏬 🏭 🏯 🏰 💒 🗼 🗽 ⛪ 🕌 🛕 🕍 ⛩️ ⛲ 🌁 🌃 🏙️ 🌅 🌉 ♨️ 🎠 🎡 🎢 🎪"],
+ ["🛍️","Shopping, clothes and beauty","🛒 🛍️ 🎁 👓 🕶️ 🥽 👔 👕 👖 🧣 🧤 🧥 🧦 👗 👘 🥻 🩱 🩳 👙 👚 👛 👜 👝 🎒 👞 👟 🥾 🥿 👠 👡 🩰 👢 👑 👒 🎩 🎓 🧢 💄 💍 💎 ⌚ 🌂 ☂️ 💅 💇 💆 🧖 💈 🪒 🧴 🧼 🪥 🧽"],
+ ["🏠","Home and bills","🏠 🔑 🗝️ 🚪 🛏️ 🛋️ 🪑 🚽 🚿 🛁 🧻 🧺 🧹 🧯 💡 🔦 🕯️ 🔌 🔋 🔥 💧 🚰 📶 📡 📺 📻 ☎️ 📱 💻 🖥️ 🖨️ ⌨️ 🖱️ 💾 📷 📹 🔧 🔨 🪛 🪚 ⚙️ 🧰 🧲 🪜 🪣 🗑️ ♻️ 📦 📬 ✉️ 📄 📋 📁 📅 📎 ✂️ 🔒 🛡️"],
+ ["⚽","Fun, sport and learning","🎮 🕹️ 🎲 🧩 ♟️ 🎯 🎳 🎰 🎬 🎭 🎨 🎤 🎧 🎵 🎹 🎸 🎻 🥁 🎷 🎺 📚 📖 📰 ✏️ 🖊️ 🎓 🔬 🔭 ⚽ 🏀 🏈 ⚾ 🎾 🏐 🏉 🏓 🏸 🏒 🏏 ⛳ 🏹 🎣 🤿 🥊 🥋 ⛸️ 🎿 🏂 🏋️ 🤸 🧘 🏃 🚶 🥾 🧗 🏇 🏄 🏊 🚣 🚴 🏆 🥇 🎉 🎈 🎆 🎄 🎃 🧧 🏮"],
+ ["💊","Health, family and pets","💊 💉 🩺 🩹 🩸 🌡️ 🏥 🚑 🦷 👁️ 👂 🧠 🫀 🦴 😷 🤒 ♿ 👶 🧒 👦 👧 👨 👩 👴 👵 👪 🤰 🤱 🍼 🧸 💏 💑 💍 ❤️ 💖 🤝 🙏 👍 🙂 😀 😍 😎 🥳 😴 🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐵 🐔 🐧 🐦 🦜 🦉 🐢 🐍 🐠 🐬 🐳 🦈 🐘 🦒 🐴 🦋 🐝 🐾"],
+ ["💰","Money, nature and symbols","💰 💵 💴 💶 💷 🪙 💳 💸 🏦 🏧 🧾 📈 📉 📊 💼 🗂️ ⚖️ 🏷️ 🌸 🌹 🌺 🌻 🌼 🌷 💐 🌱 🪴 🌲 🌳 🌴 🌵 🍀 🍁 🍂 🍃 ☀️ 🌙 ⭐ 🌟 ⚡ ❄️ 🌈 ☁️ 🌧️ 🌊 🌍 🔔 📌 📍 🚩 ❓ ❗ ✅ ❌ ➕ 🔁 ⏰ ⏳ 🔴 🟠 🟡 🟢 🔵 🟣 🟤 ⚫ ⚪"]];
+// groups to scroll through, with a row of shortcuts on top; the keyboard button gives every emoji the phone has
+{const grid=$('emojiGrid'),tabs=el('div',null,'etabs'),btn=(e,name,act)=>{const b=el('button',e);b.type='button';if(name)b.setAttribute('aria-label',name);b.onclick=act;return b};
+ grid.append(tabs);
+ EMOJI.forEach(([icon,name,list])=>{const h=el('div',name,'ehead');grid.append(h);
+  tabs.append(btn(icon,name,()=>{grid.scrollTop=h.offsetTop-tabs.offsetHeight}));
+  [...new Set(list.split(' '))].forEach(e=>grid.append(btn(e,'',()=>{$('newEmoji').value=e;$('newEmoji').inputMode='none';grid.hidden=true;$('err').textContent=''})))});
+ const kb=btn('⌨️ Use my emoji keyboard','',()=>{const i=$('newEmoji');i.blur();i.inputMode='text';i.focus();i.select()});kb.id='emojiKeys';grid.after(kb);
+ // the keyboard button shows only while the picker does
+ const sync=()=>{kb.hidden=grid.hidden;if(grid.hidden)$('newEmoji').inputMode='none'};new MutationObserver(sync).observe(grid,{attributes:true,attributeFilter:['hidden']});sync();
+ // one emoji per category: the newest one typed replaces the last
+ $('newEmoji').addEventListener('input',e=>{if(e.isComposing||!Intl.Segmenter)return;const all=[...new Intl.Segmenter().segment(e.target.value.trim())];if(all.length>1)e.target.value=all.at(-1).segment})}
 $('newEmoji').onfocus=$('newEmoji').onclick=()=>{$('emojiGrid').hidden=false};
 $('newCat').onfocus=()=>{$('emojiGrid').hidden=true};
 $('cat').onchange=()=>{catFace();if($('cat').value!==NEW)lastCat=$('cat').value;if($('cat').value!==NEW||catPick)pickCat(null);$('newCatBox').hidden=$('cat').value!==NEW};
@@ -772,7 +800,7 @@ function renderHome(){
  const card=({t,f},tag)=>{const c=el('button',null,'card tcard'+(tag?' soon':'')),left=el('span'),right=el('span',null,'r'),flags=placesOf(t).map(flag).join(' ');c.type='button';
   if(tag)left.append(el('small',tag));
   left.append(el('b',(flags?flags+' ':'')+t.name),el('small',t.start>now?'From '+shortDay(t.start)+yr(t.start):range(t)+(f.days?' · '+many(f.days,'day'):'')));
-  right.append(el('strong',money(f.total,t.home)),el('small',t.start>now?(f.total?'booked so far':'nothing spent yet'):money(f.avg,t.home).slice(t.home.length+1)+' a day'));
+  right.append(el('strong',money(f.total,t.home)),el('small',t.start>now?(f.total?'booked so far':'nothing spent yet'):fmt(f.avg)+' a day'));
   c.append(left,right);
   if(!tag){const bar=el('span',null,'tbar'),fill=el('i');fill.style.width=(max[t.home]>0?Math.max(f.total,0)/max[t.home]*100:0)+'%';bar.append(fill);c.append(bar)}
   c.onclick=()=>{data.cur=t.id;store();show();go('trip')};return c};
@@ -838,7 +866,7 @@ function renderCompare(cols,picked,ids,noun,daysLabel){
  if(chosen.length<2)return;
  const table=el('table'),num=v=>fmt(v);
  const row=(label,cells,cls)=>{const tr=el('tr',null,cls);tr.append(el('th',label),...cells.map(v=>el('td',v)));table.append(tr)};
- row(cur,chosen.map(g=>g.label),'colhead');
+ row(curName(cur),chosen.map(g=>g.label),'colhead');
  row('Total',chosen.map(g=>num(g.total)));
  row('Average',chosen.map(g=>g.avg===null?'–':num(g.avg)));
  row(daysLabel,chosen.map(g=>String(g.days)));
@@ -869,7 +897,7 @@ function statsView(box,all,label,want,keep,again,months){
  const sum=l=>l.reduce((s,r)=>s+r.v,0),many=n=>n+(n===1?' trip':' trips');
  const groups=(l,key)=>{const m=new Map();l.forEach(r=>{const k=key(r);m.has(k)||m.set(k,[]);m.get(k).push(r)});return [...m].sort((a,b)=>sum(b[1])-sum(a[1]))};
  // each row opens to a breakdown when one is given
- const section=(title,key,name,count,inner,label)=>{const s=el('section'),h=el('h2',title),list=groups(rows,key),whole=positive(list.map(g=>sum(g[1])));h.dataset.cur=cur;s.append(h);
+ const section=(title,key,name,count,inner,label)=>{const s=el('section'),h=el('h2',title),list=groups(rows,key),whole=positive(list.map(g=>sum(g[1])));h.dataset.cur=curName(cur);s.append(h);
   const cut=title==='By country'&&list.length>6,shown=cut&&!allMore?list.slice(0,5):list;
   shown.forEach(([k,l])=>{const top=statRow(name(k),count?count(l):0,fmt(sum(l)),sum(l),whole);
    if(!inner){const r=el('div',null,'stat');r.append(...top);s.append(r);return}
@@ -880,6 +908,11 @@ function statsView(box,all,label,want,keep,again,months){
   return s};
  const catName=c=>look(c)[0]+'\u2002'+c,head=el('section'),out=[];
  head.append(el('div',label+many(new Set(rows.map(r=>r.t.id)).size),'mut'),el('div',money(sum(rows),cur),'alltotal'));
+ // the daily average for all trips follows the trip page: excluded items and dates outside the trip are left out
+ if(!months){const ts=[...new Set(rows.map(r=>r.t))],fs=ts.map(figures),days=fs.reduce((s,f)=>s+f.days,0),box=el('div',null,'allavg');
+  const add=(name,v)=>{const d=el('div');d.append(el('div',name,'mut'),el('b',money(v,cur)));box.append(d)};
+  if(days)add('Average per day',fs.reduce((s,f)=>s+f.avg*f.days,0)/days);
+  if(box.childElementCount)head.append(box)}
  if(curs.length>1){const chips=el('div',null,'chips');chips.setAttribute('role','group');chips.setAttribute('aria-label','Budget currency');
   curs.forEach(c=>{const b=el('button',c);b.type='button';b.setAttribute('aria-pressed',c===cur);b.onclick=()=>{allCur=c;again()};chips.append(b)});head.append(chips)}
  out.push(head);
@@ -917,7 +950,7 @@ const positive=l=>l.reduce((s,v)=>s+Math.max(v,0),0);
 function statRow(name,count,amount,v,all){const top=el('div',null,'srow'),n=el('span',name,'sname'),low=el('div',null,'strack'),wrap=el('div'),b=el('div',null,'bar');
  if(count)n.append(el('small',' '+count));top.append(n,el('span',amount,'snum'));
  b.style.width=(all>0?Math.max(v,0)/all*100:0)+'%';b.style.background='var(--acc)';wrap.append(b);low.append(wrap,el('span',share(v,all),'spct'));return [top,low]}
-const unit=(id,c)=>$(id).closest('section').querySelector('h2').dataset.cur=c;
+const unit=(id,c)=>$(id).closest('section').querySelector('h2').dataset.cur=curName(c);
 function renderPlaces(t){const groups=new Map();t.items.flatMap(eachDay).forEach(x=>{const k=x.place||'';groups.has(k)||groups.set(k,[]);groups.get(k).push(x)});
  $('placeSection').hidden=!t.items.some(x=>x.place);const sum=l=>l.reduce((s,x)=>s+home(x),0),list=[...groups].sort((a,b)=>sum(b[1])-sum(a[1])),whole=positive(list.map(g=>sum(g[1])));unit('placeStats',shownFor(t));const inCur=l=>l.reduce((s,x)=>s+inShown(t,x),0);
  $('placeStats').replaceChildren(...list.map(([k,items])=>{const d=el('details'),h=el('summary'),key=t.id+'|place|'+k,v=sum(items);
@@ -936,12 +969,12 @@ function render(){
  const spent=t.items.filter(x=>!x.extra).reduce((s,x)=>s+shareIn(x,now,now),0);
  const left=t.budget-spent;
  $('left').textContent=money(spent);
- const plain=n=>money(n).slice(t.home.length+1),over=left<-0.005;
+ const plain=fmt,over=left<-0.005;
  $('dayBudget').hidden=!t.budget;$('dayBudget').closest('.tiles').classList.toggle('budgeted',!!t.budget);
  if(t.budget)$('dayBudget').replaceChildren(el('div',(over?'Over ':'Left ')+plain(Math.abs(left)),over?'over':null));
  $('tTotal').textContent=money(total);
  const fx=Object.create(null);t.items.forEach(x=>{if(x.cur!==t.home)fx[x.cur]=(fx[x.cur]||0)+amtOf(x)});
- const parts=Object.entries(fx).map(([c,v])=>c+' '+fmt(v));
+ const parts=Object.entries(fx).map(([c,v])=>money(v,c));
  $('foreign').textContent=parts.length?'Includes '+parts.join(' · '):'';$('tAvg').textContent=days?money(avg):'–';$('tDays').textContent=days;
  tipOpen(null);
  renderPlaces(t);
@@ -985,13 +1018,13 @@ document.addEventListener('click',e=>{if(tipFor&&!e.target.closest('.info'))tipO
 window.addEventListener('resize',()=>tipOpen(null));
 const dayMonth=d=>new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 const dayName=d=>dayMonth(d)+' '+new Date(d+'T00:00:00').toLocaleDateString('en-GB',{weekday:'short'});
-// entries (already newest first) under one heading per date; the year shows only when there is more than one
-function byDay(t,items){const out=[];let day,box;
- items.forEach(x=>{if(x.date!==day){day=x.date;box=el('div',null,'day');box.append(el('h3',dayName(day)));out.push(box)}
+// entries (already newest first) under one heading per date, with the day's total in the budget currency; the year shows only when there is more than one
+function byDay(t,items){const out=[],sums=Object.create(null);let day,box;items.forEach(x=>sums[x.date]=(sums[x.date]||0)+home(x));
+ items.forEach(x=>{if(x.date!==day){day=x.date;box=el('div',null,'day');const h=el('h3',dayName(day));h.append(el('span',money(sums[day],t.home),'daysum'));box.append(h);out.push(box)}
   box.append(itemRow(t,x))});
  return out}
 function itemRow(t,x){
-  const r=el('div',null,'item'),a=el('div'),b=el('div');
+  const r=el('div',null,'item'),a=el('div'),b=el('div');r.dataset.id=x.id;
   a.append(el('div',(x.note||x.cat)+(x.details?'\u2002📝':'')),el('div',(x.place?flag(x.place)+' ':'')+(x.of?'Day '+x.part+'/'+x.of+' · ':'')+x.cat+(x.pay?' · '+x.pay:'')+(x.refund?' · Refund':'')+(x.extra?' · excluded':''),'mut'));
   b.append(el('div',priceText(x),x.refund?'back':null));if(x.cur!==t.home)b.append(el('div',money(home(x),t.home),'mut'));const ic=el('div',look(x.cat)[0],'ic');ic.style.background=look(x.cat)[1]+'33';ic.style.borderColor=look(x.cat)[1];r.append(ic,a,b);
   if(selecting){const on=sel.has(x.id);r.className='item pick'+(on?' sel':'');r.tabIndex=0;r.setAttribute('role','button');r.setAttribute('aria-pressed',on);
@@ -1299,6 +1332,16 @@ const scope=el('div',null,'chips');
  // the three filters stay out of the way until asked for; closing them shows everything again
  const filt=el('button','Filter');filt.id='filtBtn';filt.type='button';filt.onclick=()=>{filterOpen=!filterOpen;if(!filterOpen)clearFilters();render();paint()};
  $('histSection').prepend(pick,filt,head)}
+// press and hold an entry to start selecting, with that entry already picked; moving the finger means scrolling, not holding
+{const box=$('histList');let timer=0,from=null,held=false;
+ const off=()=>{clearTimeout(timer);timer=0};
+ box.addEventListener('pointerdown',e=>{off();held=false;const r=e.target.closest('.item');if(selecting||!r||!e.isPrimary||e.button)return;
+  from=[e.clientX,e.clientY];timer=setTimeout(()=>{timer=0;held=true;selecting=true;sel.add(r.dataset.id);navigator.vibrate?.(15);render();paint()},500)});
+ box.addEventListener('pointermove',e=>{if(timer&&Math.hypot(e.clientX-from[0],e.clientY-from[1])>10)off()});
+ ['pointerup','pointercancel'].forEach(n=>window.addEventListener(n,off));window.addEventListener('scroll',off,{passive:true});
+ // letting go after a hold is not a tap
+ box.addEventListener('click',e=>{if(held){held=false;e.stopPropagation();e.preventDefault()}},true);
+ box.addEventListener('contextmenu',e=>{if((timer||held)&&e.target.closest('.item'))e.preventDefault()})}
 const bar5=el('nav');bar5.id='tabs5';const inner=el('div',null,'in');bar5.append(inner);document.body.append(bar5);
 const tabBtns=['nav_tHome','nav_tStats','nav_tAdd','nav_tFind','nav_tSet'].map(id=>{const b=el('button');b.id=id;b.type='button';b.append(el('i'),el('span'));inner.append(b);return b});
 const svg=d=>'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
