@@ -214,7 +214,7 @@ html[data-style] #bar .row button{min-height:40px;padding:6px 4px;font-size:14px
 .item.check,html #histSection #histList .item.check{background:#fff3c4!important;color:#3d2c00;outline:2px solid #e0a100;outline-offset:-2px;border-radius:14px}.item.check .mut{color:#6b5300}.item .tag{font-size:12px;font-weight:700;color:#8a5a00}
 html #checks,html #tripChecks{border:2px solid #e0a100;border-radius:14px;padding:10px 12px}#checks summary,#tripChecks summary{font-weight:700;font-size:14px}:is(#checks,#tripChecks) .hit{padding:9px 10px;margin-top:8px}.tickrow{display:flex;justify-content:space-between;align-items:center;margin-top:8px}#sheet .tickrow label{margin:0;padding:3px 0}#checkLab{color:var(--ink)}
 /* Settings: every box and button the same compact size */
-#lookPage h2{font-size:16px}#lookPage summary{font-size:14px}#lookPage summary .mut{font-size:12px}#lookPage #lookDone{font-size:13px;padding:6px 10px}
+#lookPage h2{font-size:16px}#lookPage summary{font-size:14px}#lookPage summary .mut{font-size:12px}
 #lookPage .inner>details{padding:10px 0;margin-top:6px}
 #lookPage :is(#styleBox,#genBox,#expBox) :is(button,select,input:not([type=checkbox])){font-size:13px;min-height:32px;padding:4px 10px}
 #lookPage #styleTabs{margin-top:8px}#lookPage .swatches{gap:5px;margin-top:8px}#lookPage .swatches button{gap:10px}#lookPage .swatches i{flex-basis:46px;height:22px;border-radius:7px}#lookPage .swatches i b{width:10px;height:10px}
@@ -338,7 +338,7 @@ html body :is(#compare,#compareTrips)>summary{font-size:18px}
 html body :is(#selBtn,#filtBtn){font-size:13.5px;min-height:34px;padding:5px 12px}html body #histFilters .fbox{height:34px}
 html body #catGrid{gap:6px}html body #catGrid button{font-size:clamp(10px,2.85vw,11.5px);letter-spacing:-.35px}html body #filtBtn:not(#x),html body #selBtn{margin-bottom:6px}html body #months summary .mut{font-weight:400}
 html body #lookPage #newCatBox :is(#ownCats,#hidCats) button{font-size:13px;min-height:32px;padding:4px 10px}
-html body #lookPage #payList .payrow button,html body #lookPage #orderPage .order button{font-size:14px;min-width:36px;height:34px;padding:0}html body #lookPage .payrow :is(input,#payAdd){height:34px;min-height:0}
+html body #lookPage #payList .payrow button,html body #orderPage .order button{font-size:14px;min-width:36px;height:34px;padding:0}html body #lookPage .payrow :is(input,#payAdd){height:34px;min-height:0}
 /* countries: green with expenses, blue without, in every colour theme */
 :root{--spent:#1f8f62;--nospend:#2f7bff}.ldot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--spent);margin-right:7px;flex:none}.ldot.none{background:var(--nospend)}.chips [aria-pressed=true] .ldot{box-shadow:0 0 0 1.5px var(--on)}
 .worldmap circle{fill:var(--spent)}.worldmap circle.none{fill:var(--nospend)}
@@ -346,14 +346,14 @@ html body #lookPage #payList .payrow button,html body #lookPage #orderPage .orde
 .lands .line.visit{display:block;padding:8px 0 10px 12px}.lands .line .vedit{border:0;background:none;color:var(--acc);font-size:12px;font-weight:600;padding:8px 10px;margin:-8px -10px;min-height:0;line-height:1.2}.lands .line+.line.visit{border-top:0;padding-top:2px}.vline{display:flex;align-items:center;gap:8px}.vline+.vline{margin-top:8px}.vline>span:first-child{flex:1}.visit [hidden]{display:none!important}
 html body .visit :is(input,button){min-height:0;height:34px;padding:0 10px;font-size:14px;margin:0;box-sizing:border-box}.lands .vdays{width:64px;flex:none;text-align:right}.lands .vyear{width:92px;flex:0 1 92px;min-width:0}.visit input:disabled{opacity:.75}.visit .vdrop{color:var(--bad);width:80px}.vpick{display:flex;gap:4px;flex:none}html body .visit .vpick button{font-size:13px}.visit .vpick [aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
 .vdates{display:flex;gap:8px;margin-top:8px}.vdates label{flex:1;min-width:0;margin:0;display:block}.vdates label span{display:block;font-size:12px;margin-bottom:2px}.visit .vdates input{width:100%;min-width:0;padding:0 6px}.vbad{font-size:12px;margin-top:6px}
-.landhead h2 .info{margin:-8px 0 -8px 2px;font-size:14px;padding:8px}.landinfo{font-size:12px;line-height:1.45;margin:0 0 10px}.landinfo p{margin:0 0 5px}
+.landhead h2 .info{margin:-8px 0 -8px 2px;font-size:14px;padding:8px}.landyears{font-size:13px;margin-top:2px}.landinfo{font-size:12px;line-height:1.45;margin:0 0 10px}.landinfo p{margin:0 0 5px}
 html body .lands .beenopen{display:block;border:0;border-top:1px solid var(--line);border-radius:0;background:none;color:var(--acc);font-size:14px;font-weight:600;padding:0;min-height:42px;width:100%;text-align:left}
 .beenrow{display:flex;gap:6px;align-items:center}.beenrow+.beenrow,.beenlist+.beenrow{margin-top:6px}html body .beenform :is(input,#beenAdd,.vpick button){height:38px}.beenrow input{min-width:0;flex:1}.beenrow #beenDays{flex:0 0 66px;text-align:right}.beenform #beenAdd{background:var(--btn);border-color:var(--btn);color:var(--btnink);font-weight:600;width:100%;margin-top:8px}
 @supports(-webkit-touch-callout:none){html body .visit input{font-size:16px}}
 .beenlist{max-height:240px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;margin-top:4px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}html body .beenlist button{display:block;width:100%;text-align:left;border:0;border-radius:0;border-bottom:1px solid var(--line);background:none;color:inherit;padding:10px 12px;font-size:14px}.beenlist .mut{padding:10px 12px}
 /* Edit trip: title beside the arrow, boxes the same height as the expense form */
-html body #setPage .backtop{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px}html body #setTitle{margin:0;font-size:16px}
-html body #setPage .backtop button{width:38px;height:38px;min-height:0;font-size:16px;border-radius:10px}
+html body :is(#setPage,#lookPage,#orderPage) .backtop{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px}html body :is(#setTitle,#lookTitle,#orderTitle){margin:0;font-size:16px}
+html body :is(#setPage,#lookPage,#orderPage) .backtop button{width:38px;height:38px;min-height:0;font-size:16px;border-radius:10px}
 html body #trip :is(input,select){box-sizing:border-box;height:38px;min-height:0}html body #trip .main{font-size:15px}
 /* Settings */
 html body #lookPage summary{font-size:15px}html body #lookPage summary .mut{font-size:12px}
@@ -484,7 +484,7 @@ html body #lookPage :is(#styleBox,#genBox,#expBox) :is(button,select,input:not([
  <div class="row" id="barMain"><button type="button" id="editMode">✏️ Edit</button><button type="button" id="fab" aria-label="Add spending">+ Add</button></div>
 </div></div>
 <div class="page" id="orderPage" role="dialog" aria-modal="true" aria-labelledby="orderTitle" style="z-index:5" hidden><div class="inner">
- <div class="top"><h2 id="orderTitle">Category order</h2><button type="button" id="orderDone">Done</button></div>
+ <div class="top backtop"><button type="button" id="orderDone" aria-label="Back">←</button><h2 id="orderTitle">Category order</h2></div>
  <div class="row" role="group" aria-label="Sort categories" style="margin:12px 0 10px"><button type="button" id="orderUsed">Most used</button><button type="button" id="orderAZ">A to Z</button><button type="button" id="orderUndo" disabled>↩ Undo</button></div>
  <div id="orderList"></div>
 </div></div>
@@ -498,7 +498,7 @@ html body #lookPage :is(#styleBox,#genBox,#expBox) :is(button,select,input:not([
 
 </div>
 <div class="page" id="lookPage" role="dialog" aria-modal="true" aria-labelledby="lookTitle" style="z-index:3" hidden><div class="inner">
- <div class="top"><h2 id="lookTitle">Settings</h2><button type="button" id="lookDone">Done</button></div>
+ <div class="top backtop"><button type="button" id="lookDone" aria-label="Back">←</button><h2 id="lookTitle">Settings</h2></div>
  <details id="styleBox"><summary>Style <span class="mut" id="lookName"></span></summary>
  <div class="tabs" id="styleTabs" role="group" aria-label="Style"><button type="button" data-s="bold">Bold</button><button type="button" data-s="quiet">Quiet</button></div>
  <div class="swatches" id="swatches"></div>
@@ -1132,7 +1132,7 @@ function allLands(w){const by=new Map(),day=new Map();
   .sort((a,b)=>b.total-a.total||b.trips.size-a.trips.size||country(a.c).localeCompare(country(b.c)))}
 const count=(n,rough)=>n?(rough?'~':'')+n:'–';
 const nDays=(n,about)=>n?(about?'~':'')+n+(n===1?' day':' days'):'days not known',nTrips=n=>n+(n===1?' trip':' trips');
-let mapMode='mine',mapAt=null,mapPick='';
+let mapAt=null,mapPick='';
 // redraw a moment after leaving a visit, so tapping straight into the next box or button still works
 let worldTimer;const worldSoon=()=>{clearTimeout(worldTimer);worldTimer=setTimeout(()=>{if($('worldStats').hidden)return;const a=document.activeElement,k=a?.closest?.('.visit')&&a.dataset.k,v=a?.value;renderWorld();const b=k&&[...$('worldStats').querySelectorAll('.lands .visit [data-k]')].find(x=>x.dataset.k===k);if(b){b.focus();if(b.tagName==='INPUT')b.value=v}},300)};
 // the Days, Year and From / To boxes of one visit, used by the add form and by each saved visit
@@ -1193,6 +1193,10 @@ function renderWorld(){const box=$('worldStats'),w=worldDays(),all=allLands(w),s
  const went=(landShow==='none'?0:w.trips)+lands.reduce((s,o)=>s+(o.added?o.visits.length:0),0);if(went)bits.push(nTrips(went));if(logged+extra)bits.push(nDays(logged+extra,extra>0&&lands.some(o=>o.guess)));
  if(none&&spent){const c=el('div',null,'chips landpick');[['all','All'],['spent','Expenses'],['none','No expenses']].forEach(([k,t])=>{const b=el('button');b.type='button';if(k!=='all')b.append(landDot(k==='spent'));b.append(t);b.setAttribute('aria-pressed',landShow===k);b.onclick=()=>{landShow=k;mapAt=null;renderWorld()};c.append(b)});head.append(c)}
  if(n||w.trips)head.append(el('b',bits.join(' · ')));
+ // first to last year, from logged days and from added trips that have a year or dates
+ const yrs=landShow==='none'?[]:[...w.on.keys()].map(d=>d.slice(0,4));
+ lands.forEach(o=>{if(o.added)o.visits.forEach(v=>{const k=visitKey(v).slice(0,4);if(k)yrs.push(k);if(spanOf(v))yrs.push(v.to.slice(0,4))})});
+ if(yrs.length){yrs.sort();const a=yrs[0],b=yrs[yrs.length-1];head.append(el('div',a===b?a:a+' to '+b,'mut landyears'))}
  if(n)head.append(...worldMap(lands));
  const top=el('div',null,'landhead');const h=el('h2','Countries'),ib=el('button','ⓘ','info');ib.type='button';ib.setAttribute('aria-label','About these days');ib.setAttribute('aria-expanded',worldInfo);ib.onclick=()=>{worldInfo=!worldInfo;renderWorld()};h.append(ib);top.append(h,el('span','Days','mut'));list.append(top);
  if(worldInfo){const b=el('div',null,'mut landinfo');['~ means some of the days are an estimate.','Each date counts once. If you were in two countries that day, it goes to the one you arrived in.','For countries you add, days and dates are optional, and a rough number of days is fine. Spending totals aren’t affected.'].forEach(t=>b.append(el('p',t)));list.append(b)}
@@ -1210,21 +1214,19 @@ function renderWorld(){const box=$('worldStats'),w=worldDays(),all=allLands(w),s
  box.replaceChildren(head,list);if(!head.childNodes.length)head.remove();if(n)mapDraw()}
 let mapDraw=()=>{};
 function worldMap(lands){const NS='http://www.w3.org/2000/svg',mk=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e};
- const wrap=el('div',null,'worldmap'),svg=mk('svg',{role:'img','aria-label':'Map with a dot on each country visited. The list below has the same details.'}),say=el('div',null,'mapsay'),chips=el('div',null,'chips'),H=250;
+ const wrap=el('div',null,'worldmap'),svg=mk('svg',{role:'img','aria-label':'Map with a dot on each country visited. The list below has the same details.'}),say=el('div',null,'mapsay'),H=250;
  svg.append(mk('path',{class:'land',d:WORLD.land}),mk('path',{class:'edge',d:WORLD.edge}));
  const size=o=>Math.min(17,4.6+Math.sqrt(o.total)*1.05),dots=[...lands].sort((a,b)=>b.total-a.total).map(o=>{const [x,y]=WORLDPT[o.c],c=mk('circle',{cx:x,cy:y,...(o.spent?{}:{class:'none'})});svg.append(c);return {o,x,y,c}});
  const wide=()=>svg.clientWidth||320,shrink=()=>Math.min(1,Math.max(.55,1.25-mapAt.k/10)); // smaller dots when zoomed far out
  // the view is a centre and how many map units one screen pixel covers
- const fit=()=>{const W=wide();if(mapMode==='world')return {x:WORLD.w/2,y:WORLD.h/2,k:Math.max(WORLD.w/W,WORLD.h/H)};
-  const xs=dots.map(d=>d.x),ys=dots.map(d=>d.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ const fit=()=>{const W=wide();const xs=dots.map(d=>d.x),ys=dots.map(d=>d.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
   const k=Math.min(Math.max(WORLD.w/W,WORLD.h/H),Math.max((x1-x0)/(W-90),(y1-y0)/(H-70),1.6));return {x:(x0+x1)/2-10*k,y:(y0+y1)/2,k}};
  mapDraw=()=>{const W=wide(),most=Math.max(WORLD.w/W,WORLD.h/H);mapAt??=fit();const v=mapAt;v.k=Math.min(most,Math.max(.35,v.k));v.x=Math.min(WORLD.w,Math.max(0,v.x));v.y=Math.min(WORLD.h,Math.max(0,v.y));
   svg.setAttribute('viewBox',[v.x-W*v.k/2,v.y-H*v.k/2,W*v.k,H*v.k].map(n=>n.toFixed(2)).join(' '));
   dots.forEach(d=>{d.c.setAttribute('r',(size(d.o)*shrink()*v.k).toFixed(2));d.c.classList.toggle('on',d.o.c===mapPick)});
-  const p=lands.find(o=>o.c===mapPick);say.textContent=p?[placeName(p.c),nTrips(tripsTo(p)),...(p.total?[nDays(p.total,p.rough)]:[])].join(' · '):'Tap a dot. Bigger dots mean more days.';say.classList.toggle('mut',!p);
-  [...chips.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mapMode))};
- [['mine','My countries'],['world','Whole world']].forEach(([m,t])=>{const b=el('button',t);b.type='button';b.dataset.m=m;b.onclick=()=>{mapMode=m;mapAt=null;mapDraw()};chips.append(b)});
- const zoom=(f,px,py)=>{const W=wide(),v=mapAt,k=Math.min(Math.max(WORLD.w/W,WORLD.h/H),Math.max(.35,v.k*f)),dx=(px??W/2)-W/2,dy=(py??H/2)-H/2;v.x+=dx*(v.k-k);v.y+=dy*(v.k-k);v.k=k;mapDraw()};
+  const p=lands.find(o=>o.c===mapPick);say.textContent=p?[placeName(p.c),nTrips(tripsTo(p)),...(p.total?[nDays(p.total,p.rough)]:[])].join(' · '):'Tap a dot. Bigger dots mean more days.';say.classList.toggle('mut',!p)};
+ const zoom=(f,px,py)=>{const W=wide(),v=mapAt,most=Math.max(WORLD.w/W,WORLD.h/H),k=Math.min(most,Math.max(.35,v.k*f)),dx=(px??W/2)-W/2,dy=(py??H/2)-H/2;v.x+=dx*(v.k-k);v.y+=dy*(v.k-k);v.k=k;if(k===most){v.x=WORLD.w/2;v.y=WORLD.h/2} // zoomed right out: the whole world, centred
+  mapDraw()};
  const zb=el('div',null,'zoom');[['+','Zoom in',.6],['−','Zoom out',1/.6]].forEach(([t,l,f])=>{const b=el('button',t);b.type='button';b.setAttribute('aria-label',l);b.onclick=()=>{const p=dots.find(d=>d.o.c===mapPick);if(p&&f<1){mapAt.x=p.x;mapAt.y=p.y}zoom(f)};zb.append(b)});
  // drag to move, pinch to zoom, tap for a country; an up or down swipe still scrolls the page
  const at=new Map();let moved=0;const here=e=>{const r=svg.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
@@ -1236,7 +1238,7 @@ function worldMap(lands){const NS='http://www.w3.org/2000/svg',mk=(n,a)=>{const 
  svg.onpointerup=e=>{if(at.has(e.pointerId)&&at.size===1&&moved<=6){const [px,py]=here(e),W=wide(),v=mapAt,hit=dots.map(d=>({d,far:Math.hypot((d.x-v.x)/v.k+W/2-px,(d.y-v.y)/v.k+H/2-py),r:size(d.o)*shrink()})).filter(h=>h.far<=Math.max(h.r+5,16)).sort((a,b)=>a.far-b.far)[0];mapPick=hit?hit.d.o.c:'';mapDraw()}at.delete(e.pointerId)};
  svg.onpointercancel=e=>at.delete(e.pointerId);
  svg.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
- wrap.append(svg,zb);return [chips,wrap,say]}
+ wrap.append(svg,zb);return [wrap,say]}
 window.addEventListener('resize',()=>{if(!$('worldStats').hidden){mapAt=null;mapDraw()}});
 
 // totals by country for one trip, each opening to its categories
