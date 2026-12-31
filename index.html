@@ -87,7 +87,7 @@ html #histPage .backtop{flex-direction:row;align-items:center;gap:10px}.line>.en
 #bar{position:fixed;left:0;right:0;bottom:0;z-index:2;background:var(--card);border-top:1px solid var(--line);max-height:70vh;overflow-y:auto}
 #bar .inner{max-width:520px;margin:0 auto;padding:10px 14px max(10px,env(safe-area-inset-bottom))}#bar button{padding:11px 8px}#barHint:not(:empty){margin-bottom:8px}#barBtns:not(:empty){margin-bottom:8px;flex-wrap:wrap}#barBtns button{flex:1 1 30%}
 #fab{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
-.item.pick{cursor:pointer;padding:9px 6px}.item.sel{background:var(--bg);outline:2px solid var(--acc);border-radius:9px}
+.item.pick{cursor:pointer;padding:9px 6px}.item.sel{border-radius:9px}
 #tripView{padding-bottom:170px}
 #toast{z-index:4;position:fixed;left:50%;transform:translateX(-50%);white-space:nowrap;top:12px;background:var(--ink);color:var(--bg);border-radius:9px;padding:8px 14px;font-size:14px}#toast:empty{display:none}
 #months .chips{padding:0 8px}#months .chips button{font-size:13px;padding:5px 10px}
@@ -158,7 +158,7 @@ html[data-style=bold] .day h3{background:none;padding:6px 2px}
 html[data-style=bold] :is(#list,#histList,#foundList) .item{background:var(--card);border:0;border-radius:18px;padding:11px 12px;margin-top:8px}
 html[data-style=bold] #histList .item,html[data-style=bold] #foundList .item{background:var(--bg)}
 html[data-style=bold] #list .item{background:var(--bg)}
-html[data-style=bold] .item.sel{outline:2px solid var(--acc)}
+
 html[data-style=bold] .ic{flex-basis:40px;height:40px;border:0!important;border-radius:12px;font-size:21px}
 html[data-style=bold] :is(.main,.tabs button){border-radius:28px;min-height:48px}
 html[data-style=bold] #bar .row button{border-radius:28px;font-weight:700}
@@ -211,7 +211,7 @@ html[data-style] .title #titleText{font-size:28px}html[data-style] .hero .big{fo
 /* Edit, Move, Delete, Done and Undo: smaller than Save, and one line even for Tap to confirm */
 html[data-style] #bar .row button{min-height:40px;padding:6px 4px;font-size:14px;font-weight:600}html[data-style] #bar .catpick button{font-size:14px;padding:8px 10px}@media(max-width:380px){html[data-style] #barBtns.row button{padding:6px 2px;font-size:12px}}
 /* entries to check: yellow, listed on the home page and at the top of their trip */
-.item.check,html #histSection #histList .item.check{background:#fff3c4!important;color:#3d2c00;outline:2px solid #e0a100;outline-offset:-2px;border-radius:14px}.item.check .mut{color:#6b5300}.item .tag{font-size:12px;font-weight:700;color:#8a5a00}.item.check.sel,html #histSection #histList .item.check.sel{outline:3px solid var(--acc)}
+.item.check,html #histSection #histList .item.check{background:#fff3c4!important;color:#3d2c00;outline:2px solid #e0a100;outline-offset:-2px;border-radius:14px}.item.check .mut{color:#6b5300}.item .tag{font-size:12px;font-weight:700;color:#8a5a00}
 html #checks,html #tripChecks{border:2px solid #e0a100;border-radius:14px;padding:10px 12px}#checks summary,#tripChecks summary{font-weight:700;font-size:14px}:is(#checks,#tripChecks) .hit{padding:9px 10px;margin-top:8px}.tickrow{display:flex;justify-content:space-between;align-items:center;margin-top:8px}#sheet .tickrow label{margin:0;padding:3px 0}#checkLab{color:var(--ink)}
 /* Settings: every box and button the same compact size */
 #lookPage h2{font-size:16px}#lookPage summary{font-size:14px}#lookPage summary .mut{font-size:12px}#lookPage #lookDone{font-size:13px;padding:6px 10px}
@@ -236,13 +236,13 @@ body{padding-bottom:96px!important}
 body.undoing #bar{bottom:66px}
 #selBtn,#filtBtn{float:right;font-size:13px;padding:4px 10px}#filtBtn{margin-right:6px}#filtBtn[aria-expanded=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
 #histFilters,#histSum,#histSection #histList{clear:both}
-body.picktrips #homeView{padding-bottom:130px}#trips .tcard.sel{outline:3px solid var(--acc);outline-offset:1px}html[data-style] #trips .tcard.soon.sel{outline-color:var(--ink)}
+body.picktrips #homeView{padding-bottom:130px}/* picked entries and trips are filled, not outlined */html[data-style] #trips .tcard.sel,html[data-style] #histSection #histList .item.sel{background:color-mix(in srgb,var(--acc) 40%,var(--card))!important;color:var(--ink)!important;border-color:transparent;outline:0}html[data-style] :is(#trips .tcard,#histList .item).sel :is(small,strong,b,.mut,.tag,.back){color:var(--ink)!important}
 /* holding an entry or a trip selects it, so the phone's own text selection stays out of the way */
 #histList .item,#trips .tcard{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
-#histSection #histList{padding-top:6px}.day h3:has(.daysum){display:flex;justify-content:space-between;gap:10px}html #histSection #histList .day h3:has(.daysum){padding-right:9px}.day h3:has(.daysum){align-items:center}.daysum{white-space:nowrap}
+#histSection #histList{padding-top:6px}.yrhead{position:sticky;top:env(safe-area-inset-top,0px);z-index:1;background:var(--card);color:var(--acc);font-weight:700;font-size:14px;line-height:1.2;padding:7px 2px 5px}.yr+.yr{margin-top:12px}.yrhead+.day{margin-top:0!important}.day h3:has(.daysum){display:flex;justify-content:space-between;gap:10px}html #histSection #histList .day h3:has(.daysum){padding-right:9px}.day h3:has(.daysum){align-items:center}.daysum{white-space:nowrap}
 /* Quiet: a soft band behind each date and its total, in place of the line between days */
 html[data-style=quiet] #histSection #histList .day h3{background:color-mix(in srgb,var(--acc) 8%,var(--bg));color:var(--ink);padding:5px 9px;border-radius:8px}html[data-style=quiet] #histSection #histList .day+.day{border-top:0}
-.statview .avgnote{font-size:12px;margin:-4px 0 10px}.statview>.tabs{gap:6px}.statview>.tabs button{min-width:0;padding-left:4px;padding-right:4px;font-size:15px}.statview>.tabs+.chips{margin:10px 0 -4px}.allavg{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:10px}.allavg .mut{font-size:13px}.allavg b{font-size:18px}
+#lookPage :is(#genBox,#expBox) label.setname{color:var(--ink);font-size:13px!important;margin:14px 0 6px}.setcheck,.hang{display:flex;align-items:flex-start}.setcheck input,.hang input{flex:none}.statview .avgnote{font-size:12px;margin:-4px 0 10px}.statview>.tabs{gap:6px}.statview>.tabs button{min-width:0;padding-left:4px;padding-right:4px;font-size:15px}.statview>.tabs+.chips{margin:10px 0 -4px}.allavg{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:10px}.allavg .mut{font-size:13px}.statview .working{background:none;border:0;border-radius:0;padding:0;margin:8px 0 0}.working summary{font-size:13px;font-weight:400;color:var(--acc);padding:4px 0}.working .line{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:5px 0}.working .line>span:last-child{white-space:nowrap}.working .mut{font-size:12px}.working .sum{font-weight:600;border-top:1px solid var(--line)}.allavg b{font-size:18px}
 /* statistics: names in the heading font, numbers in a fixed-width font */
 h2[data-cur]::after{content:'in ' attr(data-cur);float:right;font:400 12px ui-monospace,'SF Mono',Menlo,monospace;color:var(--mut);margin-top:4px}
 #cats summary,#placeStats summary{list-style:none;display:block}#cats summary::-webkit-details-marker,#placeStats summary::-webkit-details-marker{display:none}
@@ -282,6 +282,7 @@ html.installed{--sat:env(safe-area-inset-top,0px);background:var(--bg)}
 html.installed body::before{content:'';position:fixed;left:0;right:0;top:0;height:max(var(--sat),6px);background:var(--bg);z-index:1}
 html.installed[data-style=bold] body.darktop::before{background:var(--head)}
 html.installed main{padding-top:calc(20px + var(--sat))}
+html.installed .yrhead{top:max(var(--sat),6px)}
 html.installed .page .inner,html.installed #sheet .inner{padding-top:max(12px,var(--sat))}
 html[data-style=quiet] :is(#list,#histList,#foundList) .day+.day{border-top:1px solid var(--line);margin-top:6px;padding-top:2px}
 /* all trips statistics, set out like the ones inside a trip */
@@ -410,7 +411,7 @@ html[data-look=sky][data-style=bold] .hero .tiles>div .mut{color:#06382b!importa
    <div class="catlinks"><button type="button" id="openOrder">↕ Change the order</button><button type="button" id="hideCat" hidden>Hide</button><button type="button" id="dropCat" class="bad">Remove</button><button type="button" id="cancelCat">Cancel</button></div>
    <div id="ownBox" hidden><label>Tap a category to edit, hide or remove</label><div class="chips" id="ownCats"></div></div>
    <div id="hidBox" hidden><label>Hidden: tap one to bring it back</label><div class="chips" id="hidCats"></div></div>
-   <label style="color:var(--ink);font-size:15px;margin-top:14px"><input type="checkbox" id="skipCat2">Skip the category screen when adding</label></div>
+   <label class="hang" style="color:var(--ink);font-size:13px;margin-top:14px"><input type="checkbox" id="skipCat2">Skip the category screen when adding an expense</label></div>
   <div class="pad" id="pad"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k=".">.</button><button type="button" data-k="0">0</button><button type="button" data-k="del" aria-label="Backspace">⌫</button></div>
   <label id="payLabel" class="quiet">Paid by</label><input type="hidden" id="pay"><div class="pays" id="payBtns" role="group" aria-labelledby="payLabel"></div>
   <details id="more"><summary>Advanced Options</summary><label><input type="checkbox" id="extra">Exclude from daily metrics</label><label><input type="checkbox" id="refund">Refund or money back</label></details>
@@ -443,15 +444,15 @@ html[data-look=sky][data-style=bold] .hero .tiles>div .mut{color:#06382b!importa
  <div class="swatches" id="swatches"></div>
  </details>
  <details id="genBox"><summary>General</summary>
- <label class="setcheck"><input type="checkbox" id="splashOn">Show the splash screen</label>
- <label class="setcheck"><input type="checkbox" id="checksOn">⚠️ Use “Check”</label>
- <div class="mut">Mark expenses to check later, or save one without an amount. Turning this off hides your marks but keeps them.</div>
- <label for="newCur">Budget currency for new trips</label><select id="newCur"></select>
+ <label class="setcheck"><input type="checkbox" id="splashOn">Show the splash screen when the app starts</label>
+ <label class="setcheck"><input type="checkbox" id="checksOn">Use “⚠️ Check”</label>
+ <div class="mut">Mark expenses to check later. Turning this off hides the marks but doesn’t delete them.</div>
+ <label for="newCur" class="setname">Set default budget currency for new trips</label><select id="newCur"></select>
  </details>
  <details id="catsBox"><summary>Categories</summary>
  <button type="button" id="setCatBtn" class="setrow">Edit categories</button>
  <div id="setCat"></div>
- <label class="setcheck"><input type="checkbox" id="skipCat">Skip the category screen when adding</label>
+ <label class="setcheck"><input type="checkbox" id="skipCat">Skip the category screen when adding an expense</label>
  </details>
  <details id="payBox"><summary>Payment methods</summary>
  <div id="payList"></div>
@@ -462,10 +463,10 @@ html[data-look=sky][data-style=bold] .hero .tiles>div .mut{color:#06382b!importa
   <details id="expBox">
  <summary>Export and backup</summary>
  <p class="mut">Entries are stored only in this browser, so back up now and then. Back up always saves everything.</p>
- <label for="expTrip" id="expLabel">What to export as CSV</label><select id="expTrip"></select>
+ <label for="expTrip" id="expLabel" class="setname">What to export as CSV</label><select id="expTrip"></select>
  <div class="row" style="margin-top:10px"><button id="csv">Export CSV</button><button id="backup">Back up</button></div>
- <label for="restore" id="restoreLabel">Restore trips from a backup file</label><input type="file" id="restore" accept=".json">
- <div id="restoreBox" hidden><label for="restorePick">Trip to restore</label><select id="restorePick"></select><div id="restoreInfo" style="margin-top:8px;font-size:14px"></div>
+ <label for="restore" id="restoreLabel" class="setname">Restore trips from a backup file</label><input type="file" id="restore" accept=".json">
+ <div id="restoreBox" hidden><label for="restorePick" class="setname">Trip to restore</label><select id="restorePick"></select><div id="restoreInfo" style="margin-top:8px;font-size:14px"></div>
   <div class="row" style="margin-top:8px"><button type="button" id="restoreGo">Restore</button><button type="button" id="restoreNo">Cancel</button></div></div>
  <div class="mut" id="msg" role="status"></div>
 </details>
@@ -795,6 +796,11 @@ $('placeFind').onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();entryList(
 document.addEventListener('click',e=>{if(!$('entryPop').hidden&&!$('entryCombo').contains(e.target)&&e.target.isConnected)entryList(false)});
 function fillTrip(){draft=placesOf(trip());$('tPlace').value='';placeList(false);placeUI();const t=trip();$('tName').value=t.name;$('tPay').value=defPay(t);keepCur($('tHome'),t.home);$('tHome').value=t.home;$('tHome').disabled=t.items.length>0;$('lockInfo').hidden=!t.items.length;formTip(null);$('tBudget').value=t.budget||'';$('tStart').value=t.start;$('tEnd').value=t.end||'';
  $('dateHint').textContent='Dates follow your expenses. You can also set your own, or clear to reset.';$('tripErr').textContent=''}
+// trips in the order of the home page: on now, coming up, then past with the latest first
+function tripGroups(){const now=today(),byNew=(a,b)=>b.start.localeCompare(a.start)||b.id.localeCompare(a.id),all=data.trips;
+ const live=all.filter(t=>t.start<=now&&t.end&&t.end>=now).sort(byNew),next=all.filter(t=>t.start>now).sort((a,b)=>a.start.localeCompare(b.start));
+ return [live,next,all.filter(t=>!live.includes(t)&&!next.includes(t)).sort(byNew)]}
+const tripsInOrder=()=>tripGroups().flat();
 // with a year, days and avg cover only the part of the trip in that year
 function figures(t,year){
  const now=today(),upTo=t.end&&t.end<now?t.end:now,last=year&&upTo>year+'-12-31'?year+'-12-31':upTo,first=year&&t.start<year+'-01-01'?year+'-01-01':t.start;
@@ -835,11 +841,7 @@ $('q').oninput=search;
 function renderHome(){
  search();
  renderTripCompare();
- const now=today(),all=data.trips.map(t=>({t,f:figures(t)}));
- const byNew=(a,b)=>b.t.start.localeCompare(a.t.start)||b.t.id.localeCompare(a.t.id);
- const live=all.filter(({t})=>t.start<=now&&t.end&&t.end>=now).sort(byNew);
- const next=all.filter(({t})=>t.start>now).sort((a,b)=>a.t.start.localeCompare(b.t.start));
- const past=all.filter(o=>!live.includes(o)&&!next.includes(o)).sort(byNew);
+ const now=today(),[live,next,past]=tripGroups().map(l=>l.map(t=>({t,f:figures(t)})));
  const day=(d,o)=>new Date(d+'T00:00:00').toLocaleDateString('en-GB',o),yr=d=>d.slice(0,4)===now.slice(0,4)?'':' '+d.slice(0,4);
  const range=t=>{const s=t.start,e=t.end||s;if(s===e)return shortDay(s)+yr(s);return (s.slice(0,7)===e.slice(0,7)?+s.slice(8):shortDay(s)+(s.slice(0,4)===e.slice(0,4)?'':' '+s.slice(0,4)))+' – '+shortDay(e)+yr(e)};
  const many=(n,w,ws)=>n+' '+(n===1?w:ws||w+'s');
@@ -970,14 +972,24 @@ function statsView(box,all,label,want,keep,again,year){
   if(cut){const b=el('button',allMore?'Show top 5':'Show all countries','allmore');b.type='button';b.onclick=()=>{allMore=!allMore;again()};s.append(b)}
   return s};
  const catName=c=>look(c)[0]+'\u2002'+c,head=el('section'),out=[];
- head.append(el('div',label+many(new Set(rows.map(r=>r.t.id)).size),'mut'),el('div',money(sum(rows),cur),'alltotal'));
+ const lands=new Set(rows.flatMap(r=>placesOf(r.t))).size; // from the trip settings, as on the home page
+ head.append(el('div',label+many(new Set(rows.map(r=>r.t.id)).size)+(lands?' · '+lands+(lands===1?' country':' countries'):''),'mut'),el('div',money(sum(rows),cur),'alltotal'));
  // the daily average, for all trips or one year, follows the trip page: excluded items and dates outside the trip are left out
  let tripDaysAll=0,avgOn=false;const lastDays=new Map(),spentDays=l=>new Set(l.flatMap(r=>datesOf(r.x).filter(d=>{const f=lastDays.get(r.t);return d>=f.first&&d<=f.last}))).size||1;
  {const ts=year?data.trips.filter(t=>t.home===cur&&t.items.length):[...new Set(rows.map(r=>r.t))],fs=ts.map(t=>figures(t,year)),dates=new Set(fs.flatMap(f=>Array.from({length:f.days},(_,i)=>new Date(Date.parse(f.first)+i*864e5).toISOString().slice(0,10)))),days=dates.size,box=el('div',null,'allavg'); // a date shared by two trips is one day, as in the monthly average
   const add=(name,v)=>{const d=el('div');d.append(el('div',name,'mut'),el('b',money(v,cur)));box.append(d)};
   tripDaysAll=days;ts.forEach((t,i)=>lastDays.set(t,fs[i]));
-  if(days)add('Average per day',fs.reduce((s,f)=>s+f.avg*f.days,0)/days);
-  if(box.childElementCount)head.append(box)}
+  if(days){const counted=fs.reduce((s,f)=>s+f.avg*f.days,0);add('Average per day',counted/days);
+   const dd=el('div');dd.append(el('div','Days travelling','mut'),el('b',String(days)));box.append(dd);head.append(box);
+   // the working behind both figures, longest trip first so one with wrong dates is easy to spot
+   const how=el('details',null,'working'),id=label+cur+'|working',row=(a,b,c)=>{const l=el('div',null,'line'+(c?' sum':''));l.append(el('span',a),el('span',b));how.append(l)},dn=n=>n+(n===1?' day':' days'),shared=fs.reduce((s,f)=>s+f.days,0)-days,left=sum(rows)-counted;
+   how.append(el('summary','How this is worked out ›'));
+   ts.map((t,i)=>({t,f:fs[i]})).filter(o=>o.f.days).sort((a,b)=>b.f.days-a.f.days||b.f.first.localeCompare(a.f.first)).forEach(({t,f})=>{row(t.name,dn(f.days));how.lastChild.firstChild.append(el('div',nice(f.first)+' to '+nice(f.last),'mut'))});
+   if(shared)row('Days shared by two trips, counted once','−'+dn(shared));
+   row('Days travelling',dn(days),true);row('Total spent',money(sum(rows),cur));
+   if(Math.abs(left)>=.005)row('Left out: excluded from daily metrics, or dated outside the trip',(left>0?'−':'+')+money(Math.abs(left),cur));
+   row(money(counted,cur)+' ÷ '+dn(days),money(counted/days,cur)+' a day',true);
+   how.open=opened.has(id);how.ontoggle=()=>how.open?opened.add(id):opened.delete(id);head.append(how)}}
  if(curs.length>1){const chips=el('div',null,'chips');chips.setAttribute('role','group');chips.setAttribute('aria-label','Budget currency');
   curs.forEach(c=>{const b=el('button',c);b.type='button';b.setAttribute('aria-pressed',c===cur);b.onclick=()=>{allCur=c;again()};chips.append(b)});head.append(chips)}
  out.push(head);
@@ -1007,7 +1019,7 @@ function renderTripCompare(){
 function expUI(){const was=$('expTrip').value;
  const group=(label,list)=>{const g=el('optgroup');g.label=label;g.append(...list.map(([v,n])=>new Option(n,v,false,v===was)));return g};
  const months=[...new Set(data.trips.flatMap(t=>t.items.flatMap(x=>datesOf(x).map(d=>d.slice(0,7)))))].sort().reverse();
- $('expTrip').replaceChildren(group('By trip',[['','All trips'],...data.trips.map(t=>['t:'+t.id,t.name])]),group('By month',[['m:','All months'],...months.map(m=>['m:'+m,monthName(m)])]))}
+ $('expTrip').replaceChildren(group('By trip',[['','All trips'],...tripsInOrder().map(t=>['t:'+t.id,t.name])]),group('By month',[['m:','All months'],...months.map(m=>['m:'+m,monthName(m)])]))}
 function tab(v){homeTab=v;$('tripsBox').hidden=v!=='trips';$('monthBox').hidden=$('compare').hidden=v!=='months';$('compareTrips').hidden=v!=='trips';$('tabTrips').setAttribute('aria-pressed',v==='trips');$('tabMonths').setAttribute('aria-pressed',v==='months');if(v==='months')renderMonths()}
 $('tabTrips').onclick=()=>tab('trips');$('tabMonths').onclick=()=>tab('months');
 let view='home';
@@ -1033,7 +1045,7 @@ function renderPlaces(t){const groups=new Map();t.items.flatMap(eachDay).forEach
   d.open=opened.has(key);d.ontoggle=()=>d.open?opened.add(key):opened.delete(key);return d}))}
 function render(){
  const t=trip(),now=today();
- $('pick').replaceChildren(...data.trips.map(x=>new Option(x.name,x.id,false,x.id===t.id)));
+ $('pick').replaceChildren(...tripsInOrder().map(x=>new Option(x.name,x.id,false,x.id===t.id)));
  $('titleText').textContent=t.name;
  $('places').textContent=placesOf(t).map(flag).join(' ');$('places').setAttribute('aria-label',placesOf(t).map(country).join(', '));$('places').hidden=!placesOf(t).length;
  const {last,days,total,avg}=figures(t);
@@ -1095,6 +1107,8 @@ function byDay(t,items){const out=[],sums=Object.create(null);let day,box;items.
  items.forEach(x=>{if(x.date!==day){day=x.date;box=el('div',null,'day');const h=el('h3',dayName(day));h.append(el('span',money(sums[day],t.home),'daysum'));box.append(h);out.push(box)}
   box.append(itemRow(t,x))});
  return out}
+// the history has one line per year that stays at the top while its entries scroll past, so the dates need no year
+function byYear(t,items){return [...new Set(items.map(x=>x.date.slice(0,4)))].map(y=>{const g=el('div',null,'yr'),h=el('div',y,'yrhead');h.setAttribute('role','heading');h.setAttribute('aria-level','3');g.append(h,...byDay(t,items.filter(x=>x.date.startsWith(y))));return g})}
 function itemRow(t,x){
   const r=el('div',null,'item'),a=el('div'),b=el('div');r.dataset.id=x.id;
   a.append(el('div',(x.note||x.cat)+(x.details?'\u2002📝':'')),el('div',(x.place?flag(x.place)+' ':'')+(x.of?'Day '+x.part+'/'+x.of+' · ':'')+x.cat+(x.pay?' · '+x.pay:'')+(x.refund?' · Refund':'')+(x.extra?' · excluded':''),'mut'));
@@ -1189,7 +1203,7 @@ function barUI(){
   btn('Move to trip',()=>{moving=true;armed=false;barUI()});
   btn(armed?'Tap to confirm':'Delete',()=>{if(!armed){armed=true;barUI();return}t.items=t.items.filter(y=>!xs.includes(y));undo={from:t.id,xs,label:'Deleted '+count,text:'Put back'};stopSelect();store();fillTrip();render();toast('Deleted '+count)},'bad');
   return}
- const others=data.trips.filter(o=>o!==t);
+ const others=tripsInOrder().filter(o=>o!==t);
  // trips are a list to pick from, so they do not look like the action buttons
  $('barBtns').className='dest';$('barMain').hidden=others.length>0;
  others.forEach(to=>{btn('',()=>xs.some(x=>needsRate(t,x,to))?askRates(t,xs,to):moveEntries(t,xs,to));
@@ -1216,7 +1230,7 @@ function renderHistory(t,all,empty){
  $('histSum').hidden=!on.length;
  if(on.length){const clear=el('button','Clear');clear.type='button';clear.onclick=()=>{clearFilters();sel.clear();render()};
   $('histSum').replaceChildren(el('span',(shown.length===1?'1 entry':shown.length+' entries')+' · '+money(shown.reduce((s,x)=>s+home(x),0))),clear)}
- $('histList').replaceChildren(...(shown.length?byDay(t,shown):[all.length?el('div','No entries match.','mut'):empty()]));
+ $('histList').replaceChildren(...(shown.length?byYear(t,shown):[all.length?el('div','No entries match.','mut'):empty()]));
 }
 const num=s=>Number(String(s).replace(/,/g,'').trim());
 $('curFind').onfocus=$('curFind').onclick=()=>{if(!$('curList').hidden)return;$('curFind').placeholder=$('curFind').value;$('curFind').value='';curList(true)};
