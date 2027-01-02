@@ -369,6 +369,9 @@ html[data-style] .hit.check.sel{background:color-mix(in srgb,var(--acc) 40%,var(
 .ckbar{display:flex;gap:6px;margin-top:8px}html body .ckbar button{min-height:0;height:34px;padding:0 9px;font-size:13px;font-weight:600;white-space:nowrap}html body .ckbar .ckgo{margin-left:auto;background:var(--btn);border-color:var(--btn);color:var(--btnink)}html body .ckbar button:disabled{opacity:.45}:is(#checks,#tripChecks) .hit{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}@media(max-width:360px){.ckbar{gap:4px}html body .ckbar button{padding:0 4px;font-size:11.5px}}
 .exprow{align-items:stretch}.exprow select{flex:1 1 0;min-width:0}html body #lookPage #expBox .exprow button{flex:0 0 auto;min-width:96px}.expdates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.expdates[hidden]{display:none}.expdates label{margin:0;min-width:0}.expdates input{display:block;box-sizing:border-box;width:100%;min-width:0;margin-top:4px}#bakNote{margin-top:8px}
 #barBtns.row:has(>:nth-child(4)){flex-wrap:wrap}#barBtns.row:has(>:nth-child(4))>button{flex:1 1 40%}
+/* backup reminder */
+#bakCard{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;font-size:14px}#bakCard[hidden]{display:none}#bakCard>div:first-child{flex:1 1 230px;min-width:0}#bakCard .mut{font-size:12px;margin-top:2px}.bakbtns{display:flex;gap:6px}html body .bakbtns button{min-height:0;height:34px;padding:0 12px;font-size:13px;font-weight:600}html body #bakNow{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
+html body #foundMore{display:block;margin:10px auto 0}html body #foundMore[hidden]{display:none}html body #showTrip{margin:0 0 0 auto;width:auto;flex:0 0 auto;border:0;background:none;min-height:0;padding:8px 0;font-size:13px;color:var(--acc);text-decoration:underline}html body #showTrip[hidden]{display:none}
 /* recent changes */
 #lookPage #logBox .mut{font-size:12px}#logList h3{margin:14px 0 2px;font-size:12px;font-weight:600;color:var(--mut)}.logrow{border-top:1px solid var(--line)}.logrow>button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:8px 0;align-items:flex-start}.logrow>button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.logrow>button>span:first-child{min-width:0;overflow-wrap:anywhere}.logrow>button .mut{display:block}.logt{display:block;font-size:14px}.logtime{flex:none;padding-top:2px}.logmore{font-size:12px;padding:0 0 12px;display:grid;gap:4px;overflow-wrap:anywhere}html #lookPage .logmore .logundo{justify-self:start;font-size:14px;min-height:36px;padding:4px 14px;margin:6px 0 0}.logfoot{display:flex;justify-content:space-between;border-top:1px solid var(--line)}.logfoot button{border:0;background:none;padding:10px 0;font-size:13px;color:var(--acc)}.lognone{margin-top:12px}
 </style>
@@ -392,7 +395,7 @@ html[data-style] .hit.check.sel{background:color-mix(in srgb,var(--acc) 40%,var(
 <div id="homeView">
  <div id="homeSum" hidden></div>
  <div class="searchrow"><input type="search" id="q" placeholder="🔍 Search all expenses" aria-label="Search all expenses" autocomplete="off"><button type="button" id="openLook" aria-label="Settings" title="Settings">⚙️</button></div>
- <section id="found" hidden><div class="mut" id="foundCount" role="status"></div><div id="foundList"></div></section>
+ <section id="found" hidden><div class="mut" id="foundCount" role="status"></div><div id="foundList"></div><button type="button" id="foundMore" hidden></button></section>
  <div id="homeBody">
  <div class="tabs" role="group" aria-label="Home view"><button type="button" id="tabTrips">All time</button><button type="button" id="tabMonths">By year</button><button type="button" id="tabWorld">World</button></div>
  <div id="worldStats" class="statview" hidden></div>
@@ -400,7 +403,7 @@ html[data-style] .hit.check.sel{background:color-mix(in srgb,var(--acc) 40%,var(
  <section id="monthBox" hidden><h2>Month view</h2><div class="cols head"><span>Month</span><span>Total</span><span>Average</span></div><div id="months"></div>
   </section>
  <details id="compare" hidden><summary>Compare</summary><div class="mut" id="cmpHint"></div><div class="chips" id="cmpPick"></div><div class="scroll" id="cmpTable"></div></details>
- <section id="tripsBox"><details id="checks" hidden><summary></summary><div></div></details><div id="trips"></div>
+ <section id="tripsBox"><div id="bakCard" role="group" aria-labelledby="bakTitle" hidden><div><b id="bakTitle"></b><div class="mut">Your entries are only on this device.</div></div><div class="bakbtns"><button type="button" id="bakLater">Later</button><button type="button" id="bakNow">Back up</button></div></div><details id="checks" hidden><summary></summary><div></div></details><div id="trips"></div>
   <button type="button" class="main" id="homeNew">Start a new trip</button></section>
  <div id="allStats" class="statview" hidden></div>
  <details id="compareTrips"><summary>Compare</summary><div class="mut" id="trHint"></div><div class="chips" id="trPick"></div><div class="scroll" id="trTable"></div></details>
@@ -455,7 +458,7 @@ html[data-style] .hit.check.sel{background:color-mix(in srgb,var(--acc) 40%,var(
  <div id="catEdit"></div>
 </div></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="formTitle" hidden><div class="inner">
- <div class="top"><h2 id="formTitle">Add expense</h2><button type="button" id="close" aria-label="Cancel">✕</button></div>
+ <div class="top"><h2 id="formTitle">Add expense</h2><button type="button" id="showTrip" hidden>Show in trip</button><button type="button" id="close" aria-label="Cancel">✕</button></div>
  <form id="add"><div class="upper"><div class="money">
   <div class="amount"><div class="curbox"><input id="curFind" aria-label="Currency" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="combobox" aria-controls="curList" aria-expanded="false"><select id="cur" tabindex="-1" aria-hidden="true"></select></div><input id="amt" inputmode="none" placeholder="0" aria-label="Amount" autocomplete="off"></div>
   <div id="curList" role="listbox" hidden></div>
@@ -543,9 +546,10 @@ html[data-style] .hit.check.sel{background:color-mix(in srgb,var(--acc) 40%,var(
   <details id="expBox">
  <summary>Export and backup</summary>
  <p class="mut">Entries are stored only in this browser, so back up now and then.</p>
+ <div class="mut" id="bakLast"></div>
  <label for="bakPick" class="setname">What to back up</label><div class="row exprow"><select id="bakPick"></select><button id="backup">Back up</button></div>
  <div id="bakDates" class="expdates" hidden><label>From<input type="date" id="bakFrom"></label><label>To<input type="date" id="bakTo"></label></div>
- <div class="mut" id="bakNote" hidden>Only part of your data, for loading into Home Expense. It can’t be restored here, so keep a full back up too.</div>
+ <div class="mut" id="bakNote" hidden>Only part of your data, for loading into Home Expense. It can’t be restored here, so keep a full backup too.</div>
  <label for="expTrip" id="expLabel" class="setname">What to export as CSV</label><div class="row exprow"><select id="expTrip"></select><button id="csv">Export CSV</button></div>
  <div id="csvDates" class="expdates" hidden><label>From<input type="date" id="csvFrom"></label><label>To<input type="date" id="csvTo"></label></div>
  <label for="restore" id="restoreLabel" class="setname">Restore trips from a backup file</label><input type="file" id="restore" accept=".json">
@@ -690,7 +694,7 @@ function orderUI(focus){const list=pickable().slice(1);
    b.onclick=()=>{const next=[...list];[next[i],next[i+step]]=[next[i+step],next[i]];data.order=[...next,...catList().filter(isHidden)];orderWas=null;orderBtn();store();orderUI([i+step,step])};r.append(b)});return r}));
  if(focus){const bs=$('orderList').children[focus[0]].querySelectorAll('button'),b=bs[focus[1]<0?0:1];(b.disabled?bs[focus[1]<0?1:0]:b).focus()}}
 // it is also opened from Settings on the home page, so it cannot sit inside the trip screen
-document.body.append($('orderPage'));
+document.body.append($('orderPage'));$('tripView').after($('sheet'),$('catPage'));
 $('openOrder').onclick=()=>{orderWas=null;orderBtn();orderUI();$('orderPage').hidden=false;$('orderPage').scrollTop=0};
 $('orderDone').onclick=()=>{$('orderPage').hidden=true;backToList()};
 const catsInList=()=>['catEdit','setCat'].includes($('newCatBox').parentNode.id);
@@ -837,7 +841,7 @@ function cashOpen(on){const t=trip(),c=$('cur').value,have=t.cash&&t.cash[c];$('
   rateUI()}
 // no amount is marked to check on its own, unless the box was unticked by hand
 var checkByHand=false;$('toCheck').addEventListener('change',()=>{checkByHand=true});
-function resetForm(){editing=null;checkByHand=false;$('entryPop').hidden=true;placeSet(trip().lastPlace??placesOf(trip())[0]);closeCats();catUI('Uncategorised');$('amt').value=$('note').value=$('details').value='';detailsUI();$('toCheck').checked=$('extra').checked=$('refund').checked=false;refundUI();$('spread').checked=false;$('days').value='';$('date').value=today();$('formTitle').textContent='Add expense';$('err').textContent='';rateOpen=false;keepCur($('cur'),trip().lastCur||trip().home);$('cur').value=trip().lastCur||trip().home;payUI();$('cashPanel').hidden=true;autoRate();spreadUI();refreshRate()}
+function resetForm(){$('showTrip').hidden=true;editing=null;checkByHand=false;$('entryPop').hidden=true;placeSet(trip().lastPlace??placesOf(trip())[0]);closeCats();catUI('Uncategorised');$('amt').value=$('note').value=$('details').value='';detailsUI();$('toCheck').checked=$('extra').checked=$('refund').checked=false;refundUI();$('spread').checked=false;$('days').value='';$('date').value=today();$('formTitle').textContent='Add expense';$('err').textContent='';rateOpen=false;keepCur($('cur'),trip().lastCur||trip().home);$('cur').value=trip().lastCur||trip().home;payUI();$('cashPanel').hidden=true;autoRate();spreadUI();refreshRate()}
 // the number of days typed, or 0 until it is a whole number from 2 up
 const dayCount=()=>{const n=Number($('days').value);return Number.isInteger(n)&&n>1?n:0};
 const lastDay=(from,n)=>new Date(Date.parse(from)+(n-1)*DAY).toISOString().slice(0,10);
@@ -902,15 +906,18 @@ function figures(t,year){
  return {first,last,days,total,avg}}
 const nice=d=>new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 // every word typed must appear somewhere in the entry
+let foundQ='',foundShown=100;
 function search(){
+ if($('q').value!==foundQ){foundQ=$('q').value;foundShown=100}
  const words=$('q').value.toLowerCase().split(/\s+/).filter(Boolean);
  $('found').hidden=!words.length;$('homeBody').hidden=!!words.length;
  if(!words.length){$('foundList').replaceChildren();return}
  const hits=data.trips.filter(o=>view!=='trip'||!oneTrip||o.id===data.cur).flatMap(t=>t.items.map(x=>({t,x}))).filter(({t,x})=>{
   const text=[x.note,x.details,x.refund?'refund':'',x.cat,x.pay,x.cur,names?names.of(x.cur):'',t.name,x.place?country(x.place):'',...placesOf(t).map(country),x.date,monthName(x.date.slice(0,7))].join(' ').toLowerCase();
   return words.every(w=>text.includes(w))}).sort((a,b)=>b.x.date.localeCompare(a.x.date)||b.x.id.localeCompare(a.x.id));
- $('foundCount').textContent=(hits.length?hits.length+(hits.length===1?' entry':' entries'):'No entries match.')+(hits.length>100?', showing the newest 100':'');
- $('foundList').replaceChildren(...hits.slice(0,100).map(({t,x})=>{
+ $('foundCount').textContent=(hits.length?hits.length+(hits.length===1?' entry':' entries'):'No entries match.')+(hits.length>foundShown?', showing the newest '+foundShown:'');
+ const more=$('foundMore');more.hidden=hits.length<=foundShown;more.textContent='Show more ('+(hits.length-foundShown)+')';more.onclick=()=>{foundShown+=100;search()};
+ $('foundList').replaceChildren(...hits.slice(0,foundShown).map(({t,x})=>{
   const b=el('button',null,'item hit'),a=el('span'),price=el('span'),ic=el('span',look(x.cat)[0],'ic');b.type='button';
   ic.style.background=look(x.cat)[1]+'33';ic.style.borderColor=look(x.cat)[1];
   a.append(el('b',x.note||x.cat),el('div',nice(x.date)+' · '+t.name+' · '+x.cat,'mut'));
@@ -941,12 +948,15 @@ function checksUI(){[['checks',data.trips],['tripChecks',[trip()]]].forEach(([id
   if(on){b.classList.toggle('sel',ckSel.has(k));b.setAttribute('aria-pressed',ckSel.has(k))}
   b.onclick=()=>{if(on){ckSel.has(k)?ckSel.delete(k):ckSel.add(k);checksUI();return}if(view!=='trip'){data.cur=t.id;store();show();go('trip')}else if(selecting){stopSelect();render()}editEntry(x)};return b}))})}
 // show the entry in its trip's full history, already picked for edit, delete or move
-function openHit(t,x){data.cur=t.id;store();show();go('trip');clearFilters();selecting=true;sel.add(x.id);render();
+let hitFrom=null;
+function openHit(t,x){hitFrom=data.cur;data.cur=t.id;editEntry(x);$('showTrip').hidden=false;$('showTrip').onclick=()=>{hitFrom=null;resetForm();closeSheet();showInTrip(t,x)}}
+function showInTrip(t,x){data.cur=t.id;store();show();go('trip');clearFilters();selecting=true;sel.add(x.id);render();
  $('histList').querySelector('.sel')?.scrollIntoView({block:'center'})}
 $('q').oninput=search;
 // the home page shows whole amounts; trips and entries keep the cents
-const round0=v=>Math.round(v)||0;
+const round0=v=>Math.round(v)||0,fmt0=v=>fmt(round0(v)),money0=(v,c)=>money(round0(v),c);
 function renderHome(){
+ bakCard();
  search();
  renderTripCompare();
  const now=today(),[live,next,past]=tripGroups().map(l=>l.map(t=>({t,f:figures(t)})));
@@ -992,9 +1002,9 @@ function renderMonths(){
  $('months').replaceChildren(...info.filter(g=>g.m.startsWith(year)&&g.c===cur).map(g=>{
   const d=el('details'),h=el('summary',null,'cols'),name=el('span');
   name.append(el('b',new Date(g.m+'-01T00:00:00').toLocaleDateString('en-GB',{month:'short',year:'numeric'}).replace('Sept','Sep')),el('div',g.days+(g.days===1?' day':' days'),'mut'));
-  h.append(name,el('strong',money(g.total,g.c)),el('span',g.avg===null?'–':money(g.avg,g.c)));d.append(h);
+  h.append(name,el('strong',money0(g.total,g.c)),el('span',g.avg===null?'–':money0(g.avg,g.c)));d.append(h);
   const line=(a,b)=>{const r=el('div',null,'line');r.append(el('span',a),el('span',b));box.append(r)};
-  const pct=v=>g.total>0&&v>0?v/g.total*100:0,share=v=>money(v,g.c)+(pct(v)?' · '+Math.round(pct(v))+'%':'');
+  const pct=v=>g.total>0&&v>0?v/g.total*100:0,share=v=>money0(v,g.c)+(pct(v)?' · '+Math.round(pct(v))+'%':'');
   const panes={},chips=el('div',null,'chips');let box;
   const pane=n=>{box=el('div');panes[n]=box;return box};
   pane('Category');
@@ -1002,14 +1012,14 @@ function renderMonths(){
   pane('Payment');
   sumBy(g.rows,r=>r.x.pay||'Not recorded').forEach(([k,v])=>line(k,share(v)));
   const fx=g.rows.filter(r=>r.x.cur!==g.c);
-  if(fx.length){box.append(el('h3','Foreign currencies'));sumBy(fx.map(r=>({x:r.x,v:amtOf(r.x)*r.dates.length/span(r.x)})),r=>r.x.cur).forEach(([k,v])=>line(k,fmt(v)))}
+  if(fx.length){box.append(el('h3','Foreign currencies'));sumBy(fx.map(r=>({x:r.x,v:amtOf(r.x)*r.dates.length/span(r.x)})),r=>r.x.cur).forEach(([k,v])=>line(k,fmt0(v)))}
   pane('Trip');
   sumBy(g.rows,r=>r.t.id).forEach(([k,v])=>line(data.trips.find(t=>t.id===k).name,share(v)));
   pane('Highlights');
   const top=sumBy(g.rows,r=>r.x.cat)[0];if(top[1]>0)line('Top category',look(top[0])[0]+'\u2002'+top[0]);
-  const big=g.rows.reduce((a,b)=>b.v>a.v?b:a);if(big.v>0)line('Biggest expense: '+(big.x.note||big.x.cat),money(big.v,g.c));
-  const day=sumBy(g.rows.flatMap(r=>r.dates.map(date=>({date,v:perDay(r.x)}))),r=>r.date)[0];if(day[1]>0)line('Highest day: '+nice(day[0]),money(day[1],g.c));
-  const out=g.rows.reduce((s,r)=>s+(r.x.extra?r.v:perDay(r.x)*r.dates.filter(d=>d<r.t.start||d>(r.t.end||today())).length),0);if(out>0.005)line('Excluded or outside trip dates',money(out,g.c));
+  const big=g.rows.reduce((a,b)=>b.v>a.v?b:a);if(big.v>0)line('Biggest expense: '+(big.x.note||big.x.cat),money0(big.v,g.c));
+  const day=sumBy(g.rows.flatMap(r=>r.dates.map(date=>({date,v:perDay(r.x)}))),r=>r.date)[0];if(day[1]>0)line('Highest day: '+nice(day[0]),money0(day[1],g.c));
+  const out=g.rows.reduce((s,r)=>s+(r.x.extra?r.v:perDay(r.x)*r.dates.filter(d=>d<r.t.start||d>(r.t.end||today())).length),0);if(out>0.005)line('Excluded or outside trip dates',money0(out,g.c));
   const choose=n=>{paneOf.set(g.k,n);Object.entries(panes).forEach(([k,v])=>v.hidden=k!==n);[...chips.children].forEach(c=>c.setAttribute('aria-pressed',c.textContent===n))};
   Object.keys(panes).forEach(n=>{const c=el('button',n);c.type='button';c.onclick=()=>choose(n);chips.append(c)});
   d.append(chips,...Object.values(panes));choose(paneOf.get(g.k)||'Category');
@@ -1032,7 +1042,7 @@ function renderCompare(cols,picked,ids,noun,daysLabel){
   b.onclick=()=>{picked.has(g.k)?picked.delete(g.k):picked.add(g.k);renderCompare(cols,picked,ids,noun,daysLabel)};return b}));
  out.replaceChildren();
  if(chosen.length<2)return;
- const table=el('table'),num=v=>fmt(v);
+ const table=el('table'),num=v=>fmt0(v);
  const row=(label,cells,cls)=>{const tr=el('tr',null,cls);tr.append(el('th',label),...cells.map(v=>el('td',v)));table.append(tr)};
  row(curName(cur),chosen.map(g=>g.label),'colhead');
  row('Total',chosen.map(g=>num(g.total)));
@@ -1072,20 +1082,20 @@ function statsView(box,all,label,want,keep,again,year){
   const list=groups(rows,key).map(([k,l])=>[k,l,per(l)]).sort((a,b)=>val(b[1],b[2])-val(a[1],a[2])),whole=positive(list.map(g=>val(g[1],g[2])));h.dataset.cur=curName(cur)+(avgOn?' a day':'');s.append(h);
   if(avgOn)s.append(el('div',byDays?'For each country, per day with spending there.':'Over all '+tripDaysAll+(tripDaysAll===1?' trip day.':' trip days.')+(inner?' Open one to compare trips, each over its own days.':''),'mut avgnote'));
   const cut=title==='By country'&&list.length>6,shown=cut&&!allMore?list.slice(0,5):list;
-  shown.forEach(([k,l,n])=>{const top=statRow(name(k),count?count(l,k):0,fmt(val(l,n)),val(l,n),whole);if(avgOn&&byDays)top[1].remove(),top.pop();
+  shown.forEach(([k,l,n])=>{const top=statRow(name(k),count?count(l,k):0,fmt0(val(l,n)),val(l,n),whole);if(avgOn&&byDays)top[1].remove(),top.pop();
    if(!inner){const r=el('div',null,'stat');r.append(...top);s.append(r);return}
    const d=el('details'),sm=el('summary'),id=label+cur+'|'+title+'|'+k;sm.append(...top);d.append(sm);
-   groups(l,inner).map(([j,m])=>[j,m,avgOn&&!byDays?lastDays.get(m[0].t).days||1:n]).sort((a,b)=>val(b[1],b[2])-val(a[1],a[2])).forEach(([j,m,n])=>{const r=el('div',null,'line');r.append(el('span',label(j,m)),el('span',fmt(val(m,n))));d.append(r)});
+   groups(l,inner).map(([j,m])=>[j,m,avgOn&&!byDays?lastDays.get(m[0].t).days||1:n]).sort((a,b)=>val(b[1],b[2])-val(a[1],a[2])).forEach(([j,m,n])=>{const r=el('div',null,'line');r.append(el('span',label(j,m)),el('span',fmt0(val(m,n))));d.append(r)});
    d.open=opened.has(id);d.ontoggle=()=>d.open?opened.add(id):opened.delete(id);s.append(d)});
   if(cut){const b=el('button',allMore?'Show top 5':'Show all countries','allmore');b.type='button';b.onclick=()=>{allMore=!allMore;again()};s.append(b)}
   return s};
  const catName=c=>look(c)[0]+'\u2002'+c,head=el('section'),out=[];
  const lands=new Set(rows.flatMap(r=>placesOf(r.t))).size; // from the trip settings, as on the home page
- head.append(el('div',label+many(new Set(rows.map(r=>r.t.id)).size)+(lands?' · '+lands+(lands===1?' country':' countries'):''),'mut'),el('div',money(sum(rows),cur),'alltotal'));
+ head.append(el('div',label+many(new Set(rows.map(r=>r.t.id)).size)+(lands?' · '+lands+(lands===1?' country':' countries'):''),'mut'),el('div',money0(sum(rows),cur),'alltotal'));
  // the daily average, for all trips or one year, follows the trip page: excluded items and dates outside the trip are left out
  let tripDaysAll=0,avgOn=false;const lastDays=new Map(),spentDays=l=>new Set(l.flatMap(r=>datesOf(r.x).filter(d=>{const f=lastDays.get(r.t);return d>=f.first&&d<=f.last}))).size||1;
  {const ts=year?data.trips.filter(t=>t.home===cur&&t.items.length):[...new Set(rows.map(r=>r.t))],fs=ts.map(t=>figures(t,year)),days=daysAcross(fs),box=el('div',null,'allavg');
-  const add=(name,v)=>{const d=el('div');d.append(el('div',name,'mut'),el('b',money(v,cur)));box.append(d)};
+  const add=(name,v)=>{const d=el('div');d.append(el('div',name,'mut'),el('b',money0(v,cur)));box.append(d)};
   tripDaysAll=days;ts.forEach((t,i)=>lastDays.set(t,fs[i]));
   if(days){const counted=fs.reduce((s,f)=>s+f.avg*f.days,0);add('Average per day',counted/days);
    const dd=el('div');dd.append(el('div','Days travelling','mut'),el('b',String(days)));box.append(dd);head.append(box);
@@ -1297,11 +1307,11 @@ const unit=(id,c)=>$(id).closest('section').querySelector('h2').dataset.cur=curN
 function renderPlaces(t){const groups=new Map();t.items.flatMap(eachDay).forEach(x=>{const k=x.place||'';groups.has(k)||groups.set(k,[]);groups.get(k).push(x)});
  $('placeSection').hidden=!t.items.some(x=>x.place);const sum=l=>l.reduce((s,x)=>s+home(x),0),list=[...groups].sort((a,b)=>sum(b[1])-sum(a[1])),whole=positive(list.map(g=>sum(g[1])));unit('placeStats',shownFor(t));const inCur=l=>l.reduce((s,x)=>s+inShown(t,x),0);
  $('placeStats').replaceChildren(...list.map(([k,items])=>{const d=el('details'),h=el('summary'),key=t.id+'|place|'+k,v=sum(items);
-  h.append(...statRow(placeName(k),items.length,fmt(inCur(items)),v,whole));d.append(h);
+  h.append(...statRow(placeName(k),items.length,fmt0(inCur(items)),v,whole));d.append(h);
   const daily=items.filter(x=>!x.extra),days=new Set(daily.flatMap(datesOf)).size,row=(a,c)=>{const r=el('div',null,'line');r.append(el('span',a),el('span',c));d.append(r)};
-  if(days)row(days+(days===1?' day':' days')+' with spending',fmt(inCur(daily)/days)+' a day');
+  if(days)row(days+(days===1?' day':' days')+' with spending',fmt0(inCur(daily)/days)+' a day');
   const cats=Object.create(null);items.forEach(x=>cats[x.cat]=(cats[x.cat]||0)+inShown(t,x));
-  Object.entries(cats).sort((a,c)=>c[1]-a[1]).forEach(([c,n])=>row(look(c)[0]+'\u2002'+c,fmt(n)));
+  Object.entries(cats).sort((a,c)=>c[1]-a[1]).forEach(([c,n])=>row(look(c)[0]+'\u2002'+c,fmt0(n)));
   d.open=opened.has(key);d.ontoggle=()=>d.open?opened.add(key):opened.delete(key);return d}))}
 function render(){
  const t=trip(),now=today();
@@ -1325,12 +1335,12 @@ function render(){
  const whole=positive(Object.values(by));unit('cats',shownFor(t));unit('pays',shownFor(t));
  $('cats').replaceChildren(...Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([c,v])=>{
   const d=el('details'),h=el('summary'),key=t.id+'|'+c,items=t.items.flatMap(eachDay).filter(x=>x.cat===c).sort((a,b)=>b.date.localeCompare(a.date));
-  h.append(...statRow(look(c)[0]+'\u2002'+c,items.length,fmt(items.reduce((s,x)=>s+inShown(t,x),0)),v,whole));d.append(h);
+  h.append(...statRow(look(c)[0]+'\u2002'+c,items.length,fmt0(items.reduce((s,x)=>s+inShown(t,x),0)),v,whole));d.append(h);
   items.forEach(x=>{const r=el('div',null,'line');const l=el('span',null,'entry');l.append(el('span',shortDay(x.date),'when'),el('span',(x.note||c)+(x.refund?' · refund':'')+(x.of?' · Day '+x.part+'/'+x.of:'')));r.append(l,el('span',fmt(inShown(t,x))));d.append(r)});
   d.open=opened.has(key);d.ontoggle=()=>d.open?opened.add(key):opened.delete(key);return d}));
  const paid=Object.create(null);t.items.forEach(x=>{const k=x.pay||'Not recorded';paid[k]=(paid[k]||0)+home(x)});
  curPicks(t);
- $('pays').replaceChildren(...[...new Set([...pays(),...Object.keys(paid).filter(k=>k!=='Not recorded'),'Not recorded'])].filter(k=>k in paid).map(k=>{const r=el('div',null,'stat');r.append(...statRow(k,0,fmt(t.items.filter(x=>(x.pay||'Not recorded')===k).reduce((s,x)=>s+inShown(t,x),0)),paid[k],positive(Object.values(paid))));return r}));
+ $('pays').replaceChildren(...[...new Set([...pays(),...Object.keys(paid).filter(k=>k!=='Not recorded'),'Not recorded'])].filter(k=>k in paid).map(k=>{const r=el('div',null,'stat');r.append(...statRow(k,0,fmt0(t.items.filter(x=>(x.pay||'Not recorded')===k).reduce((s,x)=>s+inShown(t,x),0)),paid[k],positive(Object.values(paid))));return r}));
  if(!t.items.length)$('pays').append(el('div','Nothing logged yet.','mut'));
  if(!t.items.length)$('cats').append(el('div','Nothing logged yet.','mut'));
  const all=t.items.flatMap(eachDay).sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
@@ -1390,7 +1400,7 @@ const sel=new Set();
 // trips picked on the home page; null when not picking
 let tripSel=null;
 function stopSelect(){ckIn=ckArm='';ckSel.clear();tripSel=null;selecting=moving=false;changing='';sel.clear();armed=false}
-function editEntry(x){editing=x.id;checkByHand=false;$('toCheck').checked=!!x.check;$('entryPop').hidden=true;placeSet(x.place);$('amt').value=x.amt||'';keepCur($('cur'),x.cur);$('cur').value=x.cur;savedRate(x);$('cashPanel').hidden=true;catUI(x.cat);payUI(x.pay||'');$('date').value=x.date;$('note').value=x.note;$('details').value=x.details||'';detailsUI();$('extra').checked=x.extra;$('refund').checked=!!x.refund;refundUI();$('spread').checked=span(x)>1;$('days').value=span(x)>1?span(x):'';spreadUI();$('formTitle').textContent='Edit expense';$('err').textContent='';rateUI();openSheet()}
+function editEntry(x){$('showTrip').hidden=true;editing=x.id;checkByHand=false;$('toCheck').checked=!!x.check;$('entryPop').hidden=true;placeSet(x.place);$('amt').value=x.amt||'';keepCur($('cur'),x.cur);$('cur').value=x.cur;savedRate(x);$('cashPanel').hidden=true;catUI(x.cat);payUI(x.pay||'');$('date').value=x.date;$('note').value=x.note;$('details').value=x.details||'';detailsUI();$('extra').checked=x.extra;$('refund').checked=!!x.refund;refundUI();$('spread').checked=span(x)>1;$('days').value=span(x)>1?span(x):'';spreadUI();$('formTitle').textContent='Edit expense';$('err').textContent='';rateUI();openSheet()}
 // the last move or delete can be taken back until something else is saved
 let undo=null;
 function takeBack(){logWhy='Undid: '+undo.label;
@@ -1547,7 +1557,9 @@ function fitAmt(){const a=$('amt');if($('sheet').hidden)return;let n=matchMedia(
 $('amt').addEventListener('input',fitAmt);window.addEventListener('resize',fitAmt);
 function openSheet(){queueMicrotask(fitAmt);$('checkLab').hidden=!checksOn;$('formEdit').hidden=!skipCats;$('sheet').hidden=false;$('bar').hidden=true;document.body.style.overflow='hidden';$('more').open=$('extra').checked||$('refund').checked;$('sheet').scrollTop=0}
 const pageOpen=()=>!$('setPage').hidden||!$('histPage').hidden;
-function closeSheet(){$('sheet').hidden=true;barUI();document.body.style.overflow=pageOpen()?'hidden':''}
+function closeSheet(){$('sheet').hidden=true;barUI();document.body.style.overflow=pageOpen()?'hidden':'';
+ // opened from Search: back to the same results, in the same trip as before
+ if(hitFrom!==null){data.cur=hitFrom;hitFrom=null;store();resetForm();fillTrip();render();view==='home'?renderHome():search()}}
 function openPage(id){$(id).hidden=false;$(id).scrollTop=0;document.body.style.overflow='hidden';barUI();tripArmed=null;$('delTrip').textContent='Delete this trip'}
 function closePages(){$('setPage').hidden=$('histPage').hidden=true;stopSelect();closeSheet();render()}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>leavePage());
@@ -1631,10 +1643,10 @@ const stepDays=by=>{$('days').value=Math.min(731,Math.max(2,(dayCount()||2)+by))
 $('cur').addEventListener('change',spreadUI);$('days').addEventListener('input',()=>$('err').textContent='');$('spread').onchange=spreadUI;
 let dl=null;
 $('csv').hidden=$('backup').hidden=true;
-window.claude?.use?.('downloads').then(d=>{dl=d;$('csv').hidden=$('backup').hidden=!d;if(!d)$('msg').textContent='Downloads are not available in this view.'});
+window.claude?.use?.('downloads').then(d=>{dl=d;$('csv').hidden=$('backup').hidden=!d;bakCard();if(!d)$('msg').textContent='Downloads are not available in this view.'});
 // opened as a plain file, outside Claude: use the browser's own download
 if(!window.claude){dl={save:async({filename,data})=>{const f=new File([data],filename,{type:filename.endsWith('.csv')?'text/csv':'application/json'});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]}))return navigator.share({files:[f]});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}};$('csv').hidden=$('backup').hidden=false}
-async function save(filename,content){try{await dl.save({filename,data:content});$('msg').textContent='Saved '+filename}catch(e){$('msg').textContent='The file was not saved.'}}
+async function save(filename,content){try{await dl.save({filename,data:content});$('msg').textContent='Saved '+filename;return true}catch(e){$('msg').textContent='The file was not saved.';return false}}
 const cell=v=>{let s=String(v);if(/^[=+\-@]/.test(s)&&!/^-\d+(\.\d+)?$/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
 $('csv').onclick=()=>{const v=$('expTrip').value,byDate=/^[yd]:/.test(v),pick=v.slice(2);let range;
  if(byDate){range=expRange(v==='d:'?'dates':pick,'csv');if(!range)return}
@@ -1644,6 +1656,17 @@ $('csv').onclick=()=>{const v=$('expTrip').value,byDate=/^[yd]:/.test(v),pick=v.
  if(byDate){rows=partOf(...range).trips.flatMap(t=>t.items.map(x=>line(t,x)));if(!rows.length){$('msg').textContent='There are no expenses in those dates.';return}
  }else rows=data.trips.filter(t=>!pick||t.id===pick).flatMap(t=>t.items.map(x=>line(t,x)));
  save('travel-expenses'+(byDate?'-'+(pick||range.join('-to-')):'')+'.csv',[head,...rows].map(r=>r.map(cell).join(',')).join('\n'))};
+/* backup reminder: after 14 days if anything has changed since; kept on this device, not in the backup itself */
+const BAKKEY='travel-expenses-last-backup',bakRead=()=>{try{return JSON.parse(localStorage.getItem(BAKKEY))||{}}catch(e){return {}}},bakWrite=o=>{try{localStorage.setItem(BAKKEY,JSON.stringify(o))}catch(e){}};
+const bakSum=()=>logHash([...logState()].map(([k,v])=>k+v[0]).sort().join());
+const bakDays=at=>Math.round((Date.parse(today())-Date.parse(localDay(at)))/DAY);
+async function fullBackup(){const text=JSON.stringify(data),sum=bakSum(),ok=await save('travel-expenses-backup.json',text);if(ok)bakWrite({at:Date.now(),sum});bakCard();return ok}
+function bakCard(){const b=bakRead(),n=data.trips.reduce((s,t)=>s+t.items.length,0),d=b.at?bakDays(b.at):0;
+ const due=!!dl&&!(b.later>Date.now())&&n>0&&(b.at?d>=14&&bakSum()!==b.sum:n>=10);
+ $('bakCard').hidden=!due;if(due)$('bakTitle').textContent=b.at?'Last backed up '+d+' days ago':'No backup on this device yet';
+ $('bakLast').textContent=b.at?'Last backed up '+nice(localDay(b.at)):'No backup on this device yet'}
+$('bakLater').onclick=()=>{bakWrite({...bakRead(),later:Date.now()+7*DAY});bakCard()};
+$('bakNow').onclick=async()=>toast(await fullBackup()?'Backed up':'The file was not saved');
 // a file for one year or some dates is for Home Expense only; restoring it would lose the rest of a trip
 function partOf(from,to){const trips=data.trips.map(t=>({...t,items:t.items.flatMap(x=>{const all=datesOf(x),d=all.filter(k=>k>=from&&k<=to);if(!d.length)return [];if(d.length===all.length)return [x];
   // only the days inside the dates count, at the same amount a day
@@ -1654,7 +1677,7 @@ function expRange(v,id){const [from,to]=v==='dates'?[$(id+'From').value,$(id+'To
  if(from&&to&&to>=from)return [from,to];$('msg').textContent=from&&to?'The end date is before the start date.':'Choose both dates.';return null}
 function bakUI(){const v=$('bakPick').value;$('bakDates').hidden=v!=='dates';$('bakNote').hidden=!v}
 $('bakPick').onchange=()=>{bakUI();$('msg').textContent=''};
-$('backup').onclick=()=>{const v=$('bakPick').value;if(!v)return save('travel-expenses-backup.json',JSON.stringify(data));
+$('backup').onclick=()=>{const v=$('bakPick').value;if(!v){fullBackup();return}
  const range=expRange(v,'bak');if(!range)return;const [from,to]=range;
  const d=partOf(from,to);if(!d.trips.length){$('msg').textContent='There are no expenses in those dates.';return}
  save('travel-expenses-'+(v==='dates'?from+'-to-'+to:v)+'.json',JSON.stringify(d))};
@@ -1666,12 +1689,12 @@ function restoreInfo(){const list=chosenTrips(),lines=list.map(t=>{const here=da
   return here?'Replace “'+here.name+'” here ('+entries(here.items.length)+') with the backup copy ('+entries(t.items.length)+').':'Add “'+t.name+'” ('+entries(t.items.length)+').'});
  $('restoreInfo').replaceChildren(...lines.map(l=>el('div',l)))}
 function endRestore(){backupData=null;$('restoreBox').hidden=true;$('restore').value=''}
-$('restore').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const d=JSON.parse(await file.text());if(d?.part&&Array.isArray(d.trips)){endRestore();$('msg').textContent='That file has only part of your data ('+nice(d.part.from)+' to '+nice(d.part.to)+'), for Home Expense. Choose a full back up.';return}if(!valid(d))throw 0;backupData=migrate(d);
+$('restore').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const d=JSON.parse(await file.text());if(d?.part&&Array.isArray(d.trips)){endRestore();$('msg').textContent='That file has only part of your data ('+nice(d.part.from)+' to '+nice(d.part.to)+'), for Home Expense. Choose a full backup.';return}if(!valid(d))throw 0;backupData=migrate(d);
   $('restorePick').replaceChildren(new Option('All trips in this file',''),...d.trips.map(t=>new Option(t.name+' ('+entries(t.items.length)+')',t.id)));
   $('restoreBox').hidden=false;$('msg').textContent='';restoreInfo()}catch(x){endRestore();$('msg').textContent='That is not a backup from this app.'}};
 $('restorePick').onchange=restoreInfo;
 $('restoreNo').onclick=endRestore;
-$('restoreGo').onclick=()=>{const list=chosenTrips();
+$('restoreGo').onclick=()=>{const list=chosenTrips(),whole=!$('restorePick').value;
  // on a fresh install, the whole category list comes back as it was
  if(!data.trips.some(t=>t.items.length)&&!data.cats?.length&&!data.gone?.length){data.cats=backupData.cats;data.gone=backupData.gone;data.order=backupData.order;data.hidden=backupData.hidden}
  const paidWith=new Set(list.flatMap(t=>t.items.map(x=>x.pay)));
@@ -1688,7 +1711,7 @@ $('restoreGo').onclick=()=>{const list=chosenTrips();
  (Array.isArray(backupData.cats)?backupData.cats:[]).forEach(c=>{if(used.has(c)&&!(data.cats||[]).includes(c))data.cats=[...(data.cats||[]),c]});
  data.catStyle={...backupData.catStyle,...data.catStyle};payList();
  if(!data.trips.some(t=>t.id===data.cur))data.cur=list[0].id;
- undo=null;endRestore();logWhy='restore';store();show();go('home');expUI();document.body.style.overflow='hidden';$('msg').textContent='Restored '+list.length+(list.length===1?' trip.':' trips.')};
+ undo=null;endRestore();logWhy='restore';store();if(whole&&!bakRead().at)bakWrite({at:Date.now(),sum:bakSum()});show();go('home');expUI();document.body.style.overflow='hidden';$('msg').textContent='Restored '+list.length+(list.length===1?' trip.':' trips.')};
 /* recent changes: what is saved is compared with what was saved before, so every way of changing something is covered */
 var LOGKEY='travel-expenses-log',logSnap=null,logWhy='',logShow=20,logOpen=0,logArm=0,logSure=false;
 // the same content always gives the same text, whatever order it was written in
